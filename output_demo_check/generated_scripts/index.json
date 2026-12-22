@@ -1,0 +1,23 @@
+{
+  "scripts": {
+    "DEMO-SELFTEST/TC-DEMO-001": {
+      "plan_id": "DEMO-SELFTEST",
+      "test_case_id": "TC-DEMO-001",
+      "test_case_name": "User signs in, updates the profile, deletes the account and opens help",
+      "latest_version": 1,
+      "script": "DEMO-SELFTEST/TC-DEMO-001/test_tc_demo_001_v001.py",
+      "manifest": "DEMO-SELFTEST/TC-DEMO-001/manifest.json",
+      "generated_at": "2026-12-10T08:53:59.342794+00:00",
+      "review_required": false,
+      "approved_by": null,
+      "last_execution": {
+        "run_id": "20261210-142117-83c4",
+        "status": "PASSED",
+        "executed_at": "2026-12-10T08:53:59.405195Z",
+        "duration_ms": 2688,
+        "report": "output_demo_check\\reports\\playwright_20261210-142117-83c4_DEMO-SELFTEST.json"
+      }
+    }
+  },
+  "updated_at": "2026-12-10T08:54:02.165063+00:00"
+}

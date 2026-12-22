@@ -1,0 +1,24 @@
+hit {'tag': 'BUTTON', 'id': 'save'}
+page {'url': 'http://127.0.0.1:8765/profile.html', 'title': 'Demo App - Profile', 'w': 1366, 'h': 768, 'sx': 0, 'sy': 0, 'pw': 1366, 'ph': 768}
+body Profile settings
+Country 
+Choose a country
+India
+Germany
+United States
+
+ Subscribe to newsletter
+
+Plan
+ Basic  Pro
+Save Delete account
+
+Help
+
+Confirm changes
+
+Country: Germany, newsletter: yes, plan: pro
+
+Confirm Cancel
+dialogs [{'outer': '<div id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">\n      <h2 id="modal-title">Confirm changes</h2>\n      <p id="modal-summary">Country: Germany, newsletter: yes, plan: pro</p>\n      <button type="button" id="confirm">Confirm</button>\n      <button type="button" id="cancel">Cancel</button>\n    </div>', 'visible': True, 'text': 'Confirm changes\n\nCountry: Germany, newsletter: yes, plan: pro\n\nConfirm Cancel'}]
+dialog AX [('dialog', 'Confirm changes', 39)]

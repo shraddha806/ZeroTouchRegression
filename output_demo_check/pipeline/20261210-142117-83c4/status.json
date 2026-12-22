@@ -1,0 +1,302 @@
+{
+  "report_type": "regression",
+  "run_id": "20261210-142117-83c4",
+  "started_at": "2026-12-10T08:51:17.621526Z",
+  "finished_at": "2026-12-10T08:54:02.179169Z",
+  "duration_ms": 164547,
+  "finished": true,
+  "llm": "browser_use:bu-4.0",
+  "options": {
+    "plan": "tests\\demo_app\\demo_plan.json",
+    "case_ids": null,
+    "tags": null,
+    "app_url": null,
+    "recover": true
+  },
+  "environment": {
+    "engine_version": "0.1.0",
+    "python_version": "3.11.9",
+    "platform": "win32",
+    "browser": "chromium",
+    "headless": true,
+    "app_url_override": null,
+    "auto_recovery": true,
+    "max_recovery_attempts": 2,
+    "script_auto_approve": true,
+    "output_dir": "output_demo_check"
+  },
+  "summary": {
+    "plans": 1,
+    "total": 1,
+    "passed": 1,
+    "recovered": 0,
+    "failed": 0,
+    "needs_review": 0,
+    "blocked": 0,
+    "error": 0
+  },
+  "plans": [
+    {
+      "source": "tests\\demo_app\\demo_plan.json",
+      "plan_id": "DEMO-SELFTEST",
+      "plan_name": "Engine self-test against the local demo app",
+      "source_sha256": "123bc88c9581ce875be9ae7f27334fe11dee2c55a6eba743a41b4e98a3d2f0dd",
+      "preserved_copy": "output_demo_check\\pipeline\\20261210-142117-83c4\\plans\\01_demo_plan.json",
+      "plan_unchanged": true,
+      "stages": [
+        {
+          "stage": "plan_reading",
+          "status": "COMPLETED",
+          "started_at": "2026-12-10T08:51:17.654144Z",
+          "finished_at": "2026-12-10T08:51:17.654144Z",
+          "duration_ms": 0,
+          "summary": "1 test case(s) read; the plan file is not modified",
+          "details": {
+            "plan_id": "DEMO-SELFTEST",
+            "test_cases": 1,
+            "application_url": "http://127.0.0.1:8765"
+          },
+          "artifacts": [
+            "output_demo_check\\pipeline\\20261210-142117-83c4\\plans\\01_demo_plan.json"
+          ],
+          "error": null
+        },
+        {
+          "stage": "plan_validation",
+          "status": "COMPLETED",
+          "started_at": "2026-12-10T08:51:17.654144Z",
+          "finished_at": "2026-12-10T08:51:17.666111Z",
+          "duration_ms": 15,
+          "summary": "valid (0 warning(s))",
+          "details": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "artifacts": [],
+          "error": null
+        }
+      ],
+      "validation_issues": [],
+      "cases": [
+        {
+          "plan_id": "DEMO-SELFTEST",
+          "test_case_id": "TC-DEMO-001",
+          "test_case_name": "User signs in, updates the profile, deletes the account and opens help",
+          "status": "PASSED",
+          "reason": "Playwright script v1 passed and validated every expected result; it reproduced the AI execution",
+          "previous_status": null,
+          "current_stage": null,
+          "started_at": "2026-12-10T08:51:17.670175Z",
+          "finished_at": "2026-12-10T08:54:02.169121Z",
+          "duration_ms": 164498,
+          "stages": [
+            {
+              "stage": "ai_execution",
+              "status": "COMPLETED",
+              "started_at": "2026-12-10T08:51:17.670175Z",
+              "finished_at": "2026-12-10T08:53:59.159766Z",
+              "duration_ms": 161484,
+              "summary": "passed: 12 step(s) and every expected result verified by the AI agent",
+              "details": {
+                "status": "passed",
+                "steps_passed": "12/12",
+                "expected_results": [
+                  {
+                    "expected": "The Help center page is displayed",
+                    "met": true
+                  }
+                ],
+                "duration_ms": 161489,
+                "usage": {
+                  "input_tokens": 348000,
+                  "output_tokens": 6722,
+                  "requests": 35,
+                  "cost_usd": 0.127227
+                }
+              },
+              "artifacts": [
+                "output_demo_check\\runs\\20261210-142117-83c4\\TC-DEMO-001\\execution.json"
+              ],
+              "error": null
+            },
+            {
+              "stage": "dom_capture",
+              "status": "COMPLETED",
+              "started_at": "2026-12-10T08:53:59.159766Z",
+              "finished_at": "2026-12-10T08:53:59.167178Z",
+              "duration_ms": 15,
+              "summary": "page state captured after 12 step(s) (no input values)",
+              "details": {
+                "snapshots": 12,
+                "enabled": true
+              },
+              "artifacts": [
+                "output_demo_check\\runs\\20261210-142117-83c4\\TC-DEMO-001\\dom\\01_S1.json",
+                "output_demo_check\\runs\\20261210-142117-83c4\\TC-DEMO-001\\dom\\02_S2.json",
+                "output_demo_check\\runs\\20261210-142117-83c4\\TC-DEMO-001\\dom\\03_S3.json",
+                "output_demo_check\\runs\\20261210-142117-83c4\\TC-DEMO-001\\dom\\04_S4.json",
+                "output_demo_check\\runs\\20261210-142117-83c4\\TC-DEMO-001\\dom\\05_S5.json",
+                "output_demo_check\\runs\\20261210-142117-83c4\\TC-DEMO-001\\dom\\06_S6.json",
+                "output_demo_check\\runs\\20261210-142117-83c4\\TC-DEMO-001\\dom\\07_S7.json",
+                "output_demo_check\\runs\\20261210-142117-83c4\\TC-DEMO-001\\dom\\08_S8.json",
+                "output_demo_check\\runs\\20261210-142117-83c4\\TC-DEMO-001\\dom\\09_S9.json",
+                "output_demo_check\\runs\\20261210-142117-83c4\\TC-DEMO-001\\dom\\10_S10.json",
+                "output_demo_check\\runs\\20261210-142117-83c4\\TC-DEMO-001\\dom\\11_S11.json",
+                "output_demo_check\\runs\\20261210-142117-83c4\\TC-DEMO-001\\dom\\12_S12.json"
+              ],
+              "error": null
+            },
+            {
+              "stage": "locator_identification",
+              "status": "COMPLETED",
+              "started_at": "2026-12-10T08:53:59.168190Z",
+              "finished_at": "2026-12-10T08:53:59.170611Z",
+              "duration_ms": 0,
+              "summary": "11 element(s), 11 with a unique recommended locator",
+              "details": {
+                "elements": 11,
+                "unique_recommended": 11,
+                "needs_review": [],
+                "steps_with_elements": 11
+              },
+              "artifacts": [
+                "output_demo_check\\runs\\20261210-142117-83c4\\TC-DEMO-001\\locators.json"
+              ],
+              "error": null
+            },
+            {
+              "stage": "script_generation",
+              "status": "COMPLETED",
+              "started_at": "2026-12-10T08:53:59.183871Z",
+              "finished_at": "2026-12-10T08:53:59.359543Z",
+              "duration_ms": 172,
+              "summary": "script v1 generated (earlier versions kept)",
+              "details": {
+                "status": "generated",
+                "version": 1,
+                "assertion_counts": {
+                  "navigation": 1,
+                  "action_state": 2,
+                  "expected_result": 15,
+                  "dialog": 1,
+                  "plan_assertion": 1
+                },
+                "review_required": false,
+                "warnings": []
+              },
+              "artifacts": [
+                "output_demo_check\\generated_scripts\\DEMO-SELFTEST\\TC-DEMO-001\\test_tc_demo_001_v001.py"
+              ],
+              "error": null
+            },
+            {
+              "stage": "script_validation",
+              "status": "COMPLETED",
+              "started_at": "2026-12-10T08:53:59.359543Z",
+              "finished_at": "2026-12-10T08:53:59.400809Z",
+              "duration_ms": 46,
+              "summary": "v1 approved, unmodified, up to date with the plan, test data available, compiles",
+              "details": {
+                "version": 1,
+                "approved_by": "automatic (nothing flagged for review)",
+                "file_hash_verified": true,
+                "plan_unchanged_since_generation": true,
+                "test_data_env": [
+                  "DEMO_PASSWORD",
+                  "ZTR_TESTDATA_COUNTRY",
+                  "ZTR_TESTDATA_USERNAME"
+                ],
+                "warnings": []
+              },
+              "artifacts": [
+                "output_demo_check\\generated_scripts\\DEMO-SELFTEST\\TC-DEMO-001\\test_tc_demo_001_v001.py"
+              ],
+              "error": null
+            },
+            {
+              "stage": "playwright_execution",
+              "status": "COMPLETED",
+              "started_at": "2026-12-10T08:53:59.400809Z",
+              "finished_at": "2026-12-10T08:54:02.169121Z",
+              "duration_ms": 2765,
+              "summary": "passed: every step and assertion",
+              "details": {
+                "status": "PASSED",
+                "reason": null,
+                "script_version": 1,
+                "steps_passed": "14/14",
+                "duration_ms": 2688,
+                "script_duration_ms": 1905,
+                "reproduced_ai_execution": true
+              },
+              "artifacts": [
+                "C:\\Users\\shrad\\Downloads\\Zero_Touch_Regression\\output_demo_check\\script_runs\\20261210-142117-83c4\\DEMO-SELFTEST\\TC-DEMO-001\\execution.log"
+              ],
+              "error": null
+            },
+            {
+              "stage": "failure_classification",
+              "status": "SKIPPED",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": 0,
+              "summary": "the script passed",
+              "details": {},
+              "artifacts": [],
+              "error": null
+            },
+            {
+              "stage": "ai_recovery",
+              "status": "SKIPPED",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": 0,
+              "summary": "the script passed",
+              "details": {},
+              "artifacts": [],
+              "error": null
+            },
+            {
+              "stage": "final_result",
+              "status": "COMPLETED",
+              "started_at": "2026-12-10T08:54:02.169121Z",
+              "finished_at": "2026-12-10T08:54:02.169121Z",
+              "duration_ms": 0,
+              "summary": "PASSED: Playwright script v1 passed and validated every expected result; it reproduced the AI execution",
+              "details": {
+                "previous_status": null
+              },
+              "artifacts": [],
+              "error": null
+            }
+          ],
+          "ai_run_id": "20261210-142117-83c4",
+          "ai_status": "passed",
+          "ai_execution": "output_demo_check\\runs\\20261210-142117-83c4\\TC-DEMO-001\\execution.json",
+          "locators_file": "output_demo_check\\runs\\20261210-142117-83c4\\TC-DEMO-001\\locators.json",
+          "script": "output_demo_check\\generated_scripts\\DEMO-SELFTEST\\TC-DEMO-001\\test_tc_demo_001_v001.py",
+          "script_version": 1,
+          "playwright_status": "PASSED",
+          "playwright_reason": null,
+          "playwright_artifacts": "C:\\Users\\shrad\\Downloads\\Zero_Touch_Regression\\output_demo_check\\script_runs\\20261210-142117-83c4\\DEMO-SELFTEST\\TC-DEMO-001",
+          "failure_classification": null,
+          "failure_classified_by": null,
+          "recovery_status": null,
+          "recovered_script_version": null,
+          "error_log": null
+        }
+      ],
+      "playwright_report": "output_demo_check\\reports\\playwright_20261210-142117-83c4_DEMO-SELFTEST.json",
+      "recovery_report": null,
+      "error": null
+    }
+  ],
+  "script_versions": {
+    "checked": 0,
+    "preserved": true,
+    "problems": []
+  },
+  "history_file": "output_demo_check\\history\\executions.jsonl",
+  "status_file": "output_demo_check\\pipeline\\20261210-142117-83c4\\status.json",
+  "warnings": []
+}

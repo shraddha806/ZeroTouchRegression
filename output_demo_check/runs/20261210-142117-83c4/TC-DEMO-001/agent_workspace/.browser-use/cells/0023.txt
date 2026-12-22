@@ -1,0 +1,3 @@
+page {'url': 'http://127.0.0.1:8765/help.html', 'title': 'Demo App - Help', 'w': 1366, 'h': 768, 'sx': 0, 'sy': 0, 'pw': 1366, 'ph': 768}
+heading [('Help center', 79)]
+visible headings [{'text': 'Help center', 'outer': '<h1>Help center</h1>', 'visible': True, 'count': 1}]

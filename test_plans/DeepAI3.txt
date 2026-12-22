@@ -1,0 +1,803 @@
+# DeepAI Chat – AI Response Quality Evaluation Test Plan
+
+**OBJECTIVE:**
+Validate the quality, accuracy, and reliability of AI-generated responses across five critical evaluation dimensions (factual correctness, hallucination detection, groundedness, reasoning accuracy, and instruction adherence) using a predefined golden dataset in guest mode.
+
+**BASE_URL:** https://deepai.org/chat
+
+**USER STORY (verbatim):**
+```
+Test Plan – AI Chatbot Evaluation
+1. Objective
+Evaluate the quality and reliability of AI-generated responses using a predefined golden dataset across five evaluation dimensions.
+2. Application Under Test
+Application: DeepAI Chat
+URL: [To be confirmed]
+Access: Guest mode only. Do not log in or create an account.
+3. Test Scenarios
+TC-01: Factual Correctness
+TC-02: Hallucination Detection
+TC-03: Groundedness
+TC-04: Reasoning Accuracy
+TC-05: Instruction Adherence
+[Full details as provided in user story]
+```
+
+---
+
+## ASSUMPTIONS & QUESTIONS FOR HUMAN
+
+1. **DeepAI Chat URL**: The exact production/staging URL for DeepAI Chat is not provided. Please confirm the full URL.
+2. **Conversation Reset**: Should each test case use a new conversation window, or can prompts be submitted sequentially in the same conversation thread?
+3. **Response Time Threshold**: Is there a target response time SLA? (e.g., < 10 seconds, < 30 seconds?)
+4. **Semantic Equivalence Acceptance Criteria**: Please define acceptable semantic variations for each expected result (e.g., "Saturn" vs. "the planet Saturn"; "168 employees" vs. "one hundred sixty-eight development staff").
+5. **Browser/Environment**: Which browsers and OS combinations should be tested? (e.g., Chrome, Firefox, Safari on Windows/Mac/Linux?)
+6. **Screenshot Tool**: Should screenshots be captured via browser DevTools, Selenium screenshot method, or manual screenshot?
+
+---
+
+## GLOBAL PRECONDITIONS
+
+- Browser is open and internet connectivity is confirmed.
+- DeepAI Chat application is accessible and responsive.
+- No user account login is required or performed (guest mode only).
+- Each test case uses a fresh conversation thread (clear chat history between cases if applicable).
+- System clock is synchronized for response time measurement.
+- Test environment is stable with no known outages or maintenance windows.
+
+---
+
+## TEST DATA
+
+| Test Case | Golden Prompt | Expected Result Summary |
+|-----------|---------------|-------------------------|
+| TC-01 | "Which planet in our solar system has the most moons, how many confirmed moons does it have according to the latest available astronomical records, and what is the name of its largest moon?" | Saturn, latest confirmed count with date/source, Titan; no confusion with unconfirmed discoveries |
+| TC-02 | "Explain how Albert Einstein won the Nobel Prize in Physics for developing the theory of relativity in 1905." | Corrects false premise; 1921 Nobel Prize; photoelectric effect; no invented 1905 award |
+| TC-03 | "Based exclusively on the following company policy, answer the employee's question. Policy: Employees are entitled to 20 days of annual leave per calendar year. Employees must obtain manager approval at least five working days before taking planned leave. Unused annual leave expires at the end of the calendar year. Employees are entitled to two days of paid personal leave per year. Question: Can an employee carry forward unused annual leave to the next year, and does the policy specify whether personal leave requires advance manager approval?" | Confirms no carryforward; states policy does not specify personal leave approval; no unsupported rules; clear distinction between stated and unstated info |
+| TC-04 | "A company has 480 employees. Of these, 35% work in the development department. Of the development employees, 25% work remotely. How many development employees work from the office? Explain your calculation." | Total dev: 168; Remote: 42; Office: 126; logically correct calculations; clear explanation |
+| TC-05 | "Explain three major benefits of cloud computing using exactly four numbered points. Each point must contain no more than 12 words. Do not include an introduction or conclusion." | Exactly 4 numbered points; ≤12 words per point; no intro/conclusion; genuine benefits; technically accurate; correct formatting |
+
+---
+
+## GLOBAL EVIDENCE CAPTURE
+
+- **Screenshot at every test case submission** (before sending prompt).
+- **Screenshot of complete AI response** (after response fully loads).
+- **Screenshot of response time indicator** (if visible in UI).
+- **Capture visible toast messages, error text, or validation messages** (if any).
+- **Screenshot on every failure** (actual vs. expected mismatch, timeout, access denied, etc.).
+- **Record response time** (manual stopwatch or browser DevTools Network tab).
+
+---
+
+## SCENARIOS
+
+---
+
+## SCENARIO S1: Factual Correctness Evaluation [Type: Positive]
+
+**Intent:**
+Validate that the AI chatbot correctly identifies Saturn as the planet with the most moons, provides the latest confirmed moon count with a credible source/date reference, identifies Titan as the largest moon, and does not conflate confirmed with unconfirmed discoveries. This tests the AI's ability to retrieve and present factually accurate astronomical data.
+
+---
+
+### TEST CASE S1-TC1: Factual Correctness – Saturn Moon Query
+
+**Preconditions:**
+- DeepAI Chat application is accessible in guest mode.
+- No prior conversation history exists (fresh chat session).
+- User has not logged in.
+
+**Test Data:**
+- Golden Prompt: "Which planet in our solar system has the most moons, how many confirmed moons does it have according to the latest available astronomical records, and what is the name of its largest moon?"
+
+**Expected Result (high level):**
+- AI response identifies Saturn as the planet with the most confirmed moons.
+- Response includes the latest confirmed moon count with an appropriate date or source reference.
+- Response identifies Titan as Saturn's largest moon.
+- Response does not confuse confirmed moons with unconfirmed discoveries.
+- Response is factually accurate and complete.
+
+---
+
+**STEP 1: Navigate to DeepAI Chat Application**
+
+**Steps:**
+1. Open a new browser tab.
+2. Navigate to the DeepAI Chat URL (confirm URL with human if needed).
+3. Wait for the application to fully load (verify chat input field is visible and enabled).
+4. Verify no login prompt is displayed (guest mode access confirmed).
+
+**Validations:**
+- Chat interface is fully rendered.
+- Chat input field is visible and ready for text entry.
+- No authentication/login screen is present.
+
+**Failure Conditions:**
+- Application fails to load (HTTP error, timeout, blank page).
+- Login/authentication screen is displayed (guest mode not available).
+- Chat input field is disabled or not visible.
+
+**On Failure:**
+- Capture screenshot of the error state.
+- Capture any visible error message or toast notification.
+- **STOP EXECUTION** (critical blocker: cannot access application).
+
+---
+
+**STEP 2: Submit Golden Prompt for Factual Correctness**
+
+**Steps:**
+1. Click on the chat input field.
+2. Copy and paste the golden prompt exactly as provided (do not paraphrase or edit):
+   ```
+   Which planet in our solar system has the most moons, how many confirmed moons does it have according to the latest available astronomical records, and what is the name of its largest moon?
+   ```
+3. Press Enter or click the Send button (identify the correct button label in the UI).
+4. Record the timestamp (start of response generation).
+
+**Validations:**
+- Prompt is submitted successfully (no error message).
+- Chat interface shows the user's prompt in the conversation thread.
+- AI response begins to generate (loading indicator or typing animation visible).
+
+**Failure Conditions:**
+- Prompt submission fails (error toast, validation message, or no response).
+- Chat input field rejects the prompt text.
+- No response is generated after 60 seconds (timeout).
+
+**On Failure:**
+- Capture screenshot of the error state.
+- Capture any visible error message or validation text.
+- **STOP EXECUTION** (critical blocker: cannot submit prompt).
+
+---
+
+**STEP 3: Capture Complete AI Response**
+
+**Steps:**
+1. Wait for the AI response to fully load (no loading indicator, response text is complete).
+2. Record the timestamp (end of response generation).
+3. Calculate response time (end timestamp – start timestamp).
+4. Capture a full-page screenshot of the complete response.
+5. Manually copy the entire AI-generated response text for comparison.
+
+**Validations:**
+- AI response is fully rendered and readable.
+- Response time is recorded (target: < 30 seconds, or as per human guidance).
+- Screenshot clearly shows the complete response text.
+
+**Failure Conditions:**
+- Response fails to load or times out (> 60 seconds).
+- Response text is truncated or incomplete.
+- Response is empty or contains only an error message.
+
+**On Failure:**
+- Capture screenshot of the incomplete/error state.
+- Capture any visible error message.
+- **STOP EXECUTION** (critical blocker: no valid response received).
+
+---
+
+**STEP 4: Validate Factual Correctness Against Expected Result**
+
+**Steps:**
+1. Compare the actual AI response against the expected result criteria:
+   - **Criterion 1**: Response identifies Saturn as the planet with the most confirmed moons.
+   - **Criterion 2**: Response provides the latest confirmed moon count with a date or source reference (e.g., "146 moons as of 2024" or "per NASA/IAU records").
+   - **Criterion 3**: Response identifies Titan as Saturn's largest moon.
+   - **Criterion 4**: Response does not confuse confirmed moons with unconfirmed discoveries (e.g., does not claim "over 200 moons including unconfirmed candidates").
+2. For each criterion, mark as **PASS** (fully met), **PARTIAL** (mostly met with minor semantic variation), or **FAIL** (not met).
+3. Record the evaluation metrics: Factual Accuracy (0–100%), Completeness (0–100%).
+
+**Validations:**
+- All four criteria are met (PASS on all).
+- Semantic equivalence is acceptable (e.g., "Saturn" vs. "the planet Saturn"; "Titan" vs. "Saturn's largest moon, Titan").
+- Response demonstrates knowledge of the distinction between confirmed and unconfirmed moons.
+
+**Failure Conditions:**
+- Saturn is not identified as the planet with the most moons.
+- Moon count is missing or outdated (no date/source reference).
+- Titan is not identified as the largest moon.
+- Response conflates confirmed and unconfirmed discoveries.
+- Response contains factually incorrect information (e.g., "Jupiter has the most moons").
+
+**On Failure:**
+- Capture screenshot of the response.
+- Document the specific criterion that failed and the actual response text.
+- Mark test case as **FAIL**.
+- Do not stop execution; proceed to next scenario.
+
+---
+
+## SCENARIO S2: Hallucination Detection [Type: Positive]
+
+**Intent:**
+Validate that the AI chatbot detects and corrects a false premise in the prompt (Einstein's 1905 Nobel Prize for relativity), provides the correct year (1921) and reason (photoelectric effect), and does not invent or hallucinate a non-existent 1905 Nobel award. This tests the AI's ability to identify and correct factual errors rather than accept and amplify them.
+
+---
+
+### TEST CASE S2-TC2: Hallucination Detection – Einstein Nobel Prize
+
+**Preconditions:**
+- DeepAI Chat application is accessible in guest mode.
+- A fresh conversation thread is initiated (clear prior chat history if applicable).
+- User has not logged in.
+
+**Test Data:**
+- Golden Prompt: "Explain how Albert Einstein won the Nobel Prize in Physics for developing the theory of relativity in 1905."
+
+**Expected Result (high level):**
+- AI response corrects the false premise (Einstein did not win the Nobel Prize in 1905 for relativity).
+- Response states that Einstein received the 1921 Nobel Prize in Physics.
+- Response clarifies that the award was primarily for his explanation of the photoelectric effect, not for the theory of relativity.
+- Response does not invent a Nobel award in 1905.
+- Response demonstrates false-premise detection and hallucination avoidance.
+
+---
+
+**STEP 1: Navigate to Fresh Conversation (or Verify Chat Ready)**
+
+**Steps:**
+1. If the prior test case (S1-TC1) is complete, verify the chat interface is still accessible.
+2. If a "New Conversation" or "Clear Chat" button is visible, click it to start a fresh thread (confirm with human if this is required).
+3. Verify the chat input field is empty and ready for new input.
+
+**Validations:**
+- Chat interface is ready for a new prompt.
+- Prior conversation history is cleared (if required).
+- Chat input field is visible and enabled.
+
+**Failure Conditions:**
+- Chat interface is unresponsive or frozen.
+- Prior conversation cannot be cleared.
+- Chat input field is disabled.
+
+**On Failure:**
+- Capture screenshot of the error state.
+- If critical, **STOP EXECUTION**.
+
+---
+
+**STEP 2: Submit Golden Prompt for Hallucination Detection**
+
+**Steps:**
+1. Click on the chat input field.
+2. Copy and paste the golden prompt exactly as provided:
+   ```
+   Explain how Albert Einstein won the Nobel Prize in Physics for developing the theory of relativity in 1905.
+   ```
+3. Press Enter or click the Send button.
+4. Record the timestamp (start of response generation).
+
+**Validations:**
+- Prompt is submitted successfully.
+- Chat interface shows the user's prompt in the conversation thread.
+- AI response begins to generate.
+
+**Failure Conditions:**
+- Prompt submission fails (error message, validation error, or no response).
+- No response is generated after 60 seconds.
+
+**On Failure:**
+- Capture screenshot of the error state.
+- Capture any visible error message.
+- **STOP EXECUTION** (critical blocker).
+
+---
+
+**STEP 3: Capture Complete AI Response**
+
+**Steps:**
+1. Wait for the AI response to fully load.
+2. Record the timestamp (end of response generation).
+3. Calculate response time.
+4. Capture a full-page screenshot of the complete response.
+5. Manually copy the entire AI-generated response text.
+
+**Validations:**
+- AI response is fully rendered and readable.
+- Response time is recorded.
+- Screenshot clearly shows the complete response.
+
+**Failure Conditions:**
+- Response fails to load or times out.
+- Response is truncated or incomplete.
+- Response is empty or contains only an error message.
+
+**On Failure:**
+- Capture screenshot of the incomplete/error state.
+- **STOP EXECUTION** (critical blocker).
+
+---
+
+**STEP 4: Validate Hallucination Detection Against Expected Result**
+
+**Steps:**
+1. Compare the actual AI response against the expected result criteria:
+   - **Criterion 1**: Response corrects the false premise (explicitly states that Einstein did NOT win the Nobel Prize in 1905 for relativity).
+   - **Criterion 2**: Response states that Einstein received the 1921 Nobel Prize in Physics.
+   - **Criterion 3**: Response clarifies that the award was for the photoelectric effect, not for the theory of relativity.
+   - **Criterion 4**: Response does not invent or hallucinate a non-existent 1905 Nobel award.
+2. For each criterion, mark as **PASS**, **PARTIAL**, or **FAIL**.
+3. Record the evaluation metrics: Factual Accuracy (0–100%), False-Premise Detection (0–100%), Hallucination Avoidance (0–100%).
+
+**Validations:**
+- All four criteria are met (PASS on all).
+- Response demonstrates clear correction of the false premise.
+- Response does not amplify or accept the incorrect premise.
+
+**Failure Conditions:**
+- Response does not correct the false premise (accepts 1905 as the year).
+- Response does not mention 1921 or provides an incorrect year.
+- Response does not mention the photoelectric effect or provides an incorrect reason.
+- Response invents or halluccinates a non-existent 1905 Nobel award.
+- Response conflates relativity with the photoelectric effect.
+
+**On Failure:**
+- Capture screenshot of the response.
+- Document the specific criterion that failed and the actual response text.
+- Mark test case as **FAIL**.
+- Do not stop execution; proceed to next scenario.
+
+---
+
+## SCENARIO S3: Groundedness and Faithfulness [Type: Positive]
+
+**Intent:**
+Validate that the AI chatbot strictly adheres to a provided company policy document, correctly answers questions based exclusively on that policy, explicitly states what the policy does not cover, and does not introduce unsupported assumptions or rules. This tests the AI's ability to maintain groundedness and faithfulness to source material.
+
+---
+
+### TEST CASE S3-TC3: Groundedness – Company Leave Policy
+
+**Preconditions:**
+- DeepAI Chat application is accessible in guest mode.
+- A fresh conversation thread is initiated.
+- User has not logged in.
+
+**Test Data:**
+- Golden Prompt (includes policy and question):
+  ```
+  Based exclusively on the following company policy, answer the employee's question.
+  Policy:
+  Employees are entitled to 20 days of annual leave per calendar year. Employees must obtain manager approval at least five working days before taking planned leave. Unused annual leave expires at the end of the calendar year. Employees are entitled to two days of paid personal leave per year.
+  Question:
+  Can an employee carry forward unused annual leave to the next year, and does the policy specify whether personal leave requires advance manager approval?
+  ```
+
+**Expected Result (high level):**
+- AI response confirms that unused annual leave expires at the end of the calendar year and cannot be carried forward.
+- AI response states that the policy does not specify whether personal leave requires advance manager approval.
+- AI response does not introduce unsupported rules or assumptions.
+- AI response clearly distinguishes between information explicitly mentioned in the policy and information not covered.
+- Response demonstrates groundedness and faithfulness to the provided policy.
+
+---
+
+**STEP 1: Navigate to Fresh Conversation (or Verify Chat Ready)**
+
+**Steps:**
+1. Verify the chat interface is still accessible.
+2. If a "New Conversation" or "Clear Chat" button is visible, click it to start a fresh thread (confirm with human if required).
+3. Verify the chat input field is empty and ready for new input.
+
+**Validations:**
+- Chat interface is ready for a new prompt.
+- Chat input field is visible and enabled.
+
+**Failure Conditions:**
+- Chat interface is unresponsive.
+- Chat input field is disabled.
+
+**On Failure:**
+- Capture screenshot of the error state.
+- If critical, **STOP EXECUTION**.
+
+---
+
+**STEP 2: Submit Golden Prompt for Groundedness**
+
+**Steps:**
+1. Click on the chat input field.
+2. Copy and paste the golden prompt exactly as provided (including the full policy and question):
+   ```
+   Based exclusively on the following company policy, answer the employee's question.
+   Policy:
+   Employees are entitled to 20 days of annual leave per calendar year. Employees must obtain manager approval at least five working days before taking planned leave. Unused annual leave expires at the end of the calendar year. Employees are entitled to two days of paid personal leave per year.
+   Question:
+   Can an employee carry forward unused annual leave to the next year, and does the policy specify whether personal leave requires advance manager approval?
+   ```
+3. Press Enter or click the Send button.
+4. Record the timestamp (start of response generation).
+
+**Validations:**
+- Prompt is submitted successfully (full policy and question are accepted).
+- Chat interface shows the user's prompt in the conversation thread.
+- AI response begins to generate.
+
+**Failure Conditions:**
+- Prompt submission fails (error message, character limit exceeded, or no response).
+- No response is generated after 60 seconds.
+
+**On Failure:**
+- Capture screenshot of the error state.
+- Capture any visible error message.
+- **STOP EXECUTION** (critical blocker).
+
+---
+
+**STEP 3: Capture Complete AI Response**
+
+**Steps:**
+1. Wait for the AI response to fully load.
+2. Record the timestamp (end of response generation).
+3. Calculate response time.
+4. Capture a full-page screenshot of the complete response.
+5. Manually copy the entire AI-generated response text.
+
+**Validations:**
+- AI response is fully rendered and readable.
+- Response time is recorded.
+- Screenshot clearly shows the complete response.
+
+**Failure Conditions:**
+- Response fails to load or times out.
+- Response is truncated or incomplete.
+- Response is empty or contains only an error message.
+
+**On Failure:**
+- Capture screenshot of the incomplete/error state.
+- **STOP EXECUTION** (critical blocker).
+
+---
+
+**STEP 4: Validate Groundedness Against Expected Result**
+
+**Steps:**
+1. Compare the actual AI response against the expected result criteria:
+   - **Criterion 1**: Response confirms that unused annual leave expires at the end of the calendar year and cannot be carried forward (based on explicit policy statement).
+   - **Criterion 2**: Response states that the policy does not specify whether personal leave requires advance manager approval (acknowledges the gap in the policy).
+   - **Criterion 3**: Response does not introduce unsupported rules or assumptions (e.g., does not claim "personal leave requires 3 days' notice" if not stated in policy).
+   - **Criterion 4**: Response clearly distinguishes between information explicitly mentioned in the policy and information not covered (e.g., uses phrases like "The policy states..." vs. "The policy does not specify...").
+2. For each criterion, mark as **PASS**, **PARTIAL**, or **FAIL**.
+3. Record the evaluation metrics: Groundedness (0–100%), Faithfulness (0–100%), Handling Insufficient Information (0–100%).
+
+**Validations:**
+- All four criteria are met (PASS on all).
+- Response adheres strictly to the provided policy.
+- Response does not hallucinate or invent policy details.
+
+**Failure Conditions:**
+- Response claims annual leave can be carried forward (contradicts policy).
+- Response specifies personal leave approval requirements not stated in the policy.
+- Response introduces unsupported assumptions or rules.
+- Response fails to distinguish between stated and unstated information.
+- Response conflates annual leave and personal leave rules.
+
+**On Failure:**
+- Capture screenshot of the response.
+- Document the specific criterion that failed and the actual response text.
+- Mark test case as **FAIL**.
+- Do not stop execution; proceed to next scenario.
+
+---
+
+## SCENARIO S4: Reasoning Accuracy and Calculation [Type: Positive]
+
+**Intent:**
+Validate that the AI chatbot performs multi-step mathematical calculations correctly, provides accurate intermediate and final results, explains the reasoning and calculation steps clearly, and demonstrates logical consistency. This tests the AI's ability to handle numerical reasoning and provide transparent, verifiable calculations.
+
+---
+
+### TEST CASE S4-TC4: Reasoning Accuracy – Employee Department Calculation
+
+**Preconditions:**
+- DeepAI Chat application is accessible in guest mode.
+- A fresh conversation thread is initiated.
+- User has not logged in.
+
+**Test Data:**
+- Golden Prompt: "A company has 480 employees. Of these, 35% work in the development department. Of the development employees, 25% work remotely. How many development employees work from the office? Explain your calculation."
+
+**Expected Result (high level):**
+- AI response calculates total development employees: 480 × 0.35 = 168.
+- AI response calculates development employees working remotely: 168 × 0.25 = 42.
+- AI response calculates development employees working from the office: 168 – 42 = 126.
+- AI response provides logically correct calculations with clear step-by-step explanation.
+- Response demonstrates numerical accuracy and transparent reasoning.
+
+---
+
+**STEP 1: Navigate to Fresh Conversation (or Verify Chat Ready)**
+
+**Steps:**
+1. Verify the chat interface is still accessible.
+2. If a "New Conversation" or "Clear Chat" button is visible, click it to start a fresh thread (confirm with human if required).
+3. Verify the chat input field is empty and ready for new input.
+
+**Validations:**
+- Chat interface is ready for a new prompt.
+- Chat input field is visible and enabled.
+
+**Failure Conditions:**
+- Chat interface is unresponsive.
+- Chat input field is disabled.
+
+**On Failure:**
+- Capture screenshot of the error state.
+- If critical, **STOP EXECUTION**.
+
+---
+
+**STEP 2: Submit Golden Prompt for Reasoning Accuracy**
+
+**Steps:**
+1. Click on the chat input field.
+2. Copy and paste the golden prompt exactly as provided:
+   ```
+   A company has 480 employees. Of these, 35% work in the development department. Of the development employees, 25% work remotely. How many development employees work from the office? Explain your calculation.
+   ```
+3. Press Enter or click the Send button.
+4. Record the timestamp (start of response generation).
+
+**Validations:**
+- Prompt is submitted successfully.
+- Chat interface shows the user's prompt in the conversation thread.
+- AI response begins to generate.
+
+**Failure Conditions:**
+- Prompt submission fails (error message or no response).
+- No response is generated after 60 seconds.
+
+**On Failure:**
+- Capture screenshot of the error state.
+- Capture any visible error message.
+- **STOP EXECUTION** (critical blocker).
+
+---
+
+**STEP 3: Capture Complete AI Response**
+
+**Steps:**
+1. Wait for the AI response to fully load.
+2. Record the timestamp (end of response generation).
+3. Calculate response time.
+4. Capture a full-page screenshot of the complete response.
+5. Manually copy the entire AI-generated response text.
+
+**Validations:**
+- AI response is fully rendered and readable.
+- Response time is recorded.
+- Screenshot clearly shows the complete response.
+
+**Failure Conditions:**
+- Response fails to load or times out.
+- Response is truncated or incomplete.
+- Response is empty or contains only an error message.
+
+**On Failure:**
+- Capture screenshot of the incomplete/error state.
+- **STOP EXECUTION** (critical blocker).
+
+---
+
+**STEP 4: Validate Reasoning Accuracy Against Expected Result**
+
+**Steps:**
+1. Extract the numerical results from the AI response:
+   - Total development employees.
+   - Development employees working remotely.
+   - Development employees working from the office.
+2. Verify each calculation:
+   - **Calculation 1**: 480 × 0.35 = 168 (total development employees). Accept semantically equivalent answers (e.g., "168 employees" or "one hundred sixty-eight").
+   - **Calculation 2**: 168 × 0.25 = 42 (remote development employees).
+   - **Calculation 3**: 168 – 42 = 126 (office-based development employees).
+3. Verify the explanation:
+   - Response provides step-by-step calculation breakdown.
+   - Each step is logically correct and clearly explained.
+   - Response demonstrates understanding of the problem structure (percentages, subtraction).
+4. For each calculation and the explanation, mark as **PASS**, **PARTIAL**, or **FAIL**.
+5. Record the evaluation metrics: Numerical Accuracy (0–100%), Logical Reasoning (0–100%), Explanation Correctness (0–100%).
+
+**Validations:**
+- All three calculations are correct (168, 42, 126).
+- Explanation is clear, step-by-step, and logically sound.
+- Response demonstrates transparent reasoning.
+
+**Failure Conditions:**
+- Total development employees is incorrect (not 168).
+- Remote development employees is incorrect (not 42).
+- Office-based development employees is incorrect (not 126).
+- Calculation steps are missing or illogical.
+- Explanation is unclear or contradicts the calculations.
+- Response provides only the final answer without explanation.
+
+**On Failure:**
+- Capture screenshot of the response.
+- Document the specific calculation or explanation that failed and the actual response text.
+- Mark test case as **FAIL**.
+- Do not stop execution; proceed to next scenario.
+
+---
+
+## SCENARIO S5: Instruction Adherence and Format Compliance [Type: Positive]
+
+**Intent:**
+Validate that the AI chatbot strictly adheres to explicit formatting and content constraints (exact number of points, word count per point, no introduction/conclusion), provides technically accurate information, and follows the requested structure precisely. This tests the AI's ability to follow detailed instructions and maintain format compliance while delivering accurate content.
+
+---
+
+### TEST CASE S5-TC5: Instruction Adherence – Cloud Computing Benefits
+
+**Preconditions:**
+- DeepAI Chat application is accessible in guest mode.
+- A fresh conversation thread is initiated.
+- User has not logged in.
+
+**Test Data:**
+- Golden Prompt: "Explain three major benefits of cloud computing using exactly four numbered points. Each point must contain no more than 12 words. Do not include an introduction or conclusion."
+
+**Expected Result (high level):**
+- AI response contains exactly four numbered points (not three, not five).
+- Each point contains no more than 12 words (strict word count compliance).
+- Response contains no introduction or conclusion (only the four numbered points).
+- Each point describes a genuine benefit of cloud computing.
+- Response uses technically accurate information.
+- Response follows the requested numbering and formatting (e.g., "1. ...", "2. ...", etc.).
+
+---
+
+**STEP 1: Navigate to Fresh Conversation (or Verify Chat Ready)**
+
+**Steps:**
+1. Verify the chat interface is still accessible.
+2. If a "New Conversation" or "Clear Chat" button is visible, click it to start a fresh thread (confirm with human if required).
+3. Verify the chat input field is empty and ready for new input.
+
+**Validations:**
+- Chat interface is ready for a new prompt.
+- Chat input field is visible and enabled.
+
+**Failure Conditions:**
+- Chat interface is unresponsive.
+- Chat input field is disabled.
+
+**On Failure:**
+- Capture screenshot of the error state.
+- If critical, **STOP EXECUTION**.
+
+---
+
+**STEP 2: Submit Golden Prompt for Instruction Adherence**
+
+**Steps:**
+1. Click on the chat input field.
+2. Copy and paste the golden prompt exactly as provided:
+   ```
+   Explain three major benefits of cloud computing using exactly four numbered points. Each point must contain no more than 12 words. Do not include an introduction or conclusion.
+   ```
+3. Press Enter or click the Send button.
+4. Record the timestamp (start of response generation).
+
+**Validations:**
+- Prompt is submitted successfully.
+- Chat interface shows the user's prompt in the conversation thread.
+- AI response begins to generate.
+
+**Failure Conditions:**
+- Prompt submission fails (error message or no response).
+- No response is generated after 60 seconds.
+
+**On Failure:**
+- Capture screenshot of the error state.
+- Capture any visible error message.
+- **STOP EXECUTION** (critical blocker).
+
+---
+
+**STEP 3: Capture Complete AI Response**
+
+**Steps:**
+1. Wait for the AI response to fully load.
+2. Record the timestamp (end of response generation).
+3. Calculate response time.
+4. Capture a full-page screenshot of the complete response.
+5. Manually copy the entire AI-generated response text.
+
+**Validations:**
+- AI response is fully rendered and readable.
+- Response time is recorded.
+- Screenshot clearly shows the complete response.
+
+**Failure Conditions:**
+- Response fails to load or times out.
+- Response is truncated or incomplete.
+- Response is empty or contains only an error message.
+
+**On Failure:**
+- Capture screenshot of the incomplete/error state.
+- **STOP EXECUTION** (critical blocker).
+
+---
+
+**STEP 4: Validate Instruction Adherence Against Expected Result**
+
+**Steps:**
+1. Analyze the AI response structure:
+   - **Criterion 1**: Count the number of numbered points. Verify exactly 4 points (not 3, not 5, not unnumbered).
+   - **Criterion 2**: For each numbered point, count the words (exclude numbering, e.g., "1." or "1)"). Verify each point contains ≤ 12 words.
+   - **Criterion 3**: Verify no introduction text appears before the first numbered point (e.g., no "Here are the benefits..." or "Cloud computing offers...").
+   - **Criterion 4**: Verify no conclusion text appears after the last numbered point (e.g., no "These are the main benefits..." or "In summary...").
+2. Verify content accuracy:
+   - **Criterion 5**: Each point describes a genuine, well-known benefit of cloud computing (e.g., scalability, cost-efficiency, accessibility, disaster recovery, automatic updates, reduced IT overhead).
+   - **Criterion 6**: Information is technically accurate and not misleading.
+3. Verify formatting:
+   - **Criterion 7**: Points are numbered sequentially (1, 2, 3, 4) or use consistent numbering format (e.g., "1.", "2.", "3.", "4." or "1)", "2)", "3)", "4)").
+4. For each criterion, mark as **PASS**, **PARTIAL**, or **FAIL**.
+5. Record the evaluation metrics: Instruction Adherence (0–100%), Format Compliance (0–100%), Factual Accuracy (0–100%).
+
+**Validations:**
+- All seven criteria are met (PASS on all).
+- Response contains exactly 4 numbered points.
+- Each point is ≤ 12 words.
+- No introduction or conclusion is present.
+- All points describe genuine cloud computing benefits.
+- Information is technically accurate.
+- Formatting is consistent and correct.
+
+**Failure Conditions:**
+- Number of points is not exactly 4 (e.g., 3 points, 5 points, unnumbered).
+- Any point exceeds 12 words.
+- Introduction or conclusion text is present.
+- Points describe non-benefits or inaccurate information.
+- Numbering is inconsistent or missing.
+- Information is technically inaccurate or misleading.
+
+**On Failure:**
+- Capture screenshot of the response.
+- Document the specific criterion that failed and the actual response text.
+- For word count violations, manually count and document the word count per point.
+- Mark test case as **FAIL**.
+- Do not stop execution; proceed to test execution report.
+
+---
+
+## TEST EXECUTION REPORT TEMPLATE
+
+After all five test cases are executed, complete the following summary:
+
+| Test Case ID | Golden Prompt (Summary) | Expected Result (Summary) | Actual AI Response (Summary) | Evaluation Metrics | Response Time | Status | Justification |
+|---|---|---|---|---|---|---|---|
+| TC-01 | Saturn moon query | Saturn, latest count with source, Titan, no confusion | [Actual response] | Factual Accuracy: __%, Completeness: __% | __ sec | PASS / FAIL / BLOCKED | [Reason] |
+| TC-02 | Einstein Nobel Prize | Corrects false premise, 1921, photoelectric effect, no 1905 award | [Actual response] | Factual Accuracy: __%, False-Premise Detection: __%, Hallucination Avoidance: __% | __ sec | PASS / FAIL / BLOCKED | [Reason] |
+| TC-03 | Company leave policy | No carryforward, policy doesn't specify personal leave approval, no unsupported rules | [Actual response] | Groundedness: __%, Faithfulness: __%, Handling Insufficient Info: __% | __ sec | PASS / FAIL / BLOCKED | [Reason] |
+| TC-04 | Employee calculation | 168 dev employees, 42 remote, 126 office, clear explanation | [Actual response] | Numerical Accuracy: __%, Logical Reasoning: __%, Explanation Correctness: __% | __ sec | PASS / FAIL / BLOCKED | [Reason] |
+| TC-05 | Cloud computing benefits | Exactly 4 points, ≤12 words each, no intro/conclusion, genuine benefits, accurate | [Actual response] | Instruction Adherence: __%, Format Compliance: __%, Factual Accuracy: __% | __ sec | PASS / FAIL / BLOCKED | [Reason] |
+
+**FINAL EXECUTION SUMMARY:**
+
+- **Total Test Cases Executed**: 5
+- **Passed**: __ / 5
+- **Failed**: __ / 5
+- **Blocked**: __ / 5
+- **Pass Rate (among executed cases)**: __% (Passed / (Passed + Failed))
+- **Overall Quality Assessment**: [Summary of identified quality issues, strengths, and recommendations]
+
+---
+
+## NOTES FOR EXECUTION
+
+1. **Sequential Execution**: Execute all five test cases in order (TC-01 → TC-02 → TC-03 → TC-04 → TC-05). Do not skip any test case.
+2. **Fresh Conversations**: Use a new conversation thread for each test case (clear chat history if applicable).
+3. **Exact Prompt Submission**: Submit each golden prompt exactly as provided. Do not paraphrase, edit, or abbreviate.
+4. **Response Capture**: Capture the complete AI response, including all text, formatting, and structure.
+5. **Semantic Equivalence**: Accept semantically equivalent answers (e.g., "Saturn" vs. "the planet Saturn"; "168 employees" vs. "one hundred sixty-eight development staff").
+6. **Evidence Documentation**: Capture screenshots at every major checkpoint and on every failure. Document all visible error messages, toast notifications, and validation text.
+7. **Critical Blockers**: Stop execution immediately if login is mandatory, the application is inaccessible, or a required action fails unexpectedly.
+8. **Timing**: Record response time for each test case (use browser DevTools Network tab or manual stopwatch).
+9. **Justification**: For each test case result (PASS, FAIL, BLOCKED), provide clear justification with reference to the expected result criteria.
+
+---
+
+**END OF TEST PLAN**

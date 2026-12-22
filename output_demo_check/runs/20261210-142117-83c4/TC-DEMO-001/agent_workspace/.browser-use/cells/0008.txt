@@ -1,0 +1,4 @@
+visibility {'rect': {'x': 483.484375, 'y': 98.4375, 'w': 127, 'h': 19}, 'visible': True, 'top': '<select id="country" name="country">\n      <option value="">Choose a country</option>\n      <option value="in">India</option>\n      <option value="de">Germany</option>\n      <option value="us">United States</option>\n    </select>'}
+selection action True
+page {'url': 'http://127.0.0.1:8765/profile.html', 'title': 'Demo App - Profile', 'w': 1366, 'h': 768, 'sx': 0, 'sy': 0, 'pw': 1366, 'ph': 768}
+selection {'value': 'de', 'selected': 'Germany'}

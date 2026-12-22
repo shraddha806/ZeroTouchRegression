@@ -1,0 +1,708 @@
+# Amazon Gaming Laptop Product Discovery & Navigation Test Plan
+
+OBJECTIVE:
+Validate end-to-end user journey for discovering gaming laptops, applying price-based sorting, navigating product details, and expanding specification sections on Amazon India without errors or broken navigation paths.
+
+BASE_URL: https://www.amazon.in/
+
+USER STORY (verbatim):
+"""
+Session ZT-MWW10D6D — Test Case 
+=============================== 
+Format: Test case 
+Generated: 2026-11-25T11:16:52.218Z 
+Duration: 2 minutes 13 seconds 
+Meaningful steps: 15 
+ 
+Session duration: 2 minutes 12 seconds 
+Recorded actions: 15 
+First action: 2026-11-25T11:14:19.219000+00:00 
+Last action: 2026-11-25T11:16:31.836000+00:00 
+ 
+**Test Case ID:** ZT‑MWW10D6D‑01   
+**Title:** Verify end‑to‑end browsing, sorting and product‑detail navigation for gaming laptops on Amazon India
+ 
+--- 
+ 
+### Objective 
+Confirm that a user can locate gaming laptops, apply a "Price: Low to High" sort, view multiple product pages, and expand specific specification sections (Processor, Memory, Input Devices) without errors. 
+ 
+### Preconditions 
+Tester has a stable internet connection and a supported web browser.   
+No active Amazon account login is required for browsing product listings.   
+The browser cache is cleared to avoid stale content.   
+ 
+### Test Data (inferred) 
+| Data Item | Value | 
+|-----------|-------| 
+| Search keyword | `laptop for gaming` | 
+| First product selected | **MSI Modern 14, AMD Ryzen 5 7430U** | 
+| Second product selected | **Lenovo LOQ AMD Ryzen 7 250 – NVIDIA RTX 5050 8GB** | 
+| Specification sections to expand | Processor, Memory, Input Devices | 
+| Expected sort order | Ascending price (lowest‑priced items first) | 
+ 
+### Test Steps & Expected Results   
+ 
+| Step | Action | Expected Result | 
+|------|--------|-----------------| 
+| 1 | **Navigate** to `https://www.amazon.in/`. | Amazon India homepage loads; title contains "Amazon" and the logo is visible. | 
+| 2 | **Click** the "laptop for gaming" link/thumbnail on the homepage. | Search results page for "laptop for gaming" opens; URL contains `s?k=laptop+for+gaming`. | 
+| 3 | **Navigate** directly to the URL `https://www.amazon.in/s?k=laptop+for+gaming…` (recorded navigation). | The same search results page is displayed, confirming the URL resolves correctly. | 
+| 4 | **Click** the "Sort by: Featured" dropdown. | The sort dropdown expands, showing sorting options (e.g., Featured, Price: Low to High, etc.). | 
+| 5 | **Click** the "Price: Low to High" option. | The product list refreshes; items are reordered so the lowest‑priced laptop appears first. | 
+| 6 | **Navigate** to the refreshed search results page (`...s?...`). | The page reflects the applied sort; URL may include a sort parameter (`s=price-asc-rank`). | 
+| 7 | **Click** the product **MSI Modern 14, AMD Ryzen 5 7430U**. | Product detail page for the MSI laptop loads; page title contains "MSI Modern 14" and the main image is displayed. | 
+| 8 | **Navigate** to the MSI product URL (`.../dp/B0FS7JV3PV...`). | The same MSI product page is shown, confirming the direct link works and all key product information (price, rating, specifications) is present. | 
+| 9 | **Click** the product **Lenovo LOQ AMD Ryzen 7 250 – NVIDIA RTX 5050 8GB** from the MSI page's "Customers also bought" carousel. | Lenovo product detail page loads; title includes "Lenovo LOQ AMD Ryzen 7 250". | 
+|10| **Navigate** to the Lenovo product URL (`.../dp/B0H6PQTXFH...`).| The Lenovo product page is displayed with full specifications, price, and "Add to Cart" button. | 
+|11| **Click** the "See more" link under the product description. | Additional description text expands, revealing the full marketing copy without truncation. | 
+|12| **Click** the "See more product details" link. | The complete technical details table becomes visible, showing all attributes (e.g., OS, storage, dimensions). | 
+|13| **Click** the "Processor" tab/section within the product details. | Processor information (model, cores, speed) is displayed; other sections remain collapsed. | 
+|14| **Click** the "Memory" tab/section. | Memory specifications (size, type, speed) appear; previously opened sections stay collapsed. | 
+|15| **Click** the "Input Devices" tab/section. | Input device details (keyboard layout, touchpad) are shown; the UI reflects the active tab correctly. | 
+ 
+### Post‑conditions 
+The browser remains on the Lenovo product page with all selected specification sections expanded as per the last action.   
+No error messages or broken links were encountered during the flow.   
+ 
+### Duration 
+Total execution time recorded for this session: **2 minutes 12 seconds (132 617 ms)**.
+"""
+
+---
+
+## SUMMARY
+Amazon India gaming laptop product discovery, sorting, and specification navigation flow validation.
+
+---
+
+## ASSUMPTIONS & QUESTIONS FOR HUMAN
+
+1. **Product Availability:** Are the specific products (MSI Modern 14 B0FS7JV3PV and Lenovo LOQ B0H6PQTXFH) guaranteed to be in stock and available during test execution? If not, should we use dynamic product selection based on sort order?
+2. **"Customers also bought" Carousel:** Is the Lenovo LOQ guaranteed to appear in the MSI product's "Customers also bought" section, or should we navigate directly to the Lenovo product URL instead?
+3. **Specification Sections:** Are "Processor," "Memory," and "Input Devices" guaranteed to be expandable tabs/sections on all gaming laptop product pages, or only on specific products?
+4. **Browser Support:** Should this plan cover multiple browsers (Chrome, Firefox, Safari, Edge) or a single browser?
+
+---
+
+## GLOBAL PRECONDITIONS
+
+- Tester has a stable internet connection and a supported web browser (Chrome latest, Firefox latest, or Safari latest).
+- Browser cache and cookies are cleared before test execution to ensure fresh state.
+- No active Amazon account login is required; all steps are performed as an anonymous user.
+- Amazon India website (amazon.in) is accessible and not under maintenance.
+- Test execution occurs during business hours when product inventory and search results are stable.
+
+---
+
+## TEST DATA
+
+| Data Item | Value |
+|-----------|-------|
+| Base URL | https://www.amazon.in/ |
+| Search Keyword | laptop for gaming |
+| First Product | MSI Modern 14, AMD Ryzen 5 7430U (ASIN: B0FS7JV3PV) |
+| Second Product | Lenovo LOQ AMD Ryzen 7 250 – NVIDIA RTX 5050 8GB (ASIN: B0H6PQTXFH) |
+| Sort Option | Price: Low to High |
+| Specification Sections | Processor, Memory, Input Devices |
+
+---
+
+## GLOBAL EVIDENCE CAPTURE
+
+- **Screenshot at major checkpoints:** Homepage load, search results page, sort application, product detail pages (MSI and Lenovo), specification section expansions.
+- **Screenshot on every failure:** Any navigation error, missing element, broken link, or unexpected page state.
+- **Capture visible text:** Toast messages, error messages, validation text, page titles, product names, prices, and specification details.
+
+---
+
+## SCENARIOS
+
+==================================================
+SCENARIO S1: End-to-End Gaming Laptop Discovery, Sorting, and Product Navigation [Type: Positive]
+==================================================
+
+**Intent:**
+Validate the complete user journey from homepage to gaming laptop search, price-based sorting, multi-product navigation, and specification section expansion. This is the primary business flow and must execute without errors.
+
+---
+
+### TEST CASE S1-TC1: Homepage Load and Search Initiation
+---
+
+**Preconditions:**
+- Browser is open and cache is cleared.
+- No prior navigation history in the current session.
+
+**Test Data:**
+- Base URL: https://www.amazon.in/
+- Search keyword: "laptop for gaming"
+
+**Expected Result (high level):**
+- Amazon India homepage loads successfully with visible logo and search interface.
+- User can initiate search for gaming laptops via homepage link or search bar.
+
+---
+
+**STEP 1: Navigate to Amazon India Homepage**
+---
+
+**Steps:**
+1. Open browser and navigate to https://www.amazon.in/
+2. Wait for page to fully load (DOM ready, images rendered).
+3. Verify page title contains "Amazon" or "amazon.in".
+4. Verify Amazon logo is visible in the header.
+5. Verify search bar is visible and functional.
+
+**Validations:**
+- Page title matches expected Amazon India homepage.
+- Logo is rendered without broken image indicators.
+- Search bar is present and clickable.
+- No HTTP errors (4xx, 5xx) in browser console.
+
+**Failure Conditions:**
+- Page fails to load within 10 seconds.
+- Page title does not contain "Amazon".
+- Logo is missing or broken.
+- Search bar is not visible or clickable.
+
+**On Failure:**
+- Capture full-page screenshot.
+- Capture browser console errors.
+- Capture page title and URL.
+- **STOP EXECUTION** (critical: cannot reach homepage).
+
+---
+
+**STEP 2: Initiate Gaming Laptop Search**
+---
+
+**Steps:**
+1. Locate the search bar on the homepage.
+2. Click the search bar to focus it.
+3. Type "laptop for gaming" into the search field.
+4. Press Enter or click the Search button.
+5. Wait for search results page to load.
+
+**Validations:**
+- Search results page loads within 8 seconds.
+- URL contains `s?k=laptop+for+gaming` or similar search parameter.
+- Page title reflects the search query (e.g., "laptop for gaming - Buy online at best prices in India | Amazon.in").
+- Product listing is visible with multiple gaming laptop results.
+- Sort dropdown is visible (default: "Sort by: Featured").
+
+**Failure Conditions:**
+- Search results page fails to load.
+- URL does not contain search parameter.
+- No products are displayed.
+- Sort dropdown is missing.
+
+**On Failure:**
+- Capture full-page screenshot.
+- Capture URL and page title.
+- Capture visible error messages or empty state text.
+- **STOP EXECUTION** (critical: cannot reach search results).
+
+---
+
+### TEST CASE S1-TC2: Sort Application (Price: Low to High)
+---
+
+**Preconditions:**
+- Search results page for "laptop for gaming" is loaded and visible.
+- Sort dropdown is visible with default value "Sort by: Featured".
+
+**Test Data:**
+- Sort option to select: "Price: Low to High"
+
+**Expected Result (high level):**
+- Sort dropdown expands and displays available sort options.
+- User selects "Price: Low to High" option.
+- Product list refreshes and reorders with lowest-priced items first.
+- URL updates to reflect the applied sort parameter.
+
+---
+
+**STEP 3: Open Sort Dropdown**
+---
+
+**Steps:**
+1. Locate the "Sort by: Featured" dropdown on the search results page.
+2. Click the dropdown to expand it.
+3. Wait for dropdown menu to render (max 2 seconds).
+4. Verify all sort options are visible.
+
+**Validations:**
+- Dropdown expands without errors.
+- Sort options are visible (e.g., Featured, Price: Low to High, Price: High to Low, Avg. Customer Review, Newest Arrivals).
+- "Price: Low to High" option is present and clickable.
+
+**Failure Conditions:**
+- Dropdown fails to expand.
+- Sort options are not visible.
+- "Price: Low to High" option is missing.
+
+**On Failure:**
+- Capture full-page screenshot showing dropdown state.
+- Capture visible sort options text.
+- **STOP EXECUTION** (critical: cannot apply sort).
+
+---
+
+**STEP 4: Select Price: Low to High Sort**
+---
+
+**Steps:**
+1. Click the "Price: Low to High" option in the dropdown.
+2. Wait for page to refresh and products to reorder (max 5 seconds).
+3. Verify URL updates with sort parameter (e.g., `s=price-asc-rank`).
+4. Verify product list is reordered with lowest-priced item first.
+5. Capture the name and price of the first product in the sorted list.
+
+**Validations:**
+- Page refreshes without errors.
+- URL contains sort parameter indicating ascending price order.
+- First product in list has the lowest price visible on the page.
+- Product titles, prices, and images are rendered correctly.
+- Sort dropdown now shows "Sort by: Price: Low to High" as selected.
+
+**Failure Conditions:**
+- Page fails to refresh after sort selection.
+- URL does not update with sort parameter.
+- Products are not reordered (still in featured order).
+- First product price is higher than subsequent products.
+
+**On Failure:**
+- Capture full-page screenshot of sorted results.
+- Capture URL and sort dropdown state.
+- Capture first 3 product prices for comparison.
+- **STOP EXECUTION** (critical: sort not applied).
+
+---
+
+### TEST CASE S1-TC3: First Product Navigation (MSI Modern 14)
+---
+
+**Preconditions:**
+- Search results page is displayed with "Price: Low to High" sort applied.
+- Product list is visible and sorted by ascending price.
+
+**Test Data:**
+- Target product: MSI Modern 14, AMD Ryzen 5 7430U
+- Expected ASIN: B0FS7JV3PV
+- Expected URL pattern: `.../dp/B0FS7JV3PV`
+
+**Expected Result (high level):**
+- User clicks on MSI Modern 14 product from search results.
+- Product detail page loads with full product information (title, price, rating, images, specifications).
+- Direct navigation to product URL also resolves correctly.
+
+---
+
+**STEP 5: Click MSI Modern 14 Product**
+---
+
+**Steps:**
+1. Locate the "MSI Modern 14, AMD Ryzen 5 7430U" product in the search results list.
+2. Click on the product title or image to navigate to product detail page.
+3. Wait for product detail page to load (max 8 seconds).
+4. Verify page title contains "MSI Modern 14".
+5. Verify product image is displayed.
+6. Verify price, rating, and "Add to Cart" button are visible.
+
+**Validations:**
+- Product detail page loads without errors.
+- Page title contains "MSI Modern 14".
+- URL contains ASIN (B0FS7JV3PV) in the format `.../dp/B0FS7JV3PV`.
+- Product image is rendered.
+- Price is displayed and is a valid number.
+- Rating (stars and count) is visible.
+- "Add to Cart" button is present and clickable.
+
+**Failure Conditions:**
+- Product detail page fails to load.
+- Page title does not contain "MSI Modern 14".
+- URL does not contain the expected ASIN.
+- Product image is broken or missing.
+- Price or rating is not displayed.
+
+**On Failure:**
+- Capture full-page screenshot of product detail page.
+- Capture page title and URL.
+- Capture visible product information (price, rating, image state).
+- **STOP EXECUTION** (critical: cannot reach product detail).
+
+---
+
+**STEP 6: Direct Navigation to MSI Product URL**
+---
+
+**Steps:**
+1. Note the current URL (should contain `.../dp/B0FS7JV3PV`).
+2. Construct the direct product URL: `https://www.amazon.in/dp/B0FS7JV3PV` (or use the full URL from the browser).
+3. Navigate directly to this URL in a new browser tab or by entering it in the address bar.
+4. Wait for page to load (max 8 seconds).
+5. Verify the same product detail page is displayed.
+
+**Validations:**
+- Direct URL navigation resolves successfully.
+- Product detail page loads with identical content to the previous navigation.
+- Page title, price, rating, and specifications match.
+- No 404 or error pages are displayed.
+
+**Failure Conditions:**
+- Direct URL navigation results in 404 or error page.
+- Product detail page does not load.
+- Content differs from the previous navigation.
+
+**On Failure:**
+- Capture full-page screenshot of direct navigation result.
+- Capture URL and page title.
+- Capture error message if present.
+- **STOP EXECUTION** (critical: direct URL navigation broken).
+
+---
+
+### TEST CASE S1-TC4: Second Product Navigation (Lenovo LOQ) via Carousel
+---
+
+**Preconditions:**
+- MSI Modern 14 product detail page is displayed.
+- "Customers also bought" carousel is visible on the page.
+
+**Test Data:**
+- Target product: Lenovo LOQ AMD Ryzen 7 250 – NVIDIA RTX 5050 8GB
+- Expected ASIN: B0H6PQTXFH
+- Expected URL pattern: `.../dp/B0H6PQTXFH`
+
+**Expected Result (high level):**
+- User locates and clicks the Lenovo LOQ product in the "Customers also bought" carousel.
+- Lenovo product detail page loads with full product information.
+- Direct navigation to Lenovo product URL also resolves correctly.
+
+---
+
+**STEP 7: Locate and Click Lenovo LOQ in Carousel**
+---
+
+**Steps:**
+1. Scroll down on the MSI product page to locate the "Customers also bought" section.
+2. Verify the carousel is visible and contains product thumbnails.
+3. Locate the "Lenovo LOQ AMD Ryzen 7 250 – NVIDIA RTX 5050 8GB" product in the carousel.
+4. Click on the Lenovo product thumbnail or title.
+5. Wait for Lenovo product detail page to load (max 8 seconds).
+
+**Validations:**
+- "Customers also bought" carousel is visible and scrollable.
+- Lenovo LOQ product is present in the carousel.
+- Lenovo product detail page loads without errors.
+- Page title contains "Lenovo LOQ AMD Ryzen 7 250".
+- URL contains ASIN (B0H6PQTXFH) in the format `.../dp/B0H6PQTXFH`.
+- Product image, price, rating, and "Add to Cart" button are visible.
+
+**Failure Conditions:**
+- "Customers also bought" carousel is not visible.
+- Lenovo LOQ product is not found in the carousel.
+- Lenovo product detail page fails to load.
+- Page title does not contain "Lenovo LOQ".
+- URL does not contain the expected ASIN.
+
+**On Failure:**
+- Capture full-page screenshot of MSI page (carousel area).
+- Capture full-page screenshot of Lenovo product detail page (if loaded).
+- Capture page title and URL.
+- Capture visible error messages.
+- **STOP EXECUTION** (critical: cannot navigate to second product).
+
+---
+
+**STEP 8: Direct Navigation to Lenovo Product URL**
+---
+
+**Steps:**
+1. Note the current URL (should contain `.../dp/B0H6PQTXFH`).
+2. Construct the direct product URL: `https://www.amazon.in/dp/B0H6PQTXFH` (or use the full URL from the browser).
+3. Navigate directly to this URL in a new browser tab or by entering it in the address bar.
+4. Wait for page to load (max 8 seconds).
+5. Verify the same product detail page is displayed.
+
+**Validations:**
+- Direct URL navigation resolves successfully.
+- Product detail page loads with identical content to the previous navigation.
+- Page title, price, rating, and specifications match.
+- No 404 or error pages are displayed.
+
+**Failure Conditions:**
+- Direct URL navigation results in 404 or error page.
+- Product detail page does not load.
+- Content differs from the previous navigation.
+
+**On Failure:**
+- Capture full-page screenshot of direct navigation result.
+- Capture URL and page title.
+- Capture error message if present.
+- **STOP EXECUTION** (critical: direct URL navigation broken).
+
+---
+
+### TEST CASE S1-TC5: Product Description Expansion
+---
+
+**Preconditions:**
+- Lenovo LOQ product detail page is displayed.
+- Product description section is visible with truncated text.
+
+**Test Data:**
+- Link to click: "See more" (under product description)
+
+**Expected Result (high level):**
+- User clicks "See more" link to expand the full product description.
+- Full marketing copy is revealed without truncation.
+- Link state changes (e.g., "See less" appears).
+
+---
+
+**STEP 9: Expand Product Description**
+---
+
+**Steps:**
+1. Locate the product description section on the Lenovo product page.
+2. Verify the description text is truncated (ends with "..." or similar indicator).
+3. Locate the "See more" link below the truncated description.
+4. Click the "See more" link.
+5. Wait for description to expand (max 2 seconds).
+6. Verify full description text is now visible.
+
+**Validations:**
+- "See more" link is present and clickable.
+- Description expands without page reload or errors.
+- Full marketing copy is displayed without truncation.
+- "See less" link appears (or "See more" link state changes).
+- No console errors or broken elements.
+
+**Failure Conditions:**
+- "See more" link is not found.
+- Description fails to expand.
+- Full text is still truncated after expansion.
+- Page reloads unexpectedly.
+
+**On Failure:**
+- Capture full-page screenshot of description area.
+- Capture visible description text (before and after if possible).
+- Capture "See more" link state.
+- Continue execution (non-critical).
+
+---
+
+### TEST CASE S1-TC6: Product Details Table Expansion
+---
+
+**Preconditions:**
+- Lenovo LOQ product detail page is displayed.
+- Product description is expanded (from previous test case).
+
+**Test Data:**
+- Link to click: "See more product details"
+
+**Expected Result (high level):**
+- User clicks "See more product details" link to reveal the complete technical specifications table.
+- All product attributes (OS, storage, dimensions, etc.) are displayed.
+- Link state changes or table becomes fully visible.
+
+---
+
+**STEP 10: Expand Product Details Table**
+---
+
+**Steps:**
+1. Scroll down to locate the product details section on the Lenovo product page.
+2. Verify a technical details table is visible with key attributes (e.g., OS, Storage, Processor, RAM).
+3. Locate the "See more product details" link (typically below a collapsed or partial table).
+4. Click the "See more product details" link.
+5. Wait for the details table to expand (max 2 seconds).
+6. Verify all attributes are now visible (OS, Storage, Dimensions, Weight, Warranty, etc.).
+
+**Validations:**
+- "See more product details" link is present and clickable.
+- Details table expands without page reload or errors.
+- Complete technical attributes are displayed.
+- Table rows are properly formatted and readable.
+- No console errors or broken elements.
+
+**Failure Conditions:**
+- "See more product details" link is not found.
+- Details table fails to expand.
+- Attributes are still partially hidden after expansion.
+- Page reloads unexpectedly.
+
+**On Failure:**
+- Capture full-page screenshot of details section.
+- Capture visible attributes and table state.
+- Capture "See more product details" link state.
+- Continue execution (non-critical).
+
+---
+
+### TEST CASE S1-TC7: Specification Section Expansion (Processor, Memory, Input Devices)
+---
+
+**Preconditions:**
+- Lenovo LOQ product detail page is displayed.
+- Product details table is expanded (from previous test case).
+- Specification sections (Processor, Memory, Input Devices) are visible as collapsible tabs or sections.
+
+**Test Data:**
+- Sections to expand: Processor, Memory, Input Devices
+
+**Expected Result (high level):**
+- User clicks on each specification section to expand and view detailed information.
+- Each section expands independently without affecting others.
+- Specification details are displayed correctly (model, cores, speed, size, type, keyboard layout, touchpad, etc.).
+
+---
+
+**STEP 11: Expand Processor Specification Section**
+---
+
+**Steps:**
+1. Locate the "Processor" tab or section header in the product details area.
+2. Verify the section is currently collapsed (indicated by a "+" icon, arrow, or similar).
+3. Click the "Processor" section to expand it.
+4. Wait for the section to expand (max 2 seconds).
+5. Verify processor information is displayed (e.g., "AMD Ryzen 7 250", cores, speed, cache).
+
+**Validations:**
+- "Processor" section is present and clickable.
+- Section expands without page reload or errors.
+- Processor details are displayed (model, cores, speed, cache).
+- Section state changes visually (e.g., "+" becomes "-", arrow rotates).
+- Other sections remain collapsed.
+
+**Failure Conditions:**
+- "Processor" section is not found.
+- Section fails to expand.
+- Processor details are not displayed.
+- Other sections unexpectedly expand or collapse.
+
+**On Failure:**
+- Capture full-page screenshot of specification sections.
+- Capture visible processor details.
+- Capture section state indicators.
+- Continue execution (non-critical).
+
+---
+
+**STEP 12: Expand Memory Specification Section**
+---
+
+**Steps:**
+1. Locate the "Memory" tab or section header in the product details area.
+2. Verify the section is currently collapsed.
+3. Click the "Memory" section to expand it.
+4. Wait for the section to expand (max 2 seconds).
+5. Verify memory information is displayed (e.g., "16GB", "DDR5", "5600MHz").
+6. Verify the "Processor" section remains collapsed or in its previous state.
+
+**Validations:**
+- "Memory" section is present and clickable.
+- Section expands without page reload or errors.
+- Memory details are displayed (size, type, speed).
+- Section state changes visually.
+- "Processor" section state is not affected (remains expanded or collapsed as before).
+
+**Failure Conditions:**
+- "Memory" section is not found.
+- Section fails to expand.
+- Memory details are not displayed.
+- "Processor" section unexpectedly collapses.
+
+**On Failure:**
+- Capture full-page screenshot of specification sections.
+- Capture visible memory details.
+- Capture section state indicators.
+- Continue execution (non-critical).
+
+---
+
+**STEP 13: Expand Input Devices Specification Section**
+---
+
+**Steps:**
+1. Locate the "Input Devices" tab or section header in the product details area.
+2. Verify the section is currently collapsed.
+3. Click the "Input Devices" section to expand it.
+4. Wait for the section to expand (max 2 seconds).
+5. Verify input device information is displayed (e.g., "Keyboard layout", "Touchpad type", "Backlit keyboard").
+6. Verify the "Processor" and "Memory" sections remain in their previous states.
+
+**Validations:**
+- "Input Devices" section is present and clickable.
+- Section expands without page reload or errors.
+- Input device details are displayed (keyboard layout, touchpad, backlit status).
+- Section state changes visually.
+- "Processor" and "Memory" sections are not affected.
+
+**Failure Conditions:**
+- "Input Devices" section is not found.
+- Section fails to expand.
+- Input device details are not displayed.
+- Other sections unexpectedly collapse.
+
+**On Failure:**
+- Capture full-page screenshot of specification sections.
+- Capture visible input device details.
+- Capture section state indicators.
+- Continue execution (non-critical).
+
+---
+
+**STEP 14: Verify Final State**
+---
+
+**Steps:**
+1. Verify all three specification sections (Processor, Memory, Input Devices) are expanded and visible.
+2. Verify each section displays its respective details without truncation or errors.
+3. Verify the page remains on the Lenovo LOQ product detail page.
+4. Verify no console errors or broken elements are present.
+5. Capture final state screenshot.
+
+**Validations:**
+- All three sections are expanded and visible simultaneously.
+- Each section displays complete and accurate information.
+- Page URL remains `.../dp/B0H6PQTXFH`.
+- Page title contains "Lenovo LOQ AMD Ryzen 7 250".
+- No console errors or broken links.
+
+**Failure Conditions:**
+- Any section fails to remain expanded.
+- Information is truncated or incomplete.
+- Page has navigated away or reloaded.
+- Console errors are present.
+
+**On Failure:**
+- Capture full-page screenshot of final state.
+- Capture console errors if present.
+- Capture page title and URL.
+- Continue execution (non-critical).
+
+---
+
+## POST-CONDITIONS
+
+- Browser remains on the Lenovo LOQ product detail page with all three specification sections (Processor, Memory, Input Devices) expanded.
+- No error messages, broken links, or console errors were encountered during the entire flow.
+- All navigation steps (search → sort → product 1 → product 2 → specifications) completed successfully.
+- Total execution time is approximately 2–3 minutes.
+
+---
+
+## EXECUTION NOTES
+
+- **Critical Failures (STOP):** Homepage load, search results page load, sort application, first product detail page load, second product detail page load, direct URL navigation failures.
+- **Non-Critical Failures (CONTINUE):** Description expansion, details table expansion, specification section expansion (these are enhancements; core navigation is validated).
+- **Evidence:** Capture screenshots at all major checkpoints and on every failure. Capture visible text (titles, prices, errors) for validation.
+- **Browser Compatibility:** Execute on Chrome (latest), Firefox (latest), and Safari (latest) if multi-browser coverage is required.
+
+---
+
+**END OF TEST PLAN**

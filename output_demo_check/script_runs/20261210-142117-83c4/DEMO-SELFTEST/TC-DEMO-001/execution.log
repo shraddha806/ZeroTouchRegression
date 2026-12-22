@@ -1,0 +1,17 @@
+  [PASSED ] START Open the application (0.0s)
+  [PASSED ] S1 Open the sign-in page (0.0s)
+  [PASSED ] S2 Enter the username (0.0s)
+  [PASSED ] S3 Enter the password (0.0s)
+  [PASSED ] S4 Click the Sign in button (0.9s)
+  [PASSED ] S5 Select the country (0.0s)
+  [PASSED ] S6 Tick the newsletter checkbox (0.0s)
+  [PASSED ] S7 Choose the Pro plan (0.1s)
+  [PASSED ] S8 Click the Save button (0.0s)
+  [PASSED ] S9 Confirm the changes in the dialog (0.0s)
+  [PASSED ] S10 Click Delete account and accept the browser confirmation (0.0s)
+  [PASSED ] S11 Open the Help link (0.1s)
+  [PASSED ] S12 Check the Help center heading text (0.0s)
+  [PASSED ] EXPECTED Verify the test case expected results (0.0s)
+TC-DEMO-001: PASSED (1.9s)
+.
+1 passed in 2.12s

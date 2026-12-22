@@ -1,0 +1,2 @@
+page {'url': 'http://127.0.0.1:8765/login.html', 'title': 'Demo App - Sign in', 'w': 1366, 'h': 768, 'sx': 0, 'sy': 0, 'pw': 1366, 'ph': 768}
+username {'value': 'alice', 'outer': '<input id="username" name="username" autocomplete="off" placeholder="Enter username" style="">', 'count': 1}

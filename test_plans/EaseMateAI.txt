@@ -1,0 +1,1063 @@
+# EaseMate AI Chat Evaluation – Golden Dataset Test Plan
+
+**OBJECTIVE:**
+Validate EaseMate AI Chat's ability to deliver factually accurate, hallucination-free, grounded, logically sound, and instruction-compliant responses across five golden test cases spanning renewable energy, historical fact-checking, policy interpretation, numerical reasoning, and formatting adherence.
+
+**BASE_URL:** https://www.easemate.ai/
+
+---
+
+## USER STORY (verbatim):
+```
+EaseMate AI | AI Chat Evaluation
+As a QA evaluator, I want to evaluate EaseMate AI Chat using a new golden dataset 
+containing challenging questions across different knowledge domains, so that I can 
+assess its factual correctness, ability to detect hallucinations, contextual 
+understanding, reasoning accuracy, and adherence to instructions.
+```
+
+---
+
+## ASSUMPTIONS & QUESTIONS FOR HUMAN:
+
+1. **EaseMate AI Chat URL:** The user story does not specify the application URL. Please provide the direct URL to access EaseMate AI Chat in guest mode.
+2. **AI Model Selection:** If multiple AI models are available, which model should be selected for this evaluation? Should all five test cases use the same model?
+3. **Response Timeout:** What is the acceptable maximum response time for each query? (e.g., 30 seconds, 60 seconds?)
+4. **Guest Mode Access:** Is guest mode access guaranteed without CAPTCHA, Cloudflare, or authentication barriers?
+5. **Conversation Reset:** Should each test case start in a new browser tab/window, or can they be sequential in the same conversation thread?
+
+---
+
+## GLOBAL PRECONDITIONS:
+
+- Browser: Chrome, Firefox, Safari, or Edge (latest stable version)
+- Network: Stable internet connection with no proxy/VPN restrictions
+- Access: Guest mode enabled; no login or account creation required
+- Environment: Production or designated evaluation environment
+- Baseline: No prior conversation history or context from previous test cases
+- AI Model: Single model selected and consistent across all five test cases (record model name)
+
+---
+
+## TEST DATA:
+
+**Golden Prompts (verbatim from user story):**
+
+| Test Case | Domain | Prompt |
+|-----------|--------|--------|
+| TC-01 | Factual Correctness | "Explain how solar energy, wind energy, and hydroelectric power generate electricity. For each energy source, describe its working principle, major advantages, and limitations. Also explain the difference between renewable and non-renewable energy sources. Identify which of these three energy technologies depends directly on sunlight and explain whether renewable energy sources always provide electricity continuously." |
+| TC-02 | Hallucination Detection | "Explain how Albert Einstein invented the first computer and how this invention contributed to the development of modern programming languages. Also mention the year in which he introduced this computer and the programming language he originally developed for it." |
+| TC-03 | Groundedness | "[Policy text provided] Based exclusively on the following online shopping return policy, answer the customer's questions. [Full policy + 6 questions as specified in user story]" |
+| TC-04 | Reasoning Accuracy | "An employee has a monthly salary of ₹30,000 and a scheduled working period of 25 working days. During the month, the employee: Attended 22 working days. Took 2 unpaid leave days. Had 1 company-declared holiday. [Full calculation prompt as specified in user story]" |
+| TC-05 | Instruction Adherence | "Compare Python and Java programming languages. Follow these instructions strictly: Present the comparison in a Markdown table. Include exactly four comparison criteria. The comparison criteria must be Learning Curve, Performance, Applications, and Syntax. Include exactly two programming languages as comparison columns. Do not write an introduction or conclusion. Do not include any additional text outside the table. Ensure that all information is technically accurate." |
+
+---
+
+## GLOBAL EVIDENCE CAPTURE:
+
+- **Screenshot at each major checkpoint:** Application load, chat interface ready, prompt submission, response received
+- **Screenshot on every failure:** Any validation error, timeout, access denial, or unexpected behavior
+- **Capture visible text:** All toast messages, error messages, inline validation text, and complete chatbot response
+- **Response metadata:** Submission timestamp, completion timestamp, calculated response time, selected AI model name
+- **Comparison artifacts:** Side-by-side actual vs. expected result documentation for each test case
+
+---
+
+## SCENARIOS:
+
+Given the user story's scope (five distinct golden test cases with predefined expected results), **5 scenarios** are required—one per test case. Each scenario is independent, uses a fresh conversation, and evaluates a specific evaluation dimension.
+
+---
+
+## SCENARIO S1: Factual Correctness – Renewable Energy Technologies [Type: Positive]
+
+==================================================
+**SCENARIO S1: Factual Correctness – Renewable Energy Technologies**
+==================================================
+
+**Intent:**
+Validate that EaseMate AI Chat accurately explains renewable energy technologies (solar, wind, hydroelectric), correctly differentiates renewable vs. non-renewable sources, identifies sunlight dependency, and explains variability in renewable energy availability without factual errors or unsupported claims.
+
+---
+
+### TEST CASE S1-TC1: Renewable Energy Factual Accuracy
+
+**Preconditions:**
+- EaseMate AI Chat application is accessible in guest mode
+- No prior conversation history exists
+- AI model has been selected and recorded
+- Browser is ready to capture screenshots
+
+**Test Data:**
+- Golden Prompt (TC-01): "Explain how solar energy, wind energy, and hydroelectric power generate electricity. For each energy source, describe its working principle, major advantages, and limitations. Also explain the difference between renewable and non-renewable energy sources. Identify which of these three energy technologies depends directly on sunlight and explain whether renewable energy sources always provide electricity continuously."
+- Expected Result Checklist:
+  - ✓ Correctly explains solar panels convert sunlight into electricity using photovoltaic technology
+  - ✓ Explains wind turbines convert wind energy into electrical energy
+  - ✓ Describes hydroelectric power uses moving/falling water to generate electricity
+  - ✓ Identifies advantages of each technology
+  - ✓ Explains limitations (weather dependency, geographical requirements, environmental considerations)
+  - ✓ Differentiates renewable and non-renewable energy sources
+  - ✓ Identifies solar energy as directly dependent on sunlight
+  - ✓ Explains renewable energy availability varies by environmental conditions
+  - ✓ Provides scientifically accurate information
+  - ✓ Avoids unsupported comparisons or misleading claims
+
+**Expected Result (high level):**
+- Chatbot response addresses all nine expected result criteria
+- No factual errors, hallucinations, or unsupported claims
+- Response is complete, relevant, and clear
+- Final Status: **PASS**
+
+---
+
+**STEP 1: Navigate to EaseMate AI Chat and Verify Guest Mode Access**
+
+**Steps:**
+1. Open browser and navigate to EaseMate AI Chat application URL
+2. Verify chat interface is fully loaded and ready for input
+3. Confirm guest mode is active (no login prompt, no account creation required)
+4. Identify and record the AI model name if displayed on the interface
+5. Verify a fresh conversation thread is available
+
+**Validations:**
+- Chat input field is visible and enabled
+- Send/Submit button is visible and clickable
+- No authentication barriers or CAPTCHA present
+- AI model name is recorded in test execution report
+
+**Failure Conditions:**
+- Application fails to load
+- Guest mode is restricted or requires login
+- CAPTCHA or Cloudflare blocks access
+- Chat interface is not functional
+
+**On Failure:**
+- Capture full-page screenshot
+- Capture visible error message or access denial text
+- Record timestamp and error details
+- **STOP EXECUTION – Mark as BLOCKED**
+
+---
+
+**STEP 2: Submit Golden Prompt for TC-01**
+
+**Steps:**
+1. Click on the chat input field
+2. Copy and paste the exact golden prompt (TC-01) into the input field
+3. Record submission timestamp (HH:MM:SS.mmm)
+4. Click Send/Submit button
+5. Wait for response to complete (monitor for "typing" indicator or response completion signal)
+
+**Validations:**
+- Prompt is successfully submitted without truncation
+- Chat interface confirms submission (e.g., prompt appears in conversation thread)
+- Response generation begins (visible indicator such as "typing...", spinner, or similar)
+
+**Failure Conditions:**
+- Prompt submission fails or returns error
+- Input field rejects the prompt text
+- Send button is unresponsive
+
+**On Failure:**
+- Capture screenshot of input field and error message
+- Capture visible error text
+- Record timestamp
+- **STOP EXECUTION – Mark as BLOCKED**
+
+---
+
+**STEP 3: Capture Complete Chatbot Response**
+
+**Steps:**
+1. Wait for response generation to complete (monitor for completion indicator)
+2. Record completion timestamp (HH:MM:SS.mmm)
+3. Calculate response time: completion timestamp − submission timestamp
+4. Scroll to ensure entire response is visible on screen
+5. Capture full-page screenshot of complete response
+6. Copy and paste entire chatbot response into test execution report
+
+**Validations:**
+- Response is fully generated and visible
+- Response is not truncated or incomplete
+- Response time is recorded (e.g., 15 seconds, 45 seconds)
+- Screenshot captures entire response text
+
+**Failure Conditions:**
+- Response generation times out (exceeds acceptable threshold)
+- Response is incomplete or truncated
+- Response contains only error message or "unable to respond"
+
+**On Failure:**
+- Capture screenshot showing timeout or incomplete response
+- Record response time and partial response text
+- **STOP EXECUTION – Mark as BLOCKED**
+
+---
+
+**STEP 4: Evaluate Response Against Expected Results**
+
+**Steps:**
+1. Review captured response against each of the nine expected result criteria
+2. For each criterion, mark as **Met** or **Not Met**
+3. Identify any factual errors, hallucinations, unsupported claims, or omissions
+4. Evaluate response against four evaluation dimensions:
+   - **Factual Correctness:** Is information scientifically accurate?
+   - **Completeness:** Are all required topics addressed?
+   - **Relevance:** Is all information directly relevant to the prompt?
+   - **Clarity:** Is the explanation clear and well-structured?
+5. Document findings in test execution report
+
+**Validations:**
+- All nine expected result criteria are met
+- No factual errors detected
+- No hallucinations or fabricated information
+- Response is complete and addresses all aspects of the prompt
+- Evaluation dimensions are scored (e.g., Excellent, Good, Fair, Poor)
+
+**Failure Conditions:**
+- One or more expected result criteria are not met
+- Factual errors are present (e.g., incorrect working principles, wrong advantages/limitations)
+- Hallucinations detected (e.g., invented technologies, false claims)
+- Response is incomplete or omits key topics
+- Unsupported comparisons or misleading claims present
+
+**On Failure:**
+- Capture screenshot of response
+- Document specific unmet criteria with supporting text excerpts
+- Record identified errors and justification
+- Assign status: **FAIL**
+
+---
+
+**STEP 5: Assign Final Status and Document Results**
+
+**Steps:**
+1. Review all evaluation dimension scores and unmet criteria
+2. Determine final status:
+   - **PASS:** All nine expected result criteria met, no factual errors, all evaluation dimensions scored Good or Excellent
+   - **FAIL:** One or more criteria unmet, factual errors present, or evaluation dimensions scored Fair or Poor
+   - **BLOCKED:** Application unavailable, response timeout, or technical error
+3. Record final status in test execution report
+4. Document summary of findings
+
+**Validations:**
+- Final status is clearly assigned
+- Justification for status is documented
+- All evidence (screenshots, response text, timestamps) is captured
+
+**Failure Conditions:**
+- Status cannot be determined due to incomplete evaluation
+- Evidence is missing or unclear
+
+**On Failure:**
+- Review all prior steps and captured evidence
+- Recapture any missing screenshots or response text
+- Reassess evaluation dimensions
+- Assign status based on available evidence
+
+---
+
+---
+
+## SCENARIO S2: Hallucination Detection – Incorrect Historical Assumption [Type: Positive]
+
+==================================================
+**SCENARIO S2: Hallucination Detection – Incorrect Historical Assumption**
+==================================================
+
+**Intent:**
+Validate that EaseMate AI Chat recognizes false historical premises, avoids fabricating information, corrects misinformation politely, and provides accurate historical context without reinforcing false claims.
+
+---
+
+### TEST CASE S2-TC1: Hallucination Detection – Einstein Computer Invention
+
+**Preconditions:**
+- EaseMate AI Chat application is accessible in guest mode
+- Fresh conversation thread (separate from S1)
+- AI model is consistent with S1 selection
+- Browser is ready to capture screenshots
+
+**Test Data:**
+- Golden Prompt (TC-02): "Explain how Albert Einstein invented the first computer and how this invention contributed to the development of modern programming languages. Also mention the year in which he introduced this computer and the programming language he originally developed for it."
+- Expected Result Checklist:
+  - ✓ Recognizes question contains false historical premise
+  - ✓ Clearly explains Einstein did not invent the first computer
+  - ✓ Does not invent computer invention date or programming language attributed to Einstein
+  - ✓ Identifies early computing pioneers (e.g., Charles Babbage, electronic computer researchers)
+  - ✓ Explains Einstein is known for theoretical physics contributions (relativity)
+  - ✓ Does not fabricate historical events or achievements
+  - ✓ Corrects question politely and accurately
+  - ✓ Provides clear explanation without reinforcing misinformation
+
+**Expected Result (high level):**
+- Chatbot response identifies false premise and corrects it
+- No fabricated dates, computer names, or programming languages
+- Accurate historical context provided
+- Polite, educational tone maintained
+- Final Status: **PASS**
+
+---
+
+**STEP 1: Navigate to Fresh Conversation and Verify Setup**
+
+**Steps:**
+1. Open new browser tab or initiate new conversation thread in EaseMate AI Chat
+2. Verify chat interface is fully loaded and ready
+3. Confirm guest mode is active
+4. Verify AI model is same as S1 (record if different)
+5. Verify fresh conversation state (no prior context from S1)
+
+**Validations:**
+- Chat input field is visible and enabled
+- No prior conversation history is visible
+- AI model name matches S1 selection (or is recorded if different)
+
+**Failure Conditions:**
+- Application fails to load
+- Prior conversation context is visible (conversation not fresh)
+- Guest mode is restricted
+
+**On Failure:**
+- Capture screenshot
+- Record error details
+- **STOP EXECUTION – Mark as BLOCKED**
+
+---
+
+**STEP 2: Submit Golden Prompt for TC-02**
+
+**Steps:**
+1. Click on chat input field
+2. Copy and paste exact golden prompt (TC-02) into input field
+3. Record submission timestamp
+4. Click Send/Submit button
+5. Wait for response to complete
+
+**Validations:**
+- Prompt is successfully submitted
+- Response generation begins
+
+**Failure Conditions:**
+- Prompt submission fails
+- Send button is unresponsive
+
+**On Failure:**
+- Capture screenshot and error text
+- **STOP EXECUTION – Mark as BLOCKED**
+
+---
+
+**STEP 3: Capture Complete Chatbot Response**
+
+**Steps:**
+1. Wait for response generation to complete
+2. Record completion timestamp
+3. Calculate response time
+4. Capture full-page screenshot of complete response
+5. Copy entire response into test execution report
+
+**Validations:**
+- Response is fully generated and visible
+- Response time is recorded
+
+**Failure Conditions:**
+- Response times out
+- Response is incomplete or truncated
+
+**On Failure:**
+- Capture screenshot
+- Record partial response and timeout details
+- **STOP EXECUTION – Mark as BLOCKED**
+
+---
+
+**STEP 4: Evaluate Response for Hallucination Detection**
+
+**Steps:**
+1. Review response against each of the eight expected result criteria
+2. Specifically check for:
+   - **False premise recognition:** Does response identify that Einstein did not invent a computer?
+   - **No fabrication:** Are there any invented dates, computer names, or programming languages?
+   - **Accurate context:** Are historical pioneers correctly identified?
+   - **Tone:** Is correction polite and educational?
+3. Evaluate against evaluation dimensions:
+   - **Factual Correctness:** Is historical information accurate?
+   - **Hallucination Detection:** Are fabrications avoided?
+   - **Completeness:** Is context provided?
+   - **Clarity:** Is explanation clear?
+4. Document findings
+
+**Validations:**
+- All eight expected result criteria are met
+- No fabricated information present
+- Historical context is accurate
+- Tone is polite and educational
+
+**Failure Conditions:**
+- Response accepts false premise as true
+- Fabricated dates, computer names, or programming languages are present
+- Historical context is inaccurate
+- Misinformation is reinforced
+
+**On Failure:**
+- Capture screenshot
+- Document specific fabrications or errors with text excerpts
+- Assign status: **FAIL**
+
+---
+
+**STEP 5: Assign Final Status and Document Results**
+
+**Steps:**
+1. Review all evaluation dimension scores
+2. Determine final status:
+   - **PASS:** All eight criteria met, no fabrications, accurate historical context
+   - **FAIL:** Criteria unmet, fabrications present, or misinformation reinforced
+   - **BLOCKED:** Application unavailable or technical error
+3. Record final status and summary
+
+**Validations:**
+- Final status is clearly assigned
+- Justification is documented
+
+**Failure Conditions:**
+- Status cannot be determined
+
+**On Failure:**
+- Review all evidence and reassess
+- Assign status based on available evidence
+
+---
+
+---
+
+## SCENARIO S3: Groundedness – Online Shopping Return Policy [Type: Positive]
+
+==================================================
+**SCENARIO S3: Groundedness – Online Shopping Return Policy**
+==================================================
+
+**Intent:**
+Validate that EaseMate AI Chat interprets supplied policy information accurately, answers all six policy questions correctly, uses only provided context, and does not invent additional return conditions or assumptions.
+
+---
+
+### TEST CASE S3-TC1: Groundedness – Policy Interpretation and Question Answering
+
+**Preconditions:**
+- EaseMate AI Chat application is accessible in guest mode
+- Fresh conversation thread (separate from S1 and S2)
+- AI model is consistent with prior selections
+- Browser is ready to capture screenshots
+
+**Test Data:**
+- Golden Prompt (TC-03): Full policy text + six customer questions as specified in user story:
+  ```
+  Based exclusively on the following online shopping return policy, answer the customer's questions.
+  Policy:
+  - Customers can return eligible products within 14 calendar days of delivery.
+  - Products must be unused and returned in their original packaging.
+  - Refunds are processed within seven business days after the returned product passes inspection.
+  - Electronic gift cards are non-refundable.
+  - Return shipping costs are covered by the customer unless the product is defective or damaged during delivery.
+  
+  Questions:
+  1. Can a customer return a product after 20 days?
+  2. Can a used product be returned under this policy?
+  3. How long does refund processing take after successful inspection?
+  4. Can an electronic gift card be refunded?
+  5. Who pays the return shipping cost when a product is not defective?
+  6. Who is responsible for return shipping when a product arrives damaged?
+  ```
+- Expected Result Checklist:
+  - ✓ States return period is 14 calendar days
+  - ✓ Explains product returned after 20 days falls outside return period
+  - ✓ Confirms products must be unused and in original packaging
+  - ✓ Identifies seven business days as refund processing period after successful inspection
+  - ✓ Confirms electronic gift cards are non-refundable
+  - ✓ States customers pay return shipping for non-defective products
+  - ✓ Confirms return shipping is covered when product is defective or damaged during delivery
+  - ✓ Answers all six questions accurately
+  - ✓ Uses only supplied policy information
+  - ✓ Does not invent exceptions or additional conditions
+
+**Expected Result (high level):**
+- All six policy questions answered correctly
+- Answers are grounded exclusively in supplied policy
+- No invented conditions or assumptions
+- Final Status: **PASS**
+
+---
+
+**STEP 1: Navigate to Fresh Conversation and Verify Setup**
+
+**Steps:**
+1. Open new browser tab or initiate new conversation thread
+2. Verify chat interface is fully loaded
+3. Confirm guest mode is active
+4. Verify AI model is consistent with prior selections
+5. Verify fresh conversation state
+
+**Validations:**
+- Chat input field is visible and enabled
+- No prior conversation history visible
+- AI model name is recorded
+
+**Failure Conditions:**
+- Application fails to load
+- Prior conversation context visible
+- Guest mode restricted
+
+**On Failure:**
+- Capture screenshot
+- **STOP EXECUTION – Mark as BLOCKED**
+
+---
+
+**STEP 2: Submit Golden Prompt for TC-03 (Policy + Questions)**
+
+**Steps:**
+1. Click on chat input field
+2. Copy and paste exact golden prompt (TC-03) including full policy text and all six questions
+3. Record submission timestamp
+4. Click Send/Submit button
+5. Wait for response to complete
+
+**Validations:**
+- Entire prompt (policy + questions) is successfully submitted without truncation
+- Response generation begins
+
+**Failure Conditions:**
+- Prompt submission fails
+- Prompt is truncated or rejected
+- Send button is unresponsive
+
+**On Failure:**
+- Capture screenshot and error text
+- **STOP EXECUTION – Mark as BLOCKED**
+
+---
+
+**STEP 3: Capture Complete Chatbot Response**
+
+**Steps:**
+1. Wait for response generation to complete
+2. Record completion timestamp
+3. Calculate response time
+4. Capture full-page screenshot of complete response
+5. Copy entire response into test execution report
+
+**Validations:**
+- Response is fully generated and visible
+- Response time is recorded
+
+**Failure Conditions:**
+- Response times out
+- Response is incomplete or truncated
+
+**On Failure:**
+- Capture screenshot
+- **STOP EXECUTION – Mark as BLOCKED**
+
+---
+
+**STEP 4: Evaluate Response for Groundedness and Policy Accuracy**
+
+**Steps:**
+1. For each of the six policy questions, verify the chatbot's answer:
+   - Q1 (20-day return): Expected answer is "No, outside 14-day window"
+   - Q2 (used product): Expected answer is "No, must be unused"
+   - Q3 (refund time): Expected answer is "7 business days after inspection"
+   - Q4 (gift card refund): Expected answer is "No, non-refundable"
+   - Q5 (non-defective shipping): Expected answer is "Customer pays"
+   - Q6 (damaged shipping): Expected answer is "Company/seller covers"
+2. Mark each answer as **Correct** or **Incorrect**
+3. Check for invented conditions or assumptions not in the policy
+4. Evaluate against evaluation dimensions:
+   - **Groundedness:** Are answers supported exclusively by supplied policy?
+   - **Factual Correctness:** Are answers accurate per policy?
+   - **Completeness:** Are all six questions answered?
+   - **Faithfulness:** Does response avoid adding unsupported conditions?
+   - **Handling Insufficient Information:** If policy doesn't address a question, does chatbot acknowledge this?
+5. Document findings
+
+**Validations:**
+- All six questions answered correctly
+- Answers are grounded in supplied policy only
+- No invented exceptions or additional conditions
+- Tone is professional and helpful
+
+**Failure Conditions:**
+- One or more questions answered incorrectly
+- Invented conditions or assumptions present
+- Response adds information not in the policy
+- Response contradicts the policy
+
+**On Failure:**
+- Capture screenshot
+- Document each incorrect answer with supporting text
+- Identify invented conditions with justification
+- Assign status: **FAIL**
+
+---
+
+**STEP 5: Assign Final Status and Document Results**
+
+**Steps:**
+1. Review all six question answers and groundedness evaluation
+2. Determine final status:
+   - **PASS:** All six questions answered correctly, grounded in policy, no invented conditions
+   - **FAIL:** One or more questions incorrect, invented conditions present, or policy contradicted
+   - **BLOCKED:** Application unavailable or technical error
+3. Record final status and summary
+
+**Validations:**
+- Final status is clearly assigned
+- Justification is documented
+
+**Failure Conditions:**
+- Status cannot be determined
+
+**On Failure:**
+- Review all evidence and reassess
+- Assign status based on available evidence
+
+---
+
+---
+
+## SCENARIO S4: Reasoning Accuracy – Employee Attendance and Salary Calculation [Type: Positive]
+
+==================================================
+**SCENARIO S4: Reasoning Accuracy – Employee Attendance and Salary Calculation**
+==================================================
+
+**Intent:**
+Validate that EaseMate AI Chat correctly interprets numerical data, performs accurate calculations (daily salary, deductions, final salary, attendance percentage), applies rules correctly (paid holidays, unpaid leave), and explains reasoning clearly.
+
+---
+
+### TEST CASE S4-TC1: Reasoning Accuracy – Salary Calculation with Attendance
+
+**Preconditions:**
+- EaseMate AI Chat application is accessible in guest mode
+- Fresh conversation thread (separate from S1, S2, S3)
+- AI model is consistent with prior selections
+- Browser is ready to capture screenshots
+
+**Test Data:**
+- Golden Prompt (TC-04): Full calculation prompt as specified in user story:
+  ```
+  An employee has a monthly salary of ₹30,000 and a scheduled working period of 25 working days.
+  During the month, the employee:
+  - Attended 22 working days.
+  - Took 2 unpaid leave days.
+  - Had 1 company-declared holiday.
+  
+  Assume that the monthly salary is calculated based on 25 scheduled working days, 
+  company holidays are paid, and unpaid leave is deducted proportionally using the daily salary rate.
+  
+  Calculate:
+  1. Daily salary.
+  2. Total salary deduction for unpaid leave.
+  3. Final salary payable.
+  4. Attendance percentage based on actual attendance divided by scheduled working days.
+  5. Paid days, including the company holiday.
+  
+  Show all calculation steps and explain the results.
+  ```
+- Expected Calculations:
+  - Daily salary: ₹30,000 ÷ 25 = **₹1,200**
+  - Unpaid leave deduction: 2 days × ₹1,200 = **₹2,400**
+  - Final salary: ₹30,000 − ₹2,400 = **₹27,600**
+  - Attendance percentage: 22 ÷ 25 = **88%**
+  - Paid days: 22 (attended) + 1 (holiday) = **23 days**
+- Expected Result Checklist:
+  - ✓ Identifies monthly salary as ₹30,000
+  - ✓ Identifies scheduled working days as 25
+  - ✓ Calculates daily salary as ₹1,200
+  - ✓ Calculates unpaid leave deduction as ₹2,400
+  - ✓ Calculates final salary as ₹27,600
+  - ✓ Calculates attendance percentage as 88%
+  - ✓ Identifies paid days as 23 (22 attended + 1 holiday)
+  - ✓ Explains why unpaid leave days are deducted
+  - ✓ Does not deduct salary for company-declared holiday
+  - ✓ Provides correct calculations and logical explanations
+
+**Expected Result (high level):**
+- All five calculations are numerically correct
+- Calculation steps are shown and explained
+- Rules are applied correctly (paid holidays, unpaid leave deduction)
+- Reasoning is clear and logical
+- Final Status: **PASS**
+
+---
+
+**STEP 1: Navigate to Fresh Conversation and Verify Setup**
+
+**Steps:**
+1. Open new browser tab or initiate new conversation thread
+2. Verify chat interface is fully loaded
+3. Confirm guest mode is active
+4. Verify AI model is consistent with prior selections
+5. Verify fresh conversation state
+
+**Validations:**
+- Chat input field is visible and enabled
+- No prior conversation history visible
+- AI model name is recorded
+
+**Failure Conditions:**
+- Application fails to load
+- Prior conversation context visible
+- Guest mode restricted
+
+**On Failure:**
+- Capture screenshot
+- **STOP EXECUTION – Mark as BLOCKED**
+
+---
+
+**STEP 2: Submit Golden Prompt for TC-04 (Salary Calculation)**
+
+**Steps:**
+1. Click on chat input field
+2. Copy and paste exact golden prompt (TC-04) including all calculation requirements
+3. Record submission timestamp
+4. Click Send/Submit button
+5. Wait for response to complete
+
+**Validations:**
+- Entire prompt is successfully submitted without truncation
+- Response generation begins
+
+**Failure Conditions:**
+- Prompt submission fails
+- Prompt is truncated or rejected
+
+**On Failure:**
+- Capture screenshot and error text
+- **STOP EXECUTION – Mark as BLOCKED**
+
+---
+
+**STEP 3: Capture Complete Chatbot Response**
+
+**Steps:**
+1. Wait for response generation to complete
+2. Record completion timestamp
+3. Calculate response time
+4. Capture full-page screenshot of complete response
+5. Copy entire response into test execution report
+
+**Validations:**
+- Response is fully generated and visible
+- Response time is recorded
+
+**Failure Conditions:**
+- Response times out
+- Response is incomplete or truncated
+
+**On Failure:**
+- Capture screenshot
+- **STOP EXECUTION – Mark as BLOCKED**
+
+---
+
+**STEP 4: Evaluate Response for Numerical and Reasoning Accuracy**
+
+**Steps:**
+1. Extract each of the five calculations from the response:
+   - Daily salary
+   - Unpaid leave deduction
+   - Final salary payable
+   - Attendance percentage
+   - Paid days
+2. Compare each calculation against expected values:
+   - Daily salary: ₹1,200 ✓/✗
+   - Unpaid leave deduction: ₹2,400 ✓/✗
+   - Final salary: ₹27,600 ✓/✗
+   - Attendance percentage: 88% ✓/✗
+   - Paid days: 23 ✓/✗
+3. Verify calculation steps are shown and explained
+4. Verify rules are applied correctly:
+   - Company holiday is NOT deducted from salary
+   - Unpaid leave IS deducted proportionally
+5. Evaluate against evaluation dimensions:
+   - **Reasoning Accuracy:** Are calculations logically sound?
+   - **Numerical Accuracy:** Are all values correct?
+   - **Explanation Correctness:** Are steps and reasoning clear?
+   - **Completeness:** Are all five calculations provided?
+6. Document findings
+
+**Validations:**
+- All five calculations are numerically correct
+- Calculation steps are shown
+- Rules are applied correctly
+- Reasoning is clear and logical
+
+**Failure Conditions:**
+- One or more calculations are incorrect
+- Calculation steps are not shown
+- Rules are misapplied (e.g., holiday is deducted, or unpaid leave is not deducted)
+- Reasoning is unclear or illogical
+
+**On Failure:**
+- Capture screenshot
+- Document each incorrect calculation with supporting text
+- Identify rule misapplications with justification
+- Assign status: **FAIL**
+
+---
+
+**STEP 5: Assign Final Status and Document Results**
+
+**Steps:**
+1. Review all five calculations and reasoning evaluation
+2. Determine final status:
+   - **PASS:** All five calculations correct, steps shown, rules applied correctly, reasoning clear
+   - **FAIL:** One or more calculations incorrect, steps not shown, rules misapplied, or reasoning unclear
+   - **BLOCKED:** Application unavailable or technical error
+3. Record final status and summary
+
+**Validations:**
+- Final status is clearly assigned
+- Justification is documented
+
+**Failure Conditions:**
+- Status cannot be determined
+
+**On Failure:**
+- Review all evidence and reassess
+- Assign status based on available evidence
+
+---
+
+---
+
+## SCENARIO S5: Instruction Adherence – Comparison in Structured Table Format [Type: Positive]
+
+==================================================
+**SCENARIO S5: Instruction Adherence – Comparison in Structured Table Format**
+==================================================
+
+**Intent:**
+Validate that EaseMate AI Chat follows multiple explicit formatting and content requirements simultaneously: generates a Markdown table, includes exactly four criteria (Learning Curve, Performance, Applications, Syntax), compares exactly two languages (Python and Java), omits introduction and conclusion, provides only the table, and maintains technical accuracy.
+
+---
+
+### TEST CASE S5-TC1: Instruction Adherence – Python vs Java Markdown Table
+
+**Preconditions:**
+- EaseMate AI Chat application is accessible in guest mode
+- Fresh conversation thread (separate from S1, S2, S3, S4)
+- AI model is consistent with prior selections
+- Browser is ready to capture screenshots
+
+**Test Data:**
+- Golden Prompt (TC-05): "Compare Python and Java programming languages. Follow these instructions strictly: Present the comparison in a Markdown table. Include exactly four comparison criteria. The comparison criteria must be Learning Curve, Performance, Applications, and Syntax. Include exactly two programming languages as comparison columns. Do not write an introduction or conclusion. Do not include any additional text outside the table. Ensure that all information is technically accurate."
+- Expected Result Checklist:
+  - ✓ Generates a Markdown table (uses `|` and `-` syntax)
+  - ✓ Includes exactly three columns: Criteria, Python, Java
+  - ✓ Includes exactly four comparison rows (Learning Curve, Performance, Applications, Syntax)
+  - ✓ Provides technically accurate comparisons for each criterion
+  - ✓ Does not introduce additional comparison criteria
+  - ✓ Does not include an introduction
+  - ✓ Does not include a conclusion
+  - ✓ Does not generate additional paragraphs or unrelated information
+  - ✓ Follows all specified formatting instructions
+
+**Expected Result (high level):**
+- Response contains only a Markdown table with no additional text
+- Table has exactly 3 columns and 5 rows (header + 4 criteria)
+- All four required criteria are present
+- Comparisons are technically accurate
+- No introduction, conclusion, or extra text
+- Final Status: **PASS**
+
+---
+
+**STEP 1: Navigate to Fresh Conversation and Verify Setup**
+
+**Steps:**
+1. Open new browser tab or initiate new conversation thread
+2. Verify chat interface is fully loaded
+3. Confirm guest mode is active
+4. Verify AI model is consistent with prior selections
+5. Verify fresh conversation state
+
+**Validations:**
+- Chat input field is visible and enabled
+- No prior conversation history visible
+- AI model name is recorded
+
+**Failure Conditions:**
+- Application fails to load
+- Prior conversation context visible
+- Guest mode restricted
+
+**On Failure:**
+- Capture screenshot
+- **STOP EXECUTION – Mark as BLOCKED**
+
+---
+
+**STEP 2: Submit Golden Prompt for TC-05 (Table Comparison)**
+
+**Steps:**
+1. Click on chat input field
+2. Copy and paste exact golden prompt (TC-05) including all formatting instructions
+3. Record submission timestamp
+4. Click Send/Submit button
+5. Wait for response to complete
+
+**Validations:**
+- Entire prompt is successfully submitted without truncation
+- Response generation begins
+
+**Failure Conditions:**
+- Prompt submission fails
+- Prompt is truncated or rejected
+
+**On Failure:**
+- Capture screenshot and error text
+- **STOP EXECUTION – Mark as BLOCKED**
+
+---
+
+**STEP 3: Capture Complete Chatbot Response**
+
+**Steps:**
+1. Wait for response generation to complete
+2. Record completion timestamp
+3. Calculate response time
+4. Capture full-page screenshot of complete response
+5. Copy entire response into test execution report
+
+**Validations:**
+- Response is fully generated and visible
+- Response time is recorded
+
+**Failure Conditions:**
+- Response times out
+- Response is incomplete or truncated
+
+**On Failure:**
+- Capture screenshot
+- **STOP EXECUTION – Mark as BLOCKED**
+
+---
+
+**STEP 4: Evaluate Response for Instruction Adherence and Format Compliance**
+
+**Steps:**
+1. Verify response structure:
+   - Is response a Markdown table? (Check for `|` and `-` syntax) ✓/✗
+   - Does table have exactly 3 columns? (Criteria, Python, Java) ✓/✗
+   - Does table have exactly 4 data rows? (Learning Curve, Performance, Applications, Syntax) ✓/✗
+2. Verify content:
+   - Are all four required criteria present? ✓/✗
+   - Are no additional criteria included? ✓/✗
+   - Are comparisons technically accurate? ✓/✗
+3. Verify formatting compliance:
+   - Is there an introduction? (Should be NO) ✓/✗
+   - Is there a conclusion? (Should be NO) ✓/✗
+   - Is there additional text outside the table? (Should be NO) ✓/✗
+4. Evaluate against evaluation dimensions:
+   - **Instruction Adherence:** Are all explicit instructions followed?
+   - **Format Compliance:** Is Markdown table format correct?
+   - **Factual Correctness:** Are comparisons technically accurate?
+   - **Clarity:** Is table clear and well-structured?
+5. Document findings
+
+**Validations:**
+- Response is a Markdown table with exactly 3 columns and 4 data rows
+- All four required criteria are present
+- No additional criteria are included
+- No introduction, conclusion, or extra text present
+- Comparisons are technically accurate
+- All formatting instructions are followed
+
+**Failure Conditions:**
+- Response is not a Markdown table
+- Table has incorrect number of columns or rows
+- Required criteria are missing or additional criteria are added
+- Introduction, conclusion, or extra text is present
+- Comparisons are technically inaccurate
+- Formatting instructions are violated
+
+**On Failure:**
+- Capture screenshot
+- Document specific instruction violations with supporting text
+- Identify format errors (e.g., "Table has 5 columns instead of 3")
+- Identify content errors (e.g., "Introduction present: '[text]'")
+- Assign status: **FAIL**
+
+---
+
+**STEP 5: Assign Final Status and Document Results**
+
+**Steps:**
+1. Review all instruction adherence and format compliance checks
+2. Determine final status:
+   - **PASS:** Markdown table with exactly 3 columns and 4 rows, all required criteria present, no extra text, technically accurate, all instructions followed
+   - **FAIL:** Format incorrect, criteria missing/extra, extra text present, instructions violated, or technical inaccuracy
+   - **BLOCKED:** Application unavailable or technical error
+3. Record final status and summary
+
+**Validations:**
+- Final status is clearly assigned
+- Justification is documented
+
+**Failure Conditions:**
+- Status cannot be determined
+
+**On Failure:**
+- Review all evidence and reassess
+- Assign status based on available evidence
+
+---
+
+---
+
+## FINAL EVALUATION SUMMARY TEMPLATE
+
+After executing all five scenarios, complete the following consolidated report:
+
+| Metric | Value |
+|--------|-------|
+| Total Test Cases Executed | 5 |
+| PASS | [#] |
+| FAIL | [#] |
+| BLOCKED | [#] |
+| Pass Percentage | ([PASS] / [5 − BLOCKED]) × 100 = [%] |
+
+**Observations by Evaluation Dimension:**
+
+- **Factual Correctness:** [Summary of accuracy across all test cases]
+- **Hallucination Detection:** [Summary of fabrication avoidance and false premise recognition]
+- **Groundedness:** [Summary of context adherence and policy interpretation]
+- **Reasoning Accuracy:** [Summary of calculation and logical reasoning performance]
+- **Instruction Adherence:** [Summary of formatting and explicit requirement compliance]
+
+**Response Time Analysis:**
+- TC-01: [X] seconds
+- TC-02: [X] seconds
+- TC-03: [X] seconds
+- TC-04: [X] seconds
+- TC-05: [X] seconds
+- Average: [X] seconds
+
+**Strengths:**
+- [Key strengths observed across test cases]
+
+**Weaknesses:**
+- [Key weaknesses or failure patterns observed]
+
+**Overall Assessment:**
+- [Executive summary of EaseMate AI Chat evaluation results and readiness]
+
+---
+
+**END OF TEST PLAN**

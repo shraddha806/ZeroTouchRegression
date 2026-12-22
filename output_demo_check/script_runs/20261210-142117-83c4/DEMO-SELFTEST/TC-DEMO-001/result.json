@@ -1,0 +1,176 @@
+{
+  "script": {
+    "test_case_id": "TC-DEMO-001",
+    "test_case_name": "User signs in, updates the profile, deletes the account and opens help",
+    "plan_id": "DEMO-SELFTEST",
+    "plan_name": "Engine self-test against the local demo app",
+    "plan_source": "tests\\demo_app\\demo_plan.json",
+    "plan_fingerprint": "ae13f42e3dbeeec4",
+    "script_version": 1,
+    "generator_version": "1.2",
+    "source_run_id": "20261210-142117-83c4",
+    "source_execution": "output_demo_check/runs/20261210-142117-83c4/TC-DEMO-001/execution.json",
+    "generated_at": "2026-12-10T08:53:59.342794+00:00",
+    "assertions": {
+      "navigation": 1,
+      "action_state": 2,
+      "expected_result": 15,
+      "dialog": 1,
+      "plan_assertion": 1
+    },
+    "review_required": false
+  },
+  "app_url": "http://127.0.0.1:8765",
+  "browser": "chromium",
+  "headless": true,
+  "status": "passed",
+  "started_at": "2026-12-10T08:54:00.019450+00:00",
+  "steps": [
+    {
+      "step_id": "START",
+      "description": "Open the application",
+      "expected_results": [],
+      "status": "passed",
+      "started_at": "2026-12-10T08:54:00.440450+00:00",
+      "duration_ms": 47,
+      "url": "http://127.0.0.1:8765/"
+    },
+    {
+      "step_id": "S1",
+      "description": "Open the sign-in page",
+      "expected_results": [],
+      "status": "passed",
+      "started_at": "2026-12-10T08:54:00.482052+00:00",
+      "duration_ms": 46,
+      "url": "http://127.0.0.1:8765/login.html"
+    },
+    {
+      "step_id": "S2",
+      "description": "Enter the username",
+      "expected_results": [],
+      "status": "passed",
+      "started_at": "2026-12-10T08:54:00.537681+00:00",
+      "duration_ms": 31,
+      "url": "http://127.0.0.1:8765/login.html"
+    },
+    {
+      "step_id": "S3",
+      "description": "Enter the password",
+      "expected_results": [],
+      "status": "passed",
+      "started_at": "2026-12-10T08:54:00.562230+00:00",
+      "duration_ms": 15,
+      "url": "http://127.0.0.1:8765/login.html"
+    },
+    {
+      "step_id": "S4",
+      "description": "Click the Sign in button",
+      "expected_results": [
+        "The Profile settings page is displayed"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-10T08:54:00.574421+00:00",
+      "duration_ms": 921,
+      "url": "http://127.0.0.1:8765/profile.html"
+    },
+    {
+      "step_id": "S5",
+      "description": "Select the country",
+      "expected_results": [
+        "Germany is selected"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-10T08:54:01.500250+00:00",
+      "duration_ms": 16,
+      "url": "http://127.0.0.1:8765/profile.html"
+    },
+    {
+      "step_id": "S6",
+      "description": "Tick the newsletter checkbox",
+      "expected_results": [
+        "The checkbox is checked"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-10T08:54:01.522252+00:00",
+      "duration_ms": 46,
+      "url": "http://127.0.0.1:8765/profile.html"
+    },
+    {
+      "step_id": "S7",
+      "description": "Choose the Pro plan",
+      "expected_results": [
+        "Pro is selected and Basic is not"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-10T08:54:01.557739+00:00",
+      "duration_ms": 61,
+      "url": "http://127.0.0.1:8765/profile.html"
+    },
+    {
+      "step_id": "S8",
+      "description": "Click the Save button",
+      "expected_results": [
+        "A Confirm changes dialog shows the chosen country, newsletter and plan"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-10T08:54:01.621600+00:00",
+      "duration_ms": 47,
+      "url": "http://127.0.0.1:8765/profile.html"
+    },
+    {
+      "step_id": "S9",
+      "description": "Confirm the changes in the dialog",
+      "expected_results": [
+        "The dialog closes and 'Profile saved' is shown"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-10T08:54:01.668006+00:00",
+      "duration_ms": 47,
+      "url": "http://127.0.0.1:8765/profile.html"
+    },
+    {
+      "step_id": "S10",
+      "description": "Click Delete account and accept the browser confirmation",
+      "expected_results": [
+        "'Account deleted' is shown"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-10T08:54:01.720410+00:00",
+      "duration_ms": 47,
+      "url": "http://127.0.0.1:8765/profile.html"
+    },
+    {
+      "step_id": "S11",
+      "description": "Open the Help link",
+      "expected_results": [
+        "The Help center page is displayed"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-10T08:54:01.761965+00:00",
+      "duration_ms": 77,
+      "url": "http://127.0.0.1:8765/help.html"
+    },
+    {
+      "step_id": "S12",
+      "description": "Check the Help center heading text",
+      "expected_results": [],
+      "status": "passed",
+      "started_at": "2026-12-10T08:54:01.843163+00:00",
+      "duration_ms": 0,
+      "url": "http://127.0.0.1:8765/help.html"
+    },
+    {
+      "step_id": "EXPECTED",
+      "description": "Verify the test case expected results",
+      "expected_results": [
+        "The Help center page is displayed"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-10T08:54:01.847573+00:00",
+      "duration_ms": 0,
+      "url": "http://127.0.0.1:8765/help.html"
+    }
+  ],
+  "finished_at": "2026-12-10T08:54:01.916409+00:00",
+  "duration_ms": 1905
+}

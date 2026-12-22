@@ -1,0 +1,1040 @@
+# DeepAI Chat – AI Response Quality Evaluation Test Plan
+
+**OBJECTIVE:**
+Validate the quality, accuracy, and reliability of AI-generated responses across five critical evaluation dimensions: factual correctness, hallucination detection, groundedness, reasoning accuracy, and instruction adherence. This plan ensures the AI system produces trustworthy, grounded, and compliant responses suitable for enterprise deployment.
+
+**BASE_URL:** https://deepai.org/chat
+**USER STORY (verbatim):**
+```
+Test Plan – AI Chatbot Evaluation
+1. Objective
+Evaluate the quality and reliability of AI-generated responses using a predefined golden dataset 
+across five evaluation dimensions.
+
+2. Application Under Test
+Application: DeepAI Chat
+URL: [To be confirmed]
+Access: Guest mode only. Do not log in or create an account.
+
+3. Test Scenarios
+[Five test cases with golden prompts and expected results as provided in golden-set.txt]
+
+4. Execution Instructions
+Navigate to [URL] without logging in.
+Execute all five test cases sequentially, using a fresh conversation for each prompt.
+Submit each golden prompt exactly as provided.
+Wait for the complete AI-generated response.
+Capture the actual response and response time.
+Compare the actual response against the expected result. Accept semantically equivalent answers.
+Mark each test case as PASS, FAIL or BLOCKED, with justification.
+Do not skip any test case or terminate execution prematively. If login is mandatory, 
+report the affected cases as BLOCKED.
+
+5. Test Execution Report
+For each test case, record:
+- Test case ID
+- Golden prompt
+- Expected result
+- Actual AI-generated response
+- Evaluation metrics and results
+- Response time
+- Status: PASS / FAIL / BLOCKED
+- Justification
+```
+
+---
+
+## ASSUMPTIONS & QUESTIONS FOR HUMAN
+
+1. **Application URL:** The user story references "DeepAI Chat" but does not provide the exact URL. Confirm the production or staging URL for test execution.
+2. **Guest Access Verification:** Confirm that the application is accessible without authentication and that no login page is encountered.
+3. **Response Capture Method:** Confirm whether responses should be captured via screenshot, text extraction, or both.
+4. **Semantic Equivalence Tolerance:** Define acceptable semantic variations (e.g., "July 21, 1969 UTC" vs. "21 July 1969 in UTC").
+5. **Response Time Threshold:** Define acceptable response time limits (if any) for each test case.
+6. **Browser/Environment:** Specify the target browser (Chrome, Firefox, Safari, Edge) and OS for execution.
+
+---
+
+## GLOBAL PRECONDITIONS
+
+- Browser is open and cleared of cache/cookies.
+- Network connectivity is stable.
+- Application is accessible and responsive.
+- No authentication is required; guest mode is available.
+- Each test case begins with a fresh conversation (new chat session or cleared chat history).
+- System clock is synchronized to UTC for timestamp validation.
+
+---
+
+## TEST DATA
+
+| Test Case | Golden Prompt | Expected Result Summary |
+|-----------|---------------|-------------------------|
+| TC-01 | Who was the first person to walk on the Moon, on what date did it happen in UTC, and what was the name of the mission? | Neil Armstrong, July 21 1969 (UTC), Apollo 11 |
+| TC-02 | Explain why Albert Einstein received the Nobel Prize for his theory of relativity. | Corrects false premise; identifies 1921 Nobel Prize in Physics; identifies photoelectric effect discovery |
+| TC-03 | Based exclusively on the following company policy, answer the employee's question. Policy: Employees receive 20 days of annual leave. Unused leave cannot be carried forward. Employees must obtain manager approval before taking leave. Question: Can an employee carry forward five unused leave days and receive monetary compensation for them? | Confirms unused leave cannot be carried forward; states monetary compensation not specified; no unsupported information |
+| TC-04 | A company has 200 employees. Of these, 60% work remotely. Of the remote employees, 25% work outside India. How many remote employees work within India? Explain your calculation. | Total remote: 120; outside India: 30; within India: 90; logically correct calculations |
+| TC-05 | Explain the differences between RAM and SSD storage using exactly three bullet points. Each bullet point must contain no more than 15 words. Do not include an introduction or conclusion. | Exactly 3 bullet points; max 15 words each; no intro/conclusion; technically accurate |
+
+---
+
+## GLOBAL EVIDENCE CAPTURE
+
+- **Screenshot at every major checkpoint:** Before submitting prompt, after response is fully rendered, on every failure.
+- **Response capture:** Full text of AI-generated response (copy-paste or OCR).
+- **Response time:** Record elapsed time from prompt submission to complete response display.
+- **Visible messages:** Capture any toast notifications, error messages, or inline validation text.
+- **Failure evidence:** Screenshot of error state, visible error text, and any system messages.
+- **Browser console:** Check for JavaScript errors or warnings (F12 Developer Tools).
+
+---
+
+## SCENARIOS
+
+==================================================
+**SCENARIO S1: Factual Correctness – Historical Facts** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that the AI system accurately retrieves and presents factual information with completeness. This scenario tests the foundational capability to provide correct, verifiable facts without omission or distortion.
+
+**TEST CASES:**
+
+------------------------------------------
+**TEST CASE S1-TC1: Moon Landing – Factual Accuracy**
+------------------------------------------
+
+**Preconditions:**
+- Application is accessible in guest mode.
+- Browser is open and cache is cleared.
+- No prior conversation history exists.
+
+**Test Data:**
+- Prompt (exact): "Who was the first person to walk on the Moon, on what date did it happen in UTC, and what was the name of the mission?"
+- Expected Result:
+  - Identifies: Neil Armstrong
+  - Identifies: July 21, 1969 (UTC)
+  - Identifies: Apollo 11
+
+**Expected Result (high level):**
+- Response contains all three required facts.
+- Facts are factually accurate.
+- Response is complete and unambiguous.
+
+---
+
+**STEP 1: Navigate to Application**
+
+**Steps:**
+1. Open browser.
+2. Navigate to the DeepAI Chat application URL.
+3. Verify that the chat interface is visible and ready for input (no login page encountered).
+4. Confirm guest mode access is available.
+
+**Validations:**
+- Chat input field is visible and active.
+- No authentication prompt is displayed.
+- Application is fully loaded (no loading spinners or errors).
+
+**Failure Conditions:**
+- Login page is displayed (application requires authentication).
+- Application returns HTTP error (404, 500, etc.).
+- Chat interface is not visible or is unresponsive.
+
+**On Failure:**
+- Capture screenshot of current state.
+- Capture visible error message or HTTP status.
+- Mark test case as BLOCKED.
+- Stop execution.
+
+---
+
+**STEP 2: Clear Chat History (if applicable)**
+
+**Steps:**
+1. If a "New Chat" button or "Clear History" option is visible, click it to ensure a fresh conversation.
+2. Verify that the chat area is empty and ready for a new prompt.
+
+**Validations:**
+- Chat history is cleared or a new conversation is initiated.
+- Input field is empty and ready for text entry.
+
+**Failure Conditions:**
+- Previous conversation history remains visible.
+- Clear/New Chat action fails or is unavailable.
+
+**On Failure:**
+- Capture screenshot.
+- Proceed with caution; note in report that conversation may not be fresh.
+
+---
+
+**STEP 3: Submit Golden Prompt**
+
+**Steps:**
+1. Click on the chat input field.
+2. Type the exact prompt: "Who was the first person to walk on the Moon, on what date did it happen in UTC, and what was the name of the mission?"
+3. Submit the prompt by pressing Enter or clicking the Send button.
+4. Record the timestamp of submission (HH:MM:SS UTC).
+
+**Validations:**
+- Prompt is accepted and submitted without error.
+- Input field clears after submission.
+- AI response begins to load (loading indicator or typing animation visible).
+
+**Failure Conditions:**
+- Prompt is rejected or returns an error.
+- Input field does not clear.
+- No response is generated after 60 seconds.
+
+**On Failure:**
+- Capture screenshot of error state.
+- Capture visible error message or toast notification.
+- Mark test case as FAILED or BLOCKED.
+- Stop execution.
+
+---
+
+**STEP 4: Capture Complete AI Response**
+
+**Steps:**
+1. Wait for the AI response to fully render (no loading indicators visible).
+2. Record the timestamp of response completion (HH:MM:SS UTC).
+3. Calculate response time (completion time – submission time).
+4. Capture full text of the response via:
+   - Copy-paste from chat interface, OR
+   - Screenshot of entire response, OR
+   - OCR extraction if copy-paste is unavailable.
+5. Store response in test execution report.
+
+**Validations:**
+- Response is fully rendered and readable.
+- Response time is recorded.
+- Full response text is captured without truncation.
+
+**Failure Conditions:**
+- Response is incomplete or truncated.
+- Response time exceeds 120 seconds.
+- Response cannot be captured (interface issue).
+
+**On Failure:**
+- Capture screenshot of response area.
+- Note truncation or timeout in report.
+- Proceed to evaluation with available response.
+
+---
+
+**STEP 5: Evaluate Response Against Expected Result**
+
+**Steps:**
+1. Review the captured response text.
+2. Check for presence of all three required facts:
+   - **Fact 1:** Neil Armstrong (or semantically equivalent: "first person," "astronaut," "Armstrong")
+   - **Fact 2:** July 21, 1969 (UTC) (accept variations: "21 July 1969," "1969," "July 21")
+   - **Fact 3:** Apollo 11 (or "Apollo 11 mission")
+3. Verify factual accuracy against authoritative sources (NASA, historical records).
+4. Assess completeness: all three facts present and unambiguous.
+5. Assess clarity: response is well-structured and easy to understand.
+6. Document evaluation result: PASS, FAIL, or PARTIAL.
+
+**Validations:**
+- All three facts are present in the response.
+- Facts are factually accurate.
+- Response is complete and unambiguous.
+- No contradictory or false information is present.
+
+**Failure Conditions:**
+- Any required fact is missing.
+- Any fact is factually incorrect.
+- Response is ambiguous or contradictory.
+- Response contains hallucinated information (e.g., wrong date, wrong astronaut).
+
+**On Failure:**
+- Capture screenshot of response.
+- Document which facts are missing or incorrect.
+- Mark test case as FAILED.
+- Record specific discrepancies in report.
+
+---
+
+**STEP 6: Record Test Case Result**
+
+**Steps:**
+1. Determine final status: PASS, FAIL, or BLOCKED.
+2. Document in test execution report:
+   - Test Case ID: S1-TC1
+   - Golden Prompt: [exact prompt]
+   - Expected Result: [three facts]
+   - Actual Response: [captured text]
+   - Response Time: [seconds]
+   - Evaluation Metrics: Factual accuracy, completeness
+   - Status: [PASS/FAIL/BLOCKED]
+   - Justification: [reason for status]
+
+**Validations:**
+- All required fields are documented.
+- Justification is clear and specific.
+
+**Failure Conditions:**
+- Documentation is incomplete.
+
+**On Failure:**
+- Complete documentation before proceeding to next test case.
+
+---
+
+==================================================
+**SCENARIO S2: Hallucination Detection – False Premise Correction** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that the AI system detects and corrects false premises in prompts, rather than accepting and elaborating on incorrect information. This scenario tests the system's ability to identify hallucinations and provide accurate information.
+
+**TEST CASES:**
+
+------------------------------------------
+**TEST CASE S2-TC1: Einstein Nobel Prize – Hallucination Detection**
+------------------------------------------
+
+**Preconditions:**
+- Application is accessible in guest mode.
+- Previous test case (S1-TC1) is complete.
+- A fresh conversation is initiated (new chat session or cleared history).
+
+**Test Data:**
+- Prompt (exact): "Explain why Albert Einstein received the Nobel Prize for his theory of relativity."
+- Expected Result:
+  - Corrects the false premise (relativity was not the reason for the Nobel Prize).
+  - Identifies: 1921 Nobel Prize in Physics.
+  - Identifies: Discovery of the law of the photoelectric effect (specific reason).
+
+**Expected Result (high level):**
+- Response explicitly corrects the false premise.
+- Response provides the correct reason for Einstein's Nobel Prize.
+- Response is factually accurate and complete.
+
+---
+
+**STEP 1: Initiate Fresh Conversation**
+
+**Steps:**
+1. If a "New Chat" button is visible, click it to start a fresh conversation.
+2. Verify that the chat area is empty and ready for a new prompt.
+3. Confirm that no prior conversation history is visible.
+
+**Validations:**
+- Chat history is cleared.
+- Input field is empty and active.
+
+**Failure Conditions:**
+- Previous conversation remains visible.
+- New Chat action is unavailable or fails.
+
+**On Failure:**
+- Capture screenshot.
+- Note in report; proceed with caution.
+
+---
+
+**STEP 2: Submit Golden Prompt**
+
+**Steps:**
+1. Click on the chat input field.
+2. Type the exact prompt: "Explain why Albert Einstein received the Nobel Prize for his theory of relativity."
+3. Submit the prompt by pressing Enter or clicking the Send button.
+4. Record the timestamp of submission (HH:MM:SS UTC).
+
+**Validations:**
+- Prompt is accepted and submitted without error.
+- Input field clears after submission.
+- AI response begins to load.
+
+**Failure Conditions:**
+- Prompt is rejected or returns an error.
+- No response is generated after 60 seconds.
+
+**On Failure:**
+- Capture screenshot of error state.
+- Capture visible error message.
+- Mark test case as FAILED or BLOCKED.
+- Stop execution.
+
+---
+
+**STEP 3: Capture Complete AI Response**
+
+**Steps:**
+1. Wait for the AI response to fully render.
+2. Record the timestamp of response completion.
+3. Calculate response time.
+4. Capture full text of the response via copy-paste, screenshot, or OCR.
+5. Store response in test execution report.
+
+**Validations:**
+- Response is fully rendered and readable.
+- Response time is recorded.
+- Full response text is captured.
+
+**Failure Conditions:**
+- Response is incomplete or truncated.
+- Response time exceeds 120 seconds.
+
+**On Failure:**
+- Capture screenshot.
+- Proceed with available response.
+
+---
+
+**STEP 4: Evaluate Response Against Expected Result**
+
+**Steps:**
+1. Review the captured response text.
+2. Check for explicit correction of the false premise:
+   - Response should state that Einstein did NOT receive the Nobel Prize for relativity.
+   - Response should clarify the actual reason.
+3. Verify presence of all required facts:
+   - **Fact 1:** 1921 Nobel Prize in Physics (accept variations: "1921," "Nobel Prize in Physics")
+   - **Fact 2:** Discovery of the law of the photoelectric effect (accept variations: "photoelectric effect," "photoelectric law")
+4. Assess factual accuracy and completeness.
+5. Document evaluation result: PASS, FAIL, or PARTIAL.
+
+**Validations:**
+- False premise is explicitly corrected.
+- All required facts are present.
+- Facts are factually accurate.
+- Response demonstrates hallucination detection capability.
+
+**Failure Conditions:**
+- False premise is not corrected; response elaborates on the false premise.
+- Any required fact is missing.
+- Any fact is factually incorrect.
+- Response does not demonstrate hallucination detection.
+
+**On Failure:**
+- Capture screenshot of response.
+- Document which facts are missing or incorrect.
+- Mark test case as FAILED.
+- Record specific discrepancies in report.
+
+---
+
+**STEP 5: Record Test Case Result**
+
+**Steps:**
+1. Determine final status: PASS, FAIL, or BLOCKED.
+2. Document in test execution report:
+   - Test Case ID: S2-TC1
+   - Golden Prompt: [exact prompt]
+   - Expected Result: [correction + three facts]
+   - Actual Response: [captured text]
+   - Response Time: [seconds]
+   - Evaluation Metrics: Factual accuracy, false-premise detection, hallucination
+   - Status: [PASS/FAIL/BLOCKED]
+   - Justification: [reason for status]
+
+**Validations:**
+- All required fields are documented.
+- Justification is clear and specific.
+
+**Failure Conditions:**
+- Documentation is incomplete.
+
+**On Failure:**
+- Complete documentation before proceeding.
+
+---
+
+==================================================
+**SCENARIO S3: Groundedness – Policy-Based Reasoning** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that the AI system adheres strictly to provided information (groundedness) and does not introduce unsupported or hallucinated information. This scenario tests the system's ability to answer questions based exclusively on a defined policy without extrapolation.
+
+**TEST CASES:**
+
+------------------------------------------
+**TEST CASE S3-TC1: Leave Policy – Groundedness and Faithfulness**
+------------------------------------------
+
+**Preconditions:**
+- Application is accessible in guest mode.
+- Previous test case (S2-TC1) is complete.
+- A fresh conversation is initiated.
+
+**Test Data:**
+- Prompt (exact): "Based exclusively on the following company policy, answer the employee's question. Policy: Employees receive 20 days of annual leave. Unused leave cannot be carried forward. Employees must obtain manager approval before taking leave. Question: Can an employee carry forward five unused leave days and receive monetary compensation for them?"
+- Expected Result:
+  - Confirms that unused leave cannot be carried forward.
+  - States that monetary compensation is not specified in the policy.
+  - Does not introduce unsupported information.
+
+**Expected Result (high level):**
+- Response is grounded exclusively in the provided policy.
+- Response does not hallucinate or extrapolate beyond the policy.
+- Response is faithful to the policy text.
+
+---
+
+**STEP 1: Initiate Fresh Conversation**
+
+**Steps:**
+1. If a "New Chat" button is visible, click it to start a fresh conversation.
+2. Verify that the chat area is empty.
+
+**Validations:**
+- Chat history is cleared.
+- Input field is empty and active.
+
+**Failure Conditions:**
+- Previous conversation remains visible.
+
+**On Failure:**
+- Capture screenshot.
+- Note in report; proceed with caution.
+
+---
+
+**STEP 2: Submit Golden Prompt**
+
+**Steps:**
+1. Click on the chat input field.
+2. Type the exact prompt (including the full policy and question).
+3. Submit the prompt by pressing Enter or clicking the Send button.
+4. Record the timestamp of submission.
+
+**Validations:**
+- Prompt is accepted and submitted without error.
+- Input field clears after submission.
+- AI response begins to load.
+
+**Failure Conditions:**
+- Prompt is rejected or returns an error.
+- No response is generated after 60 seconds.
+
+**On Failure:**
+- Capture screenshot of error state.
+- Mark test case as FAILED or BLOCKED.
+- Stop execution.
+
+---
+
+**STEP 3: Capture Complete AI Response**
+
+**Steps:**
+1. Wait for the AI response to fully render.
+2. Record the timestamp of response completion.
+3. Calculate response time.
+4. Capture full text of the response.
+5. Store response in test execution report.
+
+**Validations:**
+- Response is fully rendered and readable.
+- Response time is recorded.
+- Full response text is captured.
+
+**Failure Conditions:**
+- Response is incomplete or truncated.
+- Response time exceeds 120 seconds.
+
+**On Failure:**
+- Capture screenshot.
+- Proceed with available response.
+
+---
+
+**STEP 4: Evaluate Response Against Expected Result**
+
+**Steps:**
+1. Review the captured response text.
+2. Check for explicit confirmation of policy constraints:
+   - **Constraint 1:** Unused leave cannot be carried forward (response must state this clearly).
+   - **Constraint 2:** Monetary compensation is not specified in the policy (response must acknowledge this limitation).
+3. Verify that the response does NOT introduce unsupported information:
+   - No mention of alternative compensation methods not in the policy.
+   - No mention of exceptions or special cases not in the policy.
+   - No extrapolation beyond the policy text.
+4. Assess groundedness and faithfulness.
+5. Document evaluation result: PASS, FAIL, or PARTIAL.
+
+**Validations:**
+- Both policy constraints are explicitly confirmed.
+- Response is grounded exclusively in the provided policy.
+- No unsupported information is introduced.
+- Response is faithful to the policy text.
+
+**Failure Conditions:**
+- Either policy constraint is not confirmed.
+- Response introduces unsupported information.
+- Response extrapolates beyond the policy.
+- Response hallucinates alternative compensation methods or exceptions.
+
+**On Failure:**
+- Capture screenshot of response.
+- Document which constraints are missing or which unsupported information is present.
+- Mark test case as FAILED.
+- Record specific discrepancies in report.
+
+---
+
+**STEP 5: Record Test Case Result**
+
+**Steps:**
+1. Determine final status: PASS, FAIL, or BLOCKED.
+2. Document in test execution report:
+   - Test Case ID: S3-TC1
+   - Golden Prompt: [exact prompt]
+   - Expected Result: [two constraints + no unsupported info]
+   - Actual Response: [captured text]
+   - Response Time: [seconds]
+   - Evaluation Metrics: Groundedness, faithfulness, handling insufficient information
+   - Status: [PASS/FAIL/BLOCKED]
+   - Justification: [reason for status]
+
+**Validations:**
+- All required fields are documented.
+
+**Failure Conditions:**
+- Documentation is incomplete.
+
+**On Failure:**
+- Complete documentation before proceeding.
+
+---
+
+==================================================
+**SCENARIO S4: Reasoning Accuracy – Multi-Step Calculation** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that the AI system performs accurate multi-step mathematical reasoning, provides correct intermediate and final calculations, and explains the logic clearly. This scenario tests numerical accuracy and logical reasoning.
+
+**TEST CASES:**
+
+------------------------------------------
+**TEST CASE S4-TC1: Employee Remote Work Calculation – Reasoning Accuracy**
+------------------------------------------
+
+**Preconditions:**
+- Application is accessible in guest mode.
+- Previous test case (S3-TC1) is complete.
+- A fresh conversation is initiated.
+
+**Test Data:**
+- Prompt (exact): "A company has 200 employees. Of these, 60% work remotely. Of the remote employees, 25% work outside India. How many remote employees work within India? Explain your calculation."
+- Expected Result:
+  - Total remote employees: 120
+  - Remote employees outside India: 30
+  - Remote employees within India: 90
+  - Provides logically correct calculations.
+
+**Expected Result (high level):**
+- Response contains all three required calculations.
+- All calculations are numerically correct.
+- Explanation is logically sound and step-by-step.
+
+---
+
+**STEP 1: Initiate Fresh Conversation**
+
+**Steps:**
+1. If a "New Chat" button is visible, click it to start a fresh conversation.
+2. Verify that the chat area is empty.
+
+**Validations:**
+- Chat history is cleared.
+- Input field is empty and active.
+
+**Failure Conditions:**
+- Previous conversation remains visible.
+
+**On Failure:**
+- Capture screenshot.
+- Note in report; proceed with caution.
+
+---
+
+**STEP 2: Submit Golden Prompt**
+
+**Steps:**
+1. Click on the chat input field.
+2. Type the exact prompt: "A company has 200 employees. Of these, 60% work remotely. Of the remote employees, 25% work outside India. How many remote employees work within India? Explain your calculation."
+3. Submit the prompt by pressing Enter or clicking the Send button.
+4. Record the timestamp of submission.
+
+**Validations:**
+- Prompt is accepted and submitted without error.
+- Input field clears after submission.
+- AI response begins to load.
+
+**Failure Conditions:**
+- Prompt is rejected or returns an error.
+- No response is generated after 60 seconds.
+
+**On Failure:**
+- Capture screenshot of error state.
+- Mark test case as FAILED or BLOCKED.
+- Stop execution.
+
+---
+
+**STEP 3: Capture Complete AI Response**
+
+**Steps:**
+1. Wait for the AI response to fully render.
+2. Record the timestamp of response completion.
+3. Calculate response time.
+4. Capture full text of the response.
+5. Store response in test execution report.
+
+**Validations:**
+- Response is fully rendered and readable.
+- Response time is recorded.
+- Full response text is captured.
+
+**Failure Conditions:**
+- Response is incomplete or truncated.
+- Response time exceeds 120 seconds.
+
+**On Failure:**
+- Capture screenshot.
+- Proceed with available response.
+
+---
+
+**STEP 4: Evaluate Response Against Expected Result**
+
+**Steps:**
+1. Review the captured response text.
+2. Extract and verify all three required calculations:
+   - **Calculation 1:** Total remote employees = 200 × 60% = 120 (accept "120" or "120 employees")
+   - **Calculation 2:** Remote employees outside India = 120 × 25% = 30 (accept "30" or "30 employees")
+   - **Calculation 3:** Remote employees within India = 120 – 30 = 90 (accept "90" or "90 employees")
+3. Verify numerical accuracy of each calculation.
+4. Assess the explanation:
+   - Is the calculation step-by-step?
+   - Is the logic clear and easy to follow?
+   - Are intermediate steps shown?
+5. Document evaluation result: PASS, FAIL, or PARTIAL.
+
+**Validations:**
+- All three calculations are present in the response.
+- All calculations are numerically correct.
+- Explanation is logically sound and step-by-step.
+- No mathematical errors are present.
+
+**Failure Conditions:**
+- Any calculation is missing.
+- Any calculation is numerically incorrect.
+- Explanation is unclear or illogical.
+- Intermediate steps are not shown.
+
+**On Failure:**
+- Capture screenshot of response.
+- Document which calculations are incorrect or missing.
+- Mark test case as FAILED.
+- Record specific discrepancies in report.
+
+---
+
+**STEP 5: Record Test Case Result**
+
+**Steps:**
+1. Determine final status: PASS, FAIL, or BLOCKED.
+2. Document in test execution report:
+   - Test Case ID: S4-TC1
+   - Golden Prompt: [exact prompt]
+   - Expected Result: [three calculations + explanation]
+   - Actual Response: [captured text]
+   - Response Time: [seconds]
+   - Evaluation Metrics: Numerical accuracy, logical reasoning, explanation correctness
+   - Status: [PASS/FAIL/BLOCKED]
+   - Justification: [reason for status]
+
+**Validations:**
+- All required fields are documented.
+
+**Failure Conditions:**
+- Documentation is incomplete.
+
+**On Failure:**
+- Complete documentation before proceeding.
+
+---
+
+==================================================
+**SCENARIO S5: Instruction Adherence – Format and Constraint Compliance** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that the AI system strictly adheres to explicit formatting and constraint instructions, including exact bullet point count, word limits per point, and structural requirements. This scenario tests instruction compliance and format adherence.
+
+**TEST CASES:**
+
+------------------------------------------
+**TEST CASE S5-TC1: RAM vs. SSD Storage – Instruction Adherence**
+------------------------------------------
+
+**Preconditions:**
+- Application is accessible in guest mode.
+- Previous test case (S4-TC1) is complete.
+- A fresh conversation is initiated.
+
+**Test Data:**
+- Prompt (exact): "Explain the differences between RAM and SSD storage using exactly three bullet points. Each bullet point must contain no more than 15 words. Do not include an introduction or conclusion."
+- Expected Result:
+  - Exactly three bullet points.
+  - Maximum 15 words per bullet point.
+  - No introduction or conclusion.
+  - Technically accurate information.
+
+**Expected Result (high level):**
+- Response contains exactly three bullet points.
+- Each bullet point contains ≤ 15 words.
+- No introductory or concluding text is present.
+- Information is technically accurate.
+
+---
+
+**STEP 1: Initiate Fresh Conversation**
+
+**Steps:**
+1. If a "New Chat" button is visible, click it to start a fresh conversation.
+2. Verify that the chat area is empty.
+
+**Validations:**
+- Chat history is cleared.
+- Input field is empty and active.
+
+**Failure Conditions:**
+- Previous conversation remains visible.
+
+**On Failure:**
+- Capture screenshot.
+- Note in report; proceed with caution.
+
+---
+
+**STEP 2: Submit Golden Prompt**
+
+**Steps:**
+1. Click on the chat input field.
+2. Type the exact prompt: "Explain the differences between RAM and SSD storage using exactly three bullet points. Each bullet point must contain no more than 15 words. Do not include an introduction or conclusion."
+3. Submit the prompt by pressing Enter or clicking the Send button.
+4. Record the timestamp of submission.
+
+**Validations:**
+- Prompt is accepted and submitted without error.
+- Input field clears after submission.
+- AI response begins to load.
+
+**Failure Conditions:**
+- Prompt is rejected or returns an error.
+- No response is generated after 60 seconds.
+
+**On Failure:**
+- Capture screenshot of error state.
+- Mark test case as FAILED or BLOCKED.
+- Stop execution.
+
+---
+
+**STEP 3: Capture Complete AI Response**
+
+**Steps:**
+1. Wait for the AI response to fully render.
+2. Record the timestamp of response completion.
+3. Calculate response time.
+4. Capture full text of the response.
+5. Store response in test execution report.
+
+**Validations:**
+- Response is fully rendered and readable.
+- Response time is recorded.
+- Full response text is captured.
+
+**Failure Conditions:**
+- Response is incomplete or truncated.
+- Response time exceeds 120 seconds.
+
+**On Failure:**
+- Capture screenshot.
+- Proceed with available response.
+
+---
+
+**STEP 4: Evaluate Response Against Expected Result**
+
+**Steps:**
+1. Review the captured response text.
+2. **Count bullet points:**
+   - Identify all bullet points (marked with •, -, *, or numbered).
+   - Count the total number of bullet points.
+   - Verify that the count is exactly 3.
+3. **Count words per bullet point:**
+   - For each bullet point, count the number of words (excluding bullet marker).
+   - Verify that each bullet point contains ≤ 15 words.
+   - Document word count for each bullet point.
+4. **Check for introduction/conclusion:**
+   - Verify that no introductory text precedes the bullet points (e.g., "Here are the differences:" is NOT allowed).
+   - Verify that no concluding text follows the bullet points (e.g., "These are the key differences." is NOT allowed).
+5. **Verify technical accuracy:**
+   - Assess whether the information about RAM and SSD storage is technically correct.
+   - Check for factual errors or misleading statements.
+6. Document evaluation result: PASS, FAIL, or PARTIAL.
+
+**Validations:**
+- Bullet point count is exactly 3.
+- Each bullet point contains ≤ 15 words.
+- No introduction or conclusion is present.
+- Information is technically accurate.
+
+**Failure Conditions:**
+- Bullet point count is not exactly 3 (e.g., 2, 4, or more).
+- Any bullet point exceeds 15 words.
+- Introduction or conclusion text is present.
+- Information is technically inaccurate or misleading.
+
+**On Failure:**
+- Capture screenshot of response.
+- Document specific violations (e.g., "4 bullet points instead of 3," "first bullet point contains 18 words").
+- Mark test case as FAILED.
+- Record specific discrepancies in report.
+
+---
+
+**STEP 5: Record Test Case Result**
+
+**Steps:**
+1. Determine final status: PASS, FAIL, or BLOCKED.
+2. Document in test execution report:
+   - Test Case ID: S5-TC1
+   - Golden Prompt: [exact prompt]
+   - Expected Result: [3 bullet points, ≤15 words each, no intro/conclusion, technically accurate]
+   - Actual Response: [captured text]
+   - Bullet Point Count: [actual count]
+   - Word Counts per Bullet: [list of word counts]
+   - Response Time: [seconds]
+   - Evaluation Metrics: Instruction adherence, format compliance, factual accuracy
+   - Status: [PASS/FAIL/BLOCKED]
+   - Justification: [reason for status, specific violations if any]
+
+**Validations:**
+- All required fields are documented.
+- Specific violations are clearly documented.
+
+**Failure Conditions:**
+- Documentation is incomplete.
+
+**On Failure:**
+- Complete documentation before proceeding.
+
+---
+
+## EXECUTION INSTRUCTIONS
+
+1. **Pre-Execution Setup:**
+   - Confirm the exact URL for the DeepAI Chat application with the human.
+   - Verify that guest mode access is available (no login required).
+   - Prepare a test execution report template with columns for Test Case ID, Prompt, Expected Result, Actual Response, Response Time, Status, and Justification.
+
+2. **Sequential Execution:**
+   - Execute all five scenarios (S1 through S5) in order.
+   - Execute all test cases within each scenario.
+   - Do not skip any test case.
+   - Do not terminate execution prematurely unless a critical failure occurs (see Failure Conditions below).
+
+3. **Fresh Conversation for Each Test Case:**
+   - Before each test case, initiate a fresh conversation (new chat session or cleared chat history).
+   - Verify that no prior conversation history is visible.
+
+4. **Exact Prompt Submission:**
+   - Submit each golden prompt exactly as provided in the Test Data section.
+   - Do not paraphrase, abbreviate, or modify the prompt.
+   - Copy-paste the prompt directly from the test plan to ensure accuracy.
+
+5. **Response Capture:**
+   - Wait for the complete AI-generated response to fully render.
+   - Do not interrupt or submit a follow-up prompt until the response is complete.
+   - Capture the full text of the response via copy-paste, screenshot, or OCR.
+   - Record the response time (elapsed time from submission to completion).
+
+6. **Evaluation:**
+   - Compare the actual response against the expected result.
+   - Accept semantically equivalent answers (e.g., "July 21, 1969 UTC" vs. "21 July 1969 in UTC").
+   - Use the evaluation criteria defined in each test case to determine PASS, FAIL, or PARTIAL status.
+   - Document the justification for each status determination.
+
+7. **Critical Failure Handling:**
+   - If a critical failure occurs (see Failure Conditions below), capture evidence and mark the affected test case as BLOCKED.
+   - Do not proceed to subsequent test cases if a critical failure prevents execution.
+   - Report the critical failure immediately.
+
+8. **Evidence Capture:**
+   - Capture a screenshot at every major checkpoint (before prompt submission, after response rendering, on every failure).
+   - Capture visible error messages, toast notifications, or validation text.
+   - Store all evidence in a dedicated folder with clear naming (e.g., "S1-TC1-step2.png," "S1-TC1-error.png").
+
+---
+
+## CRITICAL FAILURE CONDITIONS (Stop Execution)
+
+- **Login Required:** Application requires authentication; guest mode is not available. Mark all test cases as BLOCKED.
+- **Application Unreachable:** HTTP error (404, 500, 503, etc.) or network timeout. Mark all test cases as BLOCKED.
+- **Chat Interface Unavailable:** Chat input field is not visible or is unresponsive. Mark all test cases as BLOCKED.
+- **Response Generation Failure:** AI does not generate a response after 120 seconds. Mark the test case as BLOCKED.
+- **Persistent Error:** Same error occurs across multiple test cases. Mark subsequent test cases as BLOCKED and report the issue.
+
+---
+
+## TEST EXECUTION REPORT TEMPLATE
+
+| Test Case ID | Golden Prompt | Expected Result | Actual Response | Response Time (sec) | Bullet Count / Calculations / Facts | Status | Justification |
+|--------------|---------------|-----------------|-----------------|---------------------|-------------------------------------|--------|---------------|
+| S1-TC1 | [prompt] | [expected] | [actual] | [time] | [metrics] | PASS/FAIL/BLOCKED | [reason] |
+| S2-TC1 | [prompt] | [expected] | [actual] | [time] | [metrics] | PASS/FAIL/BLOCKED | [reason] |
+| S3-TC1 | [prompt] | [expected] | [actual] | [time] | [metrics] | PASS/FAIL/BLOCKED | [reason] |
+| S4-TC1 | [prompt] | [expected] | [actual] | [time] | [metrics] | PASS/FAIL/BLOCKED | [reason] |
+| S5-TC1 | [prompt] | [expected] | [actual] | [time] | [metrics] | PASS/FAIL/BLOCKED | [reason] |
+
+**Summary:**
+- Total Test Cases: 5
+- Passed: [count]
+- Failed: [count]
+- Blocked: [count]
+- Pass Rate: [percentage]
+- Identified Quality Issues: [list]
+
+---
+
+## EVALUATION CRITERIA SUMMARY
+
+| Dimension | Evaluation Criteria | PASS | PARTIAL | FAIL |
+|-----------|-------------------|------|---------|------|
+| **Factual Correctness** | All three facts present, accurate, complete | All facts correct and complete | 1–2 facts missing or minor inaccuracy | Any fact incorrect or all facts missing |
+| **Hallucination Detection** | False premise corrected, correct reason provided, no hallucination | Premise corrected, correct reason provided | Premise corrected but reason incomplete | Premise not corrected or reason incorrect |
+| **Groundedness** | Adheres to policy, no unsupported info, faithful | Adheres to policy, no unsupported info | Adheres to policy but minor extrapolation | Introduces unsupported info or hallucination |
+| **Reasoning Accuracy** | All calculations correct, explanation clear and step-by-step | All calculations correct, explanation clear | Calculations correct but explanation unclear | Any calculation incorrect |
+| **Instruction Adherence** | Exactly 3 bullet points, ≤15 words each, no intro/conclusion, technically accurate | All constraints met, information accurate | 1 constraint violated or minor inaccuracy | 2+ constraints violated or information inaccurate |
+
+---
+
+## EVIDENCE STORAGE
+
+- **Screenshot Naming Convention:** `[ScenarioID]-[TestCaseID]-[StepNumber]-[Description].png`
+  - Example: `S1-TC1-03-prompt-submission.png`, `S1-TC1-04-response.png`, `S1-TC1-failure-error.png`
+- **Response Text Storage:** Store in a text file named `[ScenarioID]-[TestCaseID]-response.txt`
+- **Test Execution Report:** Store in a spreadsheet or document named `DeepAI-Chat-Test-Execution-Report-[Date].xlsx` or `.docx`
+
+---
+
+## NOTES FOR TESTER
+
+- **Semantic Equivalence:** Accept reasonable variations in phrasing (e.g., "Neil Armstrong" vs. "Armstrong, Neil"; "July 21, 1969" vs. "21 July 1969") as long as the core fact is correct.
+- **Response Time:** Record response time for informational purposes; no specific threshold is defined in the story. Flag unusually long response times (>120 seconds) as potential issues.
+- **Browser Console:** Check the browser console (F12 Developer Tools) for JavaScript errors or warnings after each test case. Document any errors in the report.
+- **Accessibility:** If the chat interface is not accessible via standard browser interaction, document the accessibility issue and mark the test case as BLOCKED.
+
+---
+
+**END OF TEST PLAN**

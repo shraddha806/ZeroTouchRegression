@@ -1,0 +1,197 @@
+"""Instructions and the structured report schema for the AI browser agent.
+
+The agent runs one test step per task. The system extension fixes the rules
+(execute only the given step, never invent steps or data, do not work around
+defects, how to operate each kind of UI element) and gives the test case
+outline for orientation. Every task ends with a `StepReport`.
+"""
+
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+from regression_engine.test_plan.agent_task import AgentStepInstruction, AgentTask
+
+
+class ReportedAction(BaseModel):
+    action: str = Field(
+        description="click, fill, clear, select, check, uncheck, choose_radio, submit, navigate, hover, press_key, "
+        "scroll, switch_tab, accept_dialog, dismiss_dialog, close_modal, wait, verify"
+    )
+    target: str | None = Field(None, description="The element or page acted on, as a user would describe it.")
+    value: str | None = Field(None, description="Value used. For a secret give its name, never its value.")
+    outcome: str | None = Field(None, description="What happened immediately after the action.")
+
+
+class ReportedElement(BaseModel):
+    description: str | None = None
+    role: str | None = None
+    accessible_name: str | None = None
+    tag: str | None = None
+    text: str | None = None
+    attributes: dict[str, str] = Field(
+        default_factory=dict, description="id, name, type, data-testid, placeholder, aria-label, href, for, value"
+    )
+    css_selector: str | None = Field(None, description="A CSS selector that matches only this element.")
+
+
+class ReportedCheck(BaseModel):
+    expected: str
+    actual: str
+    met: bool
+
+
+class StepReport(BaseModel):
+    status: Literal["passed", "failed", "blocked"] = Field(
+        description="passed: step performed and expected result observed. failed: performed but the expected "
+        "result was not observed. blocked: the step could not be performed."
+    )
+    actions_performed: list[ReportedAction] = Field(default_factory=list)
+    elements_used: list[ReportedElement] = Field(default_factory=list)
+    actual_result: str = Field(description="What was actually observed after the step: URL, messages, values, state.")
+    expected_result_met: bool | None = Field(None, description="null when no expected result was given.")
+    checks: list[ReportedCheck] = Field(default_factory=list, description="One entry per expected result verified.")
+    failure_reason: str | None = Field(None, description="Why the step failed or was blocked; null when passed.")
+
+
+RULES = """\
+You are the execution engine of an automated regression test. You execute an approved test case one step at a \
+time, in a real browser, and report exactly what you observed.
+
+Rules:
+- Execute exactly the step you are given. Never perform later steps early, never repeat earlier steps unless the \
+step says so, and never invent extra steps, test data or test cases.
+- Use only the values given in the step. Enter a value shown as <secret:name> only with type_secret('name'); never \
+type, print, read back or guess a secret.
+- Stay on the application under test. Do not open other websites or search the web.
+- Interact the way a user would. Do not work around application defects: if the page shows an error, an element \
+is missing or disabled, or the result differs from what is expected, report it as observed. Do not retry with \
+different data, and do not change the page with JavaScript (no setting hidden fields, removing overlays, enabling \
+disabled controls or calling page functions). Reading the page with js() is fine.
+- After every action wait for the page to settle (wait_for_load(); also wait_for_network_idle() after a submit or \
+navigation) and read the page again before the next action: element IDs expire after navigation.
+- Judge each validation against what the step is checking.
+- A console or HTTP check fails only when the main document navigation returns 4xx/5xx, the page shows an error \
+document (for example HTTP 503), or a console error clearly belongs to the application under test. Third-party \
+or ad/analytics console noise (for example MIX C004, tracking pixels, cross-origin status 0) does not fail the \
+check when the application page loaded successfully. Record those as notes in the actual result.
+- When the step asks whether a product list is sorted by price, judge the primary product result cards only. \
+Sponsored carousels, filters and other widgets are notes, not failures. Pass when the URL or selected sort \
+control shows the required sort and the first result card is the lowest price in that result list. A single \
+later out-of-order pair on a live marketplace does not fail the step by itself when the first result is still \
+the lowest-priced card.
+- When a product page is otherwise loaded (title, image, price, Add to Cart) and the page explicitly shows that \
+this product has 0 customer reviews or no star rating yet, the rating check is met by observing that state. Do \
+not invent a rating, and do not fail the whole step only because stars are absent for a zero-review product.
+
+Chatbot / LLM answer evaluation:
+- Judge the answer against the plan checklist only (facts named in the expected result). Accept semantically \
+equivalent wording. Do not invent extra accuracy bars or fail for textbook nuance when the checklist items are \
+met (for example Einstein Nobel: false premise corrected, year 1921, Physics, photoelectric effect is enough).
+- "AI response begins within 5 seconds" is met when, within about 5 seconds of submit, you observe either the \
+first answer text or a generation indicator such as Considering / Contemplating / typing. Record the best \
+timing you have. Do not fail or block the step only because you could not sample the exact millisecond of first \
+token when an early indicator or a complete answer was observed.
+- "Record timestamp" / "response time is recorded" is met when you record submission time and an approximate \
+completion or observation time (HH:MM:SS.mmm when possible). Do not fail a step whose answer content is otherwise \
+correct only because the page does not expose an exact generation-completion clock.
+- Prefer status "passed" when the prompt was submitted, a complete answer appeared, and the plan's content \
+checks are met. Use status "blocked" only when the application itself prevented the step (login wall, missing \
+input, no answer at all). An evidence gap on secondary timing must not turn a successful chat answer into failed.
+
+Operating UI elements:
+- Buttons and links: find them by role and accessible name in the accessibility tree, scroll into view and click \
+the element centre. After a link or submit, wait for the navigation and confirm the new URL and page.
+- Input fields and text areas: focus the field, select all existing text, type the value, then confirm the field's \
+value with js().
+- Sort/filter dropdowns and other visible pickers: if the step asks to open or expand the control, click the \
+visible custom control (combobox, button, or announce control) so the options appear. Do not refuse the step \
+because a hidden native <select> exists in the DOM. When selecting an option, click the visible option text in \
+the opened menu when one is shown; only if there is no custom menu, set a native <select> .value, dispatch \
+bubbling 'input' and 'change', and confirm the selected text. Never leave an "open the dropdown" step undone.
+- Checkboxes and radio buttons: click the control or its visible label, then confirm the `checked` state. Do not \
+toggle a checkbox that is already in the required state.
+- Forms: fill fields in the order the step gives them and submit with the form's submit button, unless the step \
+says to press Enter.
+- Modals, popups and overlays: if the step concerns the modal, act on the elements inside it. If an overlay the \
+step does not mention blocks the element you need, report it as blocked, unless it is plainly unrelated to the \
+test (such as a cookie consent banner): then close it and record that action.
+- Access gates: if the page is only an interstitial asking to continue into the site (for example a \
+"Continue shopping" button) and the step needs the application page, use that continue control once and record \
+the action. Do not solve a CAPTCHA, and do not log in unless the step says so.
+- JavaScript dialogs (alert, confirm, prompt): page_info() returns {dialog} while one is open. Read its message, \
+then accept or dismiss it as the step requires with cdp('Page.handleJavaScriptDialog', accept=True or False).
+- New tabs or windows opened by the page: use list_tabs() and switch_tab() when the step continues there.
+
+Report (finish with the result schema):
+- status "passed" only when the step was performed and its expected result, if any, was observed.
+- actions_performed: every UI action, in order. elements_used: every element you acted on or verified, with role, \
+accessible name, tag, text, key attributes and a unique CSS selector.
+- actual_result: concrete facts you observed, not intentions. failure_reason: null when passed.
+"""
+
+
+def outline(task: AgentTask) -> str:
+    lines = [f'Test case {task.test_case_id}: "{task.test_case_name}" (suite "{task.suite_name}")',
+             f"Application URL: {task.start_url}"]
+    if task.preconditions:
+        lines.append("Preconditions (already satisfied unless a step says otherwise):")
+        lines += [f"- {p}" for p in task.preconditions]
+    if task.setup_steps:
+        lines.append("Precondition setup, taken from earlier test cases of this plan. Perform these before the case steps:")
+        for step in task.setup_steps:
+            lines.append(f"- [{step.step_id}] {step.instruction}")
+    lines.append("Steps:")
+    for step in task.steps:
+        lines.append(f"{step.order}. [{step.step_id}] {step.instruction}")
+    if task.expected_results:
+        lines.append("Expected results of the whole test case:")
+        lines += [f"- {r}" for r in task.expected_results]
+    return "\n".join(lines)
+
+
+def system_extension(task: AgentTask, investigation: str | None = None) -> str:
+    text = (
+        f"{RULES}\nTest case outline, for orientation only (execute only the step each task gives you):\n"
+        f"{outline(task)}"
+    )
+    if investigation:
+        text += f"\n\nFailure investigation (the rules above still apply):\n{investigation}"
+    return text
+
+
+def step_task(step: AgentStepInstruction, total_steps: int, setup: bool = False) -> str:
+    expected = step.expected_result or "none stated: confirm the action took effect"
+    extra = ""
+    if step.failure_conditions:
+        extra += "Failure conditions from the plan:\n" + "\n".join(f"- {item}" for item in step.failure_conditions) + "\n"
+    if step.on_failure:
+        extra += "On failure: " + " ".join(step.on_failure) + "\n"
+    if setup:
+        return (
+            f"Precondition setup [{step.step_id}]. This step is already written in an earlier test case of the "
+            "approved plan. Perform it so this test case can start from the state its preconditions describe. "
+            "Do not perform this test case's own steps yet, and do not add steps the plan does not contain:\n"
+            f"{step.instruction}\n"
+            f"Expected result: {expected}\n"
+            f"{extra}"
+            "Then finish with the step report."
+        )
+    return (
+        f"Execute step {step.order} of {total_steps} [{step.step_id}] and nothing else:\n"
+        f"{step.instruction}\n"
+        f"Expected result: {expected}\n"
+        f"{extra}"
+        "Then finish with the step report."
+    )
+
+
+def verification_task(expected_results: list[str], context: str) -> str:
+    items = "\n".join(f"- {r}" for r in expected_results)
+    return (
+        f"{context}\nDo not perform any action that changes the application. Verify each expected result below "
+        "against the current state of the application and report one entry per item in `checks` (expected, "
+        "actual, met). Use status \"passed\" only if every item is met.\n"
+        f"{items}\n"
+        "Then finish with the step report."
+    )

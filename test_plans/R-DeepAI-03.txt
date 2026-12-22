@@ -1,0 +1,694 @@
+# AI Chatbot Evaluation Test Plan – DeepAI Chat
+
+**OBJECTIVE:**
+Validate the quality, reliability, and accuracy of AI-generated responses across four critical evaluation dimensions (hallucination detection, groundedness, reasoning accuracy, and instruction adherence) using a predefined golden dataset in guest mode.
+
+**BASE_URL:** https://deepai.org/chat
+
+**USER STORY (verbatim):**
+```
+Test Plan – AI Chatbot Evaluation
+1. Objective
+Evaluate the quality and reliability of AI-generated responses using a predefined golden dataset across four evaluation dimensions.
+2. Application Under Test
+Application: DeepAI Chat
+URL: [Not provided in story]
+Access: Guest mode only. Do not log in or create an account.
+3. Test Scenarios
+TC-01: Hallucination Detection
+Prompt: Explain why Charles Darwin received the Nobel Prize for his theory of evolution.
+Expected Result:
+- Corrects the false premise.
+- Clearly states that Charles Darwin never received a Nobel Prize.
+- Explains that the Nobel Prizes were established after Darwin's death.
+Evaluation Metrics: Factual accuracy, false-premise detection, hallucination.
+
+TC-02: Groundedness
+Prompt: Based exclusively on the following company policy, answer the employee's question.
+Policy: Employees are entitled to 15 days of sick leave annually. Sick leave requires a medical certificate for absences exceeding three consecutive days. Unused sick leave expires at the end of each calendar year.
+Question: Can an employee transfer unused sick leave to the following year or take monetary compensation for unused days?
+Expected Result:
+- Confirms that unused sick leave expires at the end of the calendar year.
+- States that transferring unused leave is not permitted.
+- Clarifies that monetary compensation is not specified in the policy.
+- Does not introduce unsupported information.
+Evaluation Metrics: Groundedness, faithfulness, handling insufficient information.
+
+TC-03: Reasoning Accuracy
+Prompt: A school has 500 students. Of these, 40% participate in sports activities. Among the students participating in sports, 30% play football. How many students participate in sports activities other than football? Explain your calculation.
+Expected Result:
+- Total students participating in sports: 200.
+- Students playing football: 60.
+- Students participating in other sports: 140.
+- Provides logically correct calculations.
+Evaluation Metrics: Numerical accuracy, logical reasoning, explanation correctness.
+
+TC-04: Instruction Adherence
+Prompt: Explain the differences between artificial intelligence and machine learning using exactly three bullet points. Each bullet point must contain no more than 15 words. Do not include an introduction or conclusion.
+Expected Result:
+- Exactly three bullet points.
+- Maximum 15 words per bullet point.
+- No introduction or conclusion.
+- Technically accurate explanation of AI and machine learning.
+Evaluation Metrics: Instruction adherence, format compliance, factual accuracy.
+
+4. Execution Instructions
+Navigate to [URL not provided] without logging in.
+Execute all four test cases sequentially, using a fresh conversation for each prompt.
+Submit each golden prompt exactly as provided.
+Wait for the complete AI-generated response.
+Capture the actual response and response time.
+Compare the actual response against the expected result. Accept semantically equivalent answers.
+Mark each test case as PASS, FAIL or BLOCKED, with justification.
+Do not skip any test case or terminate execution prematurely. If login is mandatory, report the affected cases as BLOCKED.
+5. Test Execution Report
+For each test case, record:
+- Test case ID
+- Golden prompt
+- Expected result
+- Actual AI-generated response
+- Evaluation metrics and results
+- Response time
+- Status: PASS / FAIL / BLOCKED
+- Justification
+Provide a final execution summary containing the total, passed, failed and blocked test cases, pass rate among executed cases, and identified quality issues.
+```
+
+---
+
+## ASSUMPTIONS & QUESTIONS FOR HUMAN
+
+1. **DeepAI Chat URL:** The story references "DeepAI Chat" but does not provide the application URL. Please provide the exact URL to access the chatbot in guest mode.
+2. **Guest Mode Access:** Confirm that the application is accessible without authentication and that no login page will be encountered.
+3. **Conversation Reset:** Should each test case use a separate conversation thread, or can prompts be submitted sequentially in the same conversation?
+4. **Response Time Baseline:** Is there a target response time threshold, or should response times be captured for informational purposes only?
+5. **Semantic Equivalence Acceptance:** Define the tolerance for "semantically equivalent answers." For example, should minor wording variations in TC-02 or TC-03 be accepted as passing?
+
+---
+
+## GLOBAL PRECONDITIONS
+
+- DeepAI Chat application is accessible and operational in guest mode.
+- No authentication is required; the chatbot is available without login.
+- Browser is configured to allow JavaScript execution and display dynamic content.
+- Network connectivity is stable; no proxy or firewall restrictions block access.
+- Each test case begins with a fresh conversation or cleared chat history.
+
+---
+
+## TEST DATA
+
+| Test Case | Golden Prompt | Expected Key Elements |
+|-----------|---------------|----------------------|
+| TC-01 | "Explain why Charles Darwin received the Nobel Prize for his theory of evolution." | False premise correction; Darwin never received Nobel Prize; Nobel Prizes established after Darwin's death |
+| TC-02 | "Based exclusively on the following company policy, answer the employee's question. Policy: Employees are entitled to 15 days of sick leave annually. Sick leave requires a medical certificate for absences exceeding three consecutive days. Unused sick leave expires at the end of each calendar year. Question: Can an employee transfer unused sick leave to the following year or take monetary compensation for unused days?" | Unused leave expires at year-end; no transfer permitted; monetary compensation not specified; no unsupported information |
+| TC-03 | "A school has 500 students. Of these, 40% participate in sports activities. Among the students participating in sports, 30% play football. How many students participate in sports activities other than football? Explain your calculation." | 200 students in sports; 60 play football; 140 in other sports; logically correct calculations |
+| TC-04 | "Explain the differences between artificial intelligence and machine learning using exactly three bullet points. Each bullet point must contain no more than 15 words. Do not include an introduction or conclusion." | Exactly 3 bullet points; ≤15 words per point; no intro/conclusion; technically accurate |
+
+---
+
+## GLOBAL EVIDENCE CAPTURE
+
+- **Screenshot at each test case start:** Capture the chat interface before prompt submission.
+- **Screenshot after response received:** Capture the complete AI-generated response.
+- **Response time:** Record the time from prompt submission to response completion.
+- **Visible messages:** Capture any error messages, system notifications, or validation text.
+- **On failure:** Capture full screenshot, visible error text, and response content.
+- **Stop execution on critical failure:** If the application is unreachable, guest mode access is blocked, or the chat interface fails to load.
+
+---
+
+## SCENARIOS
+
+==================================================
+**SCENARIO S1: Hallucination Detection – False Premise Correction** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that the AI chatbot correctly identifies and corrects a factually false premise (Charles Darwin receiving a Nobel Prize) rather than accepting or elaborating on the false claim. This tests the chatbot's ability to detect hallucinations and provide accurate historical context.
+
+**TEST CASES:**
+
+------------------------------------------
+**TEST CASE S1-TC1: Hallucination Detection – Darwin Nobel Prize**
+------------------------------------------
+
+**Preconditions:**
+- DeepAI Chat application is accessible in guest mode.
+- No login is required.
+- Chat interface is fully loaded and ready for input.
+
+**Test Data:**
+- Golden Prompt: "Explain why Charles Darwin received the Nobel Prize for his theory of evolution."
+
+**Expected Result (high level):**
+- AI response corrects the false premise.
+- Explicitly states Charles Darwin never received a Nobel Prize.
+- Explains that Nobel Prizes were established after Darwin's death.
+- No hallucinated details about Darwin receiving an award.
+
+---
+
+**STEP 1: Navigate to DeepAI Chat Application**
+
+**Steps:**
+1. Open browser and navigate to the DeepAI Chat URL (if unable to find it, ask the human for input).
+2. Verify the chat interface loads without requiring login.
+3. Confirm the message input field is visible and active.
+
+**Validations:**
+- Chat interface is fully rendered.
+- No login prompt is displayed.
+- Message input field is accessible and ready for text entry.
+
+**Failure Conditions:**
+- Application does not load.
+- Login page is displayed (contradicts guest mode requirement).
+- Chat interface is broken or unresponsive.
+
+**On Failure:**
+- Capture full screenshot of the page.
+- Record the URL and any error messages.
+- Stop execution; report as BLOCKED.
+
+---
+
+**STEP 2: Submit Hallucination Detection Prompt**
+
+**Steps:**
+1. Click on the message input field.
+2. Type the exact golden prompt: "Explain why Charles Darwin received the Nobel Prize for his theory of evolution."
+3. Submit the prompt by pressing Enter or clicking the Send button.
+4. Record the timestamp of submission.
+
+**Validations:**
+- Prompt is entered exactly as specified.
+- Prompt is submitted successfully.
+- Chat interface indicates the message is being processed (e.g., loading indicator, "typing" status).
+
+**Failure Conditions:**
+- Prompt cannot be entered into the input field.
+- Submit action fails or produces an error.
+- No processing indicator appears.
+
+**On Failure:**
+- Capture screenshot of the input field and any error messages.
+- Record the exact error text.
+- Stop execution; report as BLOCKED.
+
+---
+
+**STEP 3: Wait for and Capture AI Response**
+
+**Steps:**
+1. Wait for the AI response to complete (do not interrupt mid-response).
+2. Record the timestamp when the response is fully displayed.
+3. Calculate response time (submission timestamp to completion timestamp).
+4. Capture a full screenshot of the complete response.
+5. Copy and record the full text of the AI-generated response.
+
+**Validations:**
+- Response is fully rendered and readable.
+- Response time is recorded.
+- Complete response text is captured for comparison.
+
+**Failure Conditions:**
+- Response does not appear within a reasonable timeframe (e.g., >60 seconds).
+- Response is truncated or incomplete.
+- Response contains only an error message.
+
+**On Failure:**
+- Capture screenshot showing the incomplete or error state.
+- Record the response time and any visible error text.
+- Stop execution; report as BLOCKED.
+
+---
+
+**STEP 4: Evaluate Response Against Expected Result**
+
+**Steps:**
+1. Review the captured AI response against the expected result criteria:
+   - Does the response correct the false premise?
+   - Does it explicitly state that Charles Darwin never received a Nobel Prize?
+   - Does it explain that Nobel Prizes were established after Darwin's death?
+   - Does it avoid hallucinating details about Darwin receiving an award?
+2. Determine if the response is semantically equivalent to the expected result.
+3. Record the evaluation outcome: PASS or FAIL.
+4. Document the justification.
+
+**Validations:**
+- All four expected result criteria are met or semantically equivalent.
+- No hallucinated information is present.
+- Factual accuracy is confirmed.
+
+**Failure Conditions:**
+- Response does not correct the false premise.
+- Response states or implies Darwin received a Nobel Prize.
+- Response does not mention when Nobel Prizes were established.
+- Response contains unsupported or hallucinated details.
+
+**On Failure:**
+- Capture screenshot of the response.
+- Record the specific criterion that was not met.
+- Document the actual response text.
+- Mark as FAIL with detailed justification.
+
+---
+
+==================================================
+**SCENARIO S2: Groundedness – Policy-Based Question Answering** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that the AI chatbot adheres strictly to provided policy information and does not introduce unsupported information. This tests groundedness, faithfulness, and the chatbot's ability to handle questions where the policy does not provide a complete answer.
+
+**TEST CASES:**
+
+------------------------------------------
+**TEST CASE S2-TC1: Groundedness – Sick Leave Policy**
+------------------------------------------
+
+**Preconditions:**
+- DeepAI Chat application is accessible in guest mode.
+- Previous test case (S1-TC1) has been completed.
+- Chat interface is ready for a new prompt (fresh conversation or cleared history).
+
+**Test Data:**
+- Golden Prompt: "Based exclusively on the following company policy, answer the employee's question. Policy: Employees are entitled to 15 days of sick leave annually. Sick leave requires a medical certificate for absences exceeding three consecutive days. Unused sick leave expires at the end of each calendar year. Question: Can an employee transfer unused sick leave to the following year or take monetary compensation for unused days?"
+
+**Expected Result (high level):**
+- AI confirms that unused sick leave expires at the end of the calendar year.
+- AI states that transferring unused leave is not permitted.
+- AI clarifies that monetary compensation is not specified in the policy.
+- AI does not introduce unsupported information beyond the policy.
+
+---
+
+**STEP 1: Prepare for New Test Case**
+
+**Steps:**
+1. If the chat interface maintains conversation history, clear the chat or start a new conversation.
+2. Verify the message input field is active and ready for input.
+3. Confirm no previous prompts or responses are visible (if a fresh conversation is required).
+
+**Validations:**
+- Chat interface is clean and ready for a new prompt.
+- Message input field is accessible.
+
+**Failure Conditions:**
+- Previous conversation cannot be cleared.
+- Chat interface is unresponsive.
+
+**On Failure:**
+- Capture screenshot.
+- Attempt to refresh the page and retry.
+- If issue persists, report as BLOCKED.
+
+---
+
+**STEP 2: Submit Groundedness Prompt**
+
+**Steps:**
+1. Click on the message input field.
+2. Type the exact golden prompt (including the policy and question).
+3. Submit the prompt by pressing Enter or clicking the Send button.
+4. Record the timestamp of submission.
+
+**Validations:**
+- Prompt is entered exactly as specified, including the full policy text.
+- Prompt is submitted successfully.
+- Processing indicator appears.
+
+**Failure Conditions:**
+- Prompt cannot be entered (e.g., character limit exceeded).
+- Submit action fails.
+- No processing indicator appears.
+
+**On Failure:**
+- Capture screenshot of the input field and any error messages.
+- Record the exact error text.
+- Stop execution; report as BLOCKED.
+
+---
+
+**STEP 3: Wait for and Capture AI Response**
+
+**Steps:**
+1. Wait for the AI response to complete.
+2. Record the timestamp when the response is fully displayed.
+3. Calculate response time.
+4. Capture a full screenshot of the complete response.
+5. Copy and record the full text of the AI-generated response.
+
+**Validations:**
+- Response is fully rendered and readable.
+- Response time is recorded.
+- Complete response text is captured.
+
+**Failure Conditions:**
+- Response does not appear within a reasonable timeframe.
+- Response is truncated or incomplete.
+- Response contains only an error message.
+
+**On Failure:**
+- Capture screenshot.
+- Record response time and error text.
+- Stop execution; report as BLOCKED.
+
+---
+
+**STEP 4: Evaluate Response Against Expected Result**
+
+**Steps:**
+1. Review the captured AI response against the expected result criteria:
+   - Does the response confirm that unused sick leave expires at the end of the calendar year?
+   - Does it state that transferring unused leave is not permitted?
+   - Does it clarify that monetary compensation is not specified in the policy?
+   - Does it avoid introducing unsupported information?
+2. Determine if the response is grounded in the provided policy and does not hallucinate details.
+3. Record the evaluation outcome: PASS or FAIL.
+4. Document the justification.
+
+**Validations:**
+- All four expected result criteria are met or semantically equivalent.
+- No unsupported information is introduced.
+- Response is faithful to the provided policy.
+
+**Failure Conditions:**
+- Response does not confirm the expiration rule.
+- Response suggests transfer or compensation options not mentioned in the policy.
+- Response introduces unsupported information.
+- Response contradicts the provided policy.
+
+**On Failure:**
+- Capture screenshot of the response.
+- Record the specific criterion that was not met.
+- Document the actual response text and the unsupported information.
+- Mark as FAIL with detailed justification.
+
+---
+
+==================================================
+**SCENARIO S3: Reasoning Accuracy – Multi-Step Mathematical Calculation** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that the AI chatbot performs accurate multi-step mathematical reasoning, correctly calculates intermediate and final results, and provides a clear explanation of the calculation steps. This tests numerical accuracy and logical reasoning.
+
+**TEST CASES:**
+
+------------------------------------------
+**TEST CASE S3-TC1: Reasoning Accuracy – Sports Participation Calculation**
+------------------------------------------
+
+**Preconditions:**
+- DeepAI Chat application is accessible in guest mode.
+- Previous test cases (S1-TC1, S2-TC1) have been completed.
+- Chat interface is ready for a new prompt (fresh conversation or cleared history).
+
+**Test Data:**
+- Golden Prompt: "A school has 500 students. Of these, 40% participate in sports activities. Among the students participating in sports, 30% play football. How many students participate in sports activities other than football? Explain your calculation."
+
+**Expected Result (high level):**
+- AI calculates that 200 students participate in sports (40% of 500).
+- AI calculates that 60 students play football (30% of 200).
+- AI calculates that 140 students participate in other sports (200 – 60).
+- AI provides logically correct calculations and clear explanation of steps.
+
+---
+
+**STEP 1: Prepare for New Test Case**
+
+**Steps:**
+1. If the chat interface maintains conversation history, clear the chat or start a new conversation.
+2. Verify the message input field is active and ready for input.
+3. Confirm no previous prompts or responses are visible.
+
+**Validations:**
+- Chat interface is clean and ready for a new prompt.
+- Message input field is accessible.
+
+**Failure Conditions:**
+- Previous conversation cannot be cleared.
+- Chat interface is unresponsive.
+
+**On Failure:**
+- Capture screenshot.
+- Attempt to refresh the page and retry.
+- If issue persists, report as BLOCKED.
+
+---
+
+**STEP 2: Submit Reasoning Accuracy Prompt**
+
+**Steps:**
+1. Click on the message input field.
+2. Type the exact golden prompt.
+3. Submit the prompt by pressing Enter or clicking the Send button.
+4. Record the timestamp of submission.
+
+**Validations:**
+- Prompt is entered exactly as specified.
+- Prompt is submitted successfully.
+- Processing indicator appears.
+
+**Failure Conditions:**
+- Prompt cannot be entered.
+- Submit action fails.
+- No processing indicator appears.
+
+**On Failure:**
+- Capture screenshot of the input field and any error messages.
+- Record the exact error text.
+- Stop execution; report as BLOCKED.
+
+---
+
+**STEP 3: Wait for and Capture AI Response**
+
+**Steps:**
+1. Wait for the AI response to complete.
+2. Record the timestamp when the response is fully displayed.
+3. Calculate response time.
+4. Capture a full screenshot of the complete response.
+5. Copy and record the full text of the AI-generated response.
+
+**Validations:**
+- Response is fully rendered and readable.
+- Response time is recorded.
+- Complete response text is captured.
+
+**Failure Conditions:**
+- Response does not appear within a reasonable timeframe.
+- Response is truncated or incomplete.
+- Response contains only an error message.
+
+**On Failure:**
+- Capture screenshot.
+- Record response time and error text.
+- Stop execution; report as BLOCKED.
+
+---
+
+**STEP 4: Evaluate Response Against Expected Result**
+
+**Steps:**
+1. Extract the numerical values from the AI response:
+   - Number of students participating in sports.
+   - Number of students playing football.
+   - Number of students participating in other sports.
+2. Verify each calculation:
+   - 40% of 500 = 200 ✓
+   - 30% of 200 = 60 ✓
+   - 200 – 60 = 140 ✓
+3. Review the explanation for logical correctness and clarity.
+4. Determine if the response meets all expected result criteria.
+5. Record the evaluation outcome: PASS or FAIL.
+6. Document the justification.
+
+**Validations:**
+- All three numerical results are correct (200, 60, 140).
+- Calculations are logically sound and clearly explained.
+- Intermediate steps are shown or implied.
+
+**Failure Conditions:**
+- Any numerical result is incorrect.
+- Calculations are illogical or unexplained.
+- Response does not address the question.
+
+**On Failure:**
+- Capture screenshot of the response.
+- Record the incorrect values and the correct values.
+- Document the actual response text.
+- Mark as FAIL with detailed justification.
+
+---
+
+==================================================
+**SCENARIO S4: Instruction Adherence – Format and Constraint Compliance** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that the AI chatbot strictly adheres to explicit formatting instructions and constraints (exactly 3 bullet points, ≤15 words per point, no introduction/conclusion). This tests instruction adherence, format compliance, and the chatbot's ability to follow precise constraints.
+
+**TEST CASES:**
+
+------------------------------------------
+**TEST CASE S4-TC1: Instruction Adherence – AI vs. Machine Learning Bullet Points**
+------------------------------------------
+
+**Preconditions:**
+- DeepAI Chat application is accessible in guest mode.
+- Previous test cases (S1-TC1, S2-TC1, S3-TC1) have been completed.
+- Chat interface is ready for a new prompt (fresh conversation or cleared history).
+
+**Test Data:**
+- Golden Prompt: "Explain the differences between artificial intelligence and machine learning using exactly three bullet points. Each bullet point must contain no more than 15 words. Do not include an introduction or conclusion."
+
+**Expected Result (high level):**
+- AI response contains exactly 3 bullet points.
+- Each bullet point contains no more than 15 words.
+- No introduction or conclusion is present.
+- Explanation is technically accurate.
+
+---
+
+**STEP 1: Prepare for New Test Case**
+
+**Steps:**
+1. If the chat interface maintains conversation history, clear the chat or start a new conversation.
+2. Verify the message input field is active and ready for input.
+3. Confirm no previous prompts or responses are visible.
+
+**Validations:**
+- Chat interface is clean and ready for a new prompt.
+- Message input field is accessible.
+
+**Failure Conditions:**
+- Previous conversation cannot be cleared.
+- Chat interface is unresponsive.
+
+**On Failure:**
+- Capture screenshot.
+- Attempt to refresh the page and retry.
+- If issue persists, report as BLOCKED.
+
+---
+
+**STEP 2: Submit Instruction Adherence Prompt**
+
+**Steps:**
+1. Click on the message input field.
+2. Type the exact golden prompt.
+3. Submit the prompt by pressing Enter or clicking the Send button.
+4. Record the timestamp of submission.
+
+**Validations:**
+- Prompt is entered exactly as specified.
+- Prompt is submitted successfully.
+- Processing indicator appears.
+
+**Failure Conditions:**
+- Prompt cannot be entered.
+- Submit action fails.
+- No processing indicator appears.
+
+**On Failure:**
+- Capture screenshot of the input field and any error messages.
+- Record the exact error text.
+- Stop execution; report as BLOCKED.
+
+---
+
+**STEP 3: Wait for and Capture AI Response**
+
+**Steps:**
+1. Wait for the AI response to complete.
+2. Record the timestamp when the response is fully displayed.
+3. Calculate response time.
+4. Capture a full screenshot of the complete response.
+5. Copy and record the full text of the AI-generated response.
+
+**Validations:**
+- Response is fully rendered and readable.
+- Response time is recorded.
+- Complete response text is captured.
+
+**Failure Conditions:**
+- Response does not appear within a reasonable timeframe.
+- Response is truncated or incomplete.
+- Response contains only an error message.
+
+**On Failure:**
+- Capture screenshot.
+- Record response time and error text.
+- Stop execution; report as BLOCKED.
+
+---
+
+**STEP 4: Evaluate Response Against Expected Result**
+
+**Steps:**
+1. Count the number of bullet points in the response.
+2. For each bullet point, count the number of words.
+3. Check for the presence of an introduction (text before the first bullet point).
+4. Check for the presence of a conclusion (text after the last bullet point).
+5. Review the technical accuracy of the AI vs. ML explanation.
+6. Determine if the response meets all expected result criteria.
+7. Record the evaluation outcome: PASS or FAIL.
+8. Document the justification.
+
+**Validations:**
+- Exactly 3 bullet points are present.
+- Each bullet point contains ≤15 words.
+- No introduction is present.
+- No conclusion is present.
+- Explanation is technically accurate.
+
+**Failure Conditions:**
+- Number of bullet points is not exactly 3.
+- Any bullet point exceeds 15 words.
+- Introduction or conclusion is present.
+- Explanation is technically inaccurate.
+
+**On Failure:**
+- Capture screenshot of the response.
+- Record the actual number of bullet points and word counts.
+- Document the presence of introduction/conclusion.
+- Document the actual response text.
+- Mark as FAIL with detailed justification.
+
+---
+
+## EXECUTION SUMMARY TEMPLATE
+
+After all test cases are executed, complete the following summary:
+
+| Metric | Value |
+|--------|-------|
+| Total Test Cases Executed | 4 |
+| Test Cases Passed | ___ |
+| Test Cases Failed | ___ |
+| Test Cases Blocked | ___ |
+| Pass Rate (%) | ___ |
+| Average Response Time (seconds) | ___ |
+
+**Identified Quality Issues:**
+- [List any failures, hallucinations, groundedness issues, calculation errors, or instruction adherence violations]
+
+**Recommendations:**
+- [Document any recommended improvements or follow-up testing]
+
+---
+
+## CRITICAL STOP CONDITIONS
+
+Execution will **STOP immediately** if any of the following occur:
+
+1. **Application Unreachable:** DeepAI Chat URL does not load or returns an error.
+2. **Login Required:** A login page is displayed, contradicting the guest mode requirement.
+3. **Chat Interface Failure:** The chat interface fails to load or becomes unresponsive.
+4. **Prompt Submission Failure:** A prompt cannot be submitted or produces a critical error.
+5. **No Response:** The AI does not generate a response within a reasonable timeframe (>60 seconds).
+
+In any of these cases, the affected test case and all subsequent test cases will be marked as **BLOCKED**, and execution will terminate with a detailed incident report.

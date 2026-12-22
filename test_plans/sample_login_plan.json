@@ -1,0 +1,53 @@
+{
+  "plan_id": "TP-0001",
+  "name": "Login smoke regression",
+  "version": "1.0",
+  "base_url": "https://example.com",
+  "test_data": {
+    "username": "demo_user",
+    "password": "demo_password"
+  },
+  "test_cases": [
+    {
+      "id": "TC-LOGIN-001",
+      "title": "Valid user can log in",
+      "priority": "high",
+      "tags": ["smoke", "auth"],
+      "preconditions": ["User account exists"],
+      "steps": [
+        {
+          "id": "S1",
+          "action": "navigate",
+          "description": "Open the login page",
+          "value": "/login"
+        },
+        {
+          "id": "S2",
+          "action": "fill",
+          "description": "Enter the username",
+          "target": "Username input field",
+          "value": "{{username}}"
+        },
+        {
+          "id": "S3",
+          "action": "fill",
+          "description": "Enter the password",
+          "target": "Password input field",
+          "value": "{{password}}"
+        },
+        {
+          "id": "S4",
+          "action": "click",
+          "description": "Submit the login form",
+          "target": "Login button"
+        },
+        {
+          "id": "S5",
+          "action": "assert_visible",
+          "description": "Dashboard is shown after login",
+          "target": "Dashboard heading"
+        }
+      ]
+    }
+  ]
+}

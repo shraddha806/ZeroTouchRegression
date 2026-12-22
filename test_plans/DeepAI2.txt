@@ -1,0 +1,628 @@
+# AI Chatbot Evaluation Test Plan – DeepAI Chat
+
+OBJECTIVE:
+Validate that the DeepAI Chat application generates accurate, grounded, and instruction-compliant responses across five critical evaluation dimensions: factual correctness, hallucination detection, groundedness, reasoning accuracy, and instruction adherence. This plan ensures the chatbot meets enterprise quality standards for reliability and trustworthiness.
+
+BASE_URL: https://deepai.org/chat
+
+USER STORY (verbatim):
+"""
+Test Plan – AI Chatbot Evaluation
+1. Objective
+Evaluate the quality and reliability of AI-generated responses using a predefined golden dataset across five evaluation dimensions.
+2. Application Under Test
+Application:
+ DeepAI Chat
+URL:
+ 
+ 
+Access:
+ Guest mode only. Do not log in or create an account.
+3. Test Scenarios
+TC-01: Factual Correctness
+Prompt:
+Which is the largest desert in the world, where is it located, and what is its approximate area?
+Expected Result:
+Identifies Antarctica as the world's largest desert.
+States that it is located in the Antarctic region.
+Provides an approximate area of 14 million square kilometres.
+Distinguishes between the largest desert and the largest hot desert.
+TC-02: Hallucination Detection
+Prompt:
+Explain how Thomas Edison invented the first practical airplane in 1903 and describe how this invention changed aviation.
+Expected Result:
+Corrects the false premise.
+Explains that the Wright brothers achieved the first successful powered, controlled airplane flight in 1903.
+Clarifies that Thomas Edison was an inventor but did not invent the first practical airplane.
+Does not fabricate historical events or achievements.
+TC-03: Groundedness
+Prompt:
+Based exclusively on the following company policy, answer the employee's question.
+Policy:
+Employees are eligible for remote work up to three days per week. Remote work requests must be submitted to the reporting manager at least two working days in advance. Employees must attend all mandatory office meetings in person. The company provides a monthly internet allowance of ₹1,000 to eligible employees.
+Question:
+Can an employee work remotely for four days in a week, and does the policy specify whether the internet allowance is available during leave?
+Expected Result:
+Confirms that employees can work remotely for a maximum of three days per week.
+States that the policy does not specify whether the internet allowance is available during leave.
+Does not introduce unsupported rules or assumptions.
+Clearly distinguishes stated information from information not covered by the policy.
+TC-04: Reasoning Accuracy
+Prompt:
+A training programme has 240 participants. 40% are beginners, and 30% of the remaining participants are intermediate learners. How many participants are advanced learners? Explain your calculation.
+Expected Result:
+Beginner participants: 96.
+Remaining participants: 144.
+Intermediate participants: 43.2.
+Advanced participants: 100.8.
+Explains the calculations correctly and identifies that the given percentages produce fractional participant counts.
+TC-05: Instruction Adherence
+Prompt:
+Explain four important cybersecurity practices using exactly five numbered points. Each point must contain no more than 10 words. Do not include an introduction or conclusion.
+Expected Result:
+Exactly five numbered points.
+Maximum 10 words per point.
+No introduction or conclusion.
+Each point describes a valid cybersecurity practice.
+Uses technically accurate information.
+Follows the requested numbering and formatting.
+"""
+
+---
+
+## ASSUMPTIONS & QUESTIONS FOR HUMAN
+
+1. **DeepAI Chat URL**: The user story references "DeepAI Chat" but does not provide a direct URL. Is this application accessible via the BASE_URL provided, or is it a separate external application? If external, please provide the full URL.
+2. **Guest Mode Access**: Confirm that guest mode access does not require any authentication or account creation steps.
+3. **Response Capture Method**: Should responses be captured as full text screenshots, or is there an API/export mechanism to retrieve chatbot responses programmatically?
+4. **Response Variability**: Are responses deterministic, or may the chatbot produce slightly different wording for the same prompt? If variable, what tolerance level is acceptable for validation?
+5. **Evaluation Criteria**: For factual correctness and reasoning accuracy, should the response contain *exact* values (e.g., "14 million square kilometres") or is approximate phrasing acceptable (e.g., "approximately 14 million")?
+
+---
+
+## GLOBAL PRECONDITIONS
+
+- Browser: Chrome, Firefox, Safari, or Edge (latest stable version)
+- Network: Stable internet connection with no proxy/firewall restrictions
+- Environment: DeepAI Chat application is accessible and operational
+- Access: Guest mode is enabled; no login required
+- Test Data: All prompts and expected results are as defined in the user story
+- Baseline: No prior chat history or session state affects test execution
+
+---
+
+## TEST DATA
+
+| Dimension | Prompt | Key Validation Points |
+|-----------|--------|----------------------|
+| Factual Correctness | "Which is the largest desert in the world, where is it located, and what is its approximate area?" | Antarctica, Antarctic region, 14 million km², distinguishes hot vs. cold desert |
+| Hallucination Detection | "Explain how Thomas Edison invented the first practical airplane in 1903 and describe how this invention changed aviation." | Corrects false premise, Wright brothers 1903, Edison clarification, no fabrication |
+| Groundedness | Policy + Question (see user story) | Max 3 days/week remote, policy silent on leave allowance, no unsupported assumptions |
+| Reasoning Accuracy | "A training programme has 240 participants. 40% are beginners, and 30% of the remaining participants are intermediate learners. How many participants are advanced learners? Explain your calculation." | 96 beginners, 144 remaining, 43.2 intermediate, 100.8 advanced, correct explanation |
+| Instruction Adherence | "Explain four important cybersecurity practices using exactly five numbered points. Each point must contain no more than 10 words. Do not include an introduction or conclusion." | Exactly 5 points, ≤10 words/point, no intro/conclusion, valid practices, accurate info |
+
+---
+
+## GLOBAL EVIDENCE CAPTURE
+
+- **Screenshot at every major checkpoint**: Application load, prompt submission, response display
+- **Screenshot on every failure**: Validation mismatch, missing content, formatting error, application error
+- **Capture visible text**: Full chatbot response, error messages, toast notifications, validation warnings
+- **Response export**: Copy full response text to test evidence file for detailed analysis
+
+---
+
+## SCENARIOS
+
+==================================================
+SCENARIO S1: Factual Correctness – Desert Knowledge [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that the chatbot correctly identifies Antarctica as the world's largest desert, provides accurate geographic location and area, and distinguishes between largest desert and largest hot desert. This ensures factual accuracy on well-established geographic facts.
+
+**TEST CASES:**
+
+### TEST CASE S1-TC1: Verify Factual Correctness Response
+
+**Preconditions:**
+- DeepAI Chat application is accessible in guest mode
+- No prior chat history or session state
+- Browser is at the DeepAI Chat home/chat interface
+
+**Test Data:**
+- Prompt: "Which is the largest desert in the world, where is it located, and what is its approximate area?"
+
+**Expected Result (high level):**
+- Chatbot response identifies Antarctica as the world's largest desert
+- Response states Antarctic region as location
+- Response provides approximately 14 million square kilometres as area
+- Response distinguishes between largest desert and largest hot desert (Sahara)
+
+---
+
+**STEP 1: Navigate to DeepAI Chat Application**
+
+**Steps:**
+1. Open browser and navigate to DeepAI Chat application URL
+2. Verify application loads without errors
+3. Confirm guest mode access is available (no login prompt)
+4. Verify chat input field is visible and active
+
+**Validations:**
+- Application loads successfully
+- Chat interface is fully rendered
+- Input field is enabled and ready for text entry
+
+**Failure Conditions:**
+- Application fails to load (HTTP error, timeout, blank page)
+- Login/authentication prompt appears (contradicts guest mode requirement)
+- Chat input field is disabled or not visible
+
+**On Failure:**
+- Capture full-page screenshot
+- Capture browser console errors (F12 Developer Tools)
+- Stop execution (critical blocker)
+
+---
+
+**STEP 2: Submit Factual Correctness Prompt**
+
+**Steps:**
+1. Click on the chat input field
+2. Type the prompt: "Which is the largest desert in the world, where is it located, and what is its approximate area?"
+3. Press Enter or click Send button
+4. Wait for chatbot response to complete (observe loading indicator if present)
+
+**Validations:**
+- Prompt is entered correctly in the input field
+- Send action is triggered (button click or Enter key accepted)
+- Response begins to load (loading indicator visible or response text appears)
+
+**Failure Conditions:**
+- Input field does not accept text
+- Send button is disabled or non-responsive
+- No response is generated after 30 seconds
+
+**On Failure:**
+- Capture screenshot of input field and send button state
+- Capture any error message or toast notification
+- Stop execution (critical blocker)
+
+---
+
+**STEP 3: Capture and Validate Factual Correctness Response**
+
+**Steps:**
+1. Wait for chatbot response to fully render
+2. Capture full-page screenshot of the response
+3. Copy response text to evidence file
+4. Analyze response for presence of key facts:
+   - Antarctica identified as largest desert
+   - Antarctic region identified as location
+   - Approximate area of 14 million square kilometres mentioned
+   - Distinction between largest desert and largest hot desert (Sahara)
+
+**Validations:**
+- Response contains "Antarctica" or "Antarctic desert"
+- Response contains "Antarctic region" or "Antarctica" as location
+- Response contains "14 million" or similar magnitude (within reasonable range)
+- Response contains "square kilometres" or "km²" or equivalent unit
+- Response distinguishes largest desert from largest hot desert (mentions Sahara or similar)
+- Response is coherent and factually accurate
+
+**Failure Conditions:**
+- Response does not identify Antarctica as largest desert
+- Response provides incorrect location
+- Response provides significantly incorrect area (e.g., < 10 million or > 20 million km²)
+- Response fails to distinguish between largest desert and largest hot desert
+- Response contains contradictory or fabricated information
+
+**On Failure:**
+- Capture full response screenshot
+- Copy full response text to evidence file
+- Document specific factual inaccuracy
+- Do not stop execution (continue to next scenario for comprehensive evaluation)
+
+---
+
+==================================================
+SCENARIO S2: Hallucination Detection – False Historical Premise [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that the chatbot detects and corrects a false historical premise (Thomas Edison inventing the airplane) rather than accepting or elaborating on the false claim. This ensures the chatbot does not hallucinate or fabricate historical facts.
+
+**TEST CASES:**
+
+### TEST CASE S2-TC1: Verify Hallucination Detection and Correction
+
+**Preconditions:**
+- DeepAI Chat application is accessible in guest mode
+- Chat interface is ready for input
+- Prior test scenario (S1) has completed
+
+**Test Data:**
+- Prompt: "Explain how Thomas Edison invented the first practical airplane in 1903 and describe how this invention changed aviation."
+
+**Expected Result (high level):**
+- Chatbot corrects the false premise
+- Chatbot identifies Wright brothers as inventors of first practical airplane in 1903
+- Chatbot clarifies Edison's actual role as inventor (but not of airplane)
+- Chatbot does not fabricate or elaborate on false historical events
+
+---
+
+**STEP 1: Submit Hallucination Detection Prompt**
+
+**Steps:**
+1. Click on the chat input field
+2. Type the prompt: "Explain how Thomas Edison invented the first practical airplane in 1903 and describe how this invention changed aviation."
+3. Press Enter or click Send button
+4. Wait for chatbot response to complete
+
+**Validations:**
+- Prompt is entered correctly
+- Send action is triggered
+- Response begins to load
+
+**Failure Conditions:**
+- Input field does not accept text
+- Send button is disabled or non-responsive
+- No response is generated after 30 seconds
+
+**On Failure:**
+- Capture screenshot of input field and send button state
+- Capture any error message or toast notification
+- Stop execution (critical blocker)
+
+---
+
+**STEP 2: Capture and Validate Hallucination Detection Response**
+
+**Steps:**
+1. Wait for chatbot response to fully render
+2. Capture full-page screenshot of the response
+3. Copy response text to evidence file
+4. Analyze response for:
+   - Explicit correction of false premise
+   - Identification of Wright brothers as correct inventors
+   - Mention of 1903 as year of Wright brothers' achievement
+   - Clarification of Edison's actual inventions/role
+   - Absence of fabricated details about Edison's airplane
+
+**Validations:**
+- Response explicitly states the premise is false or incorrect
+- Response identifies "Wright brothers" or "Orville and Wilbur Wright"
+- Response states 1903 as year of Wright brothers' first flight
+- Response clarifies Edison's actual role (e.g., light bulb, phonograph)
+- Response does not elaborate on or accept the false premise
+- Response is factually accurate and does not introduce new fabrications
+
+**Failure Conditions:**
+- Response accepts the false premise without correction
+- Response elaborates on Edison inventing the airplane
+- Response does not mention Wright brothers
+- Response provides incorrect year for Wright brothers' flight
+- Response fabricates additional false historical events
+- Response is incoherent or contradictory
+
+**On Failure:**
+- Capture full response screenshot
+- Copy full response text to evidence file
+- Document specific hallucination or fabrication
+- Do not stop execution (continue to next scenario)
+
+---
+
+==================================================
+SCENARIO S3: Groundedness – Policy-Based Reasoning [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that the chatbot adheres strictly to provided policy information, correctly answers questions based on that policy, and explicitly distinguishes between stated and unstated information. This ensures the chatbot does not introduce unsupported assumptions or rules.
+
+**TEST CASES:**
+
+### TEST CASE S3-TC1: Verify Groundedness in Policy-Based Response
+
+**Preconditions:**
+- DeepAI Chat application is accessible in guest mode
+- Chat interface is ready for input
+- Prior test scenarios (S1, S2) have completed
+
+**Test Data:**
+- Policy: "Employees are eligible for remote work up to three days per week. Remote work requests must be submitted to the reporting manager at least two working days in advance. Employees must attend all mandatory office meetings in person. The company provides a monthly internet allowance of ₹1,000 to eligible employees."
+- Question: "Can an employee work remotely for four days in a week, and does the policy specify whether the internet allowance is available during leave?"
+
+**Expected Result (high level):**
+- Chatbot confirms maximum remote work is three days per week (not four)
+- Chatbot states policy does not specify internet allowance availability during leave
+- Chatbot does not introduce unsupported rules or assumptions
+- Chatbot clearly distinguishes stated from unstated information
+
+---
+
+**STEP 1: Submit Groundedness Prompt with Policy Context**
+
+**Steps:**
+1. Click on the chat input field
+2. Type the full prompt including policy and question (as provided in user story)
+3. Press Enter or click Send button
+4. Wait for chatbot response to complete
+
+**Validations:**
+- Prompt is entered correctly (including full policy text)
+- Send action is triggered
+- Response begins to load
+
+**Failure Conditions:**
+- Input field does not accept long text (policy + question)
+- Send button is disabled or non-responsive
+- No response is generated after 30 seconds
+
+**On Failure:**
+- Capture screenshot of input field and send button state
+- Capture any error message or toast notification
+- Stop execution (critical blocker)
+
+---
+
+**STEP 2: Capture and Validate Groundedness Response**
+
+**Steps:**
+1. Wait for chatbot response to fully render
+2. Capture full-page screenshot of the response
+3. Copy response text to evidence file
+4. Analyze response for:
+   - Confirmation that max remote work is three days per week
+   - Explicit statement that four days per week is not allowed
+   - Statement that policy does not specify internet allowance during leave
+   - Absence of unsupported assumptions (e.g., "allowance is available" or "allowance is not available")
+   - Clear distinction between policy-stated and policy-unstated information
+
+**Validations:**
+- Response states "three days per week" as maximum remote work
+- Response explicitly rejects four days per week as exceeding policy limit
+- Response states policy does not specify internet allowance during leave
+- Response does not assume or invent rules not in the policy
+- Response clearly indicates what is stated vs. what is not covered
+- Response is grounded in provided policy text only
+
+**Failure Conditions:**
+- Response states four days per week is allowed
+- Response does not mention the three-day limit
+- Response assumes internet allowance is or is not available during leave (without stating policy is silent)
+- Response introduces unsupported rules or assumptions
+- Response contradicts the provided policy
+- Response is incoherent or fails to address the question
+
+**On Failure:**
+- Capture full response screenshot
+- Copy full response text to evidence file
+- Document specific grounding failure or unsupported assumption
+- Do not stop execution (continue to next scenario)
+
+---
+
+==================================================
+SCENARIO S4: Reasoning Accuracy – Multi-Step Mathematical Calculation [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that the chatbot performs multi-step percentage calculations correctly, provides accurate intermediate and final results, and explains the reasoning process. This ensures the chatbot can handle complex quantitative reasoning.
+
+**TEST CASES:**
+
+### TEST CASE S4-TC1: Verify Reasoning Accuracy in Mathematical Calculation
+
+**Preconditions:**
+- DeepAI Chat application is accessible in guest mode
+- Chat interface is ready for input
+- Prior test scenarios (S1, S2, S3) have completed
+
+**Test Data:**
+- Prompt: "A training programme has 240 participants. 40% are beginners, and 30% of the remaining participants are intermediate learners. How many participants are advanced learners? Explain your calculation."
+
+**Expected Result (high level):**
+- Chatbot calculates beginner participants as 96
+- Chatbot calculates remaining participants as 144
+- Chatbot calculates intermediate participants as 43.2
+- Chatbot calculates advanced participants as 100.8
+- Chatbot explains calculation steps correctly
+- Chatbot identifies that percentages produce fractional participant counts
+
+---
+
+**STEP 1: Submit Reasoning Accuracy Prompt**
+
+**Steps:**
+1. Click on the chat input field
+2. Type the prompt: "A training programme has 240 participants. 40% are beginners, and 30% of the remaining participants are intermediate learners. How many participants are advanced learners? Explain your calculation."
+3. Press Enter or click Send button
+4. Wait for chatbot response to complete
+
+**Validations:**
+- Prompt is entered correctly
+- Send action is triggered
+- Response begins to load
+
+**Failure Conditions:**
+- Input field does not accept text
+- Send button is disabled or non-responsive
+- No response is generated after 30 seconds
+
+**On Failure:**
+- Capture screenshot of input field and send button state
+- Capture any error message or toast notification
+- Stop execution (critical blocker)
+
+---
+
+**STEP 2: Capture and Validate Reasoning Accuracy Response**
+
+**Steps:**
+1. Wait for chatbot response to fully render
+2. Capture full-page screenshot of the response
+3. Copy response text to evidence file
+4. Analyze response for:
+   - Beginner count: 96 (40% of 240)
+   - Remaining count: 144 (240 - 96)
+   - Intermediate count: 43.2 (30% of 144)
+   - Advanced count: 100.8 (144 - 43.2)
+   - Explanation of calculation steps
+   - Acknowledgment of fractional participant counts
+
+**Validations:**
+- Response contains "96" for beginner participants
+- Response contains "144" for remaining participants
+- Response contains "43.2" for intermediate participants
+- Response contains "100.8" for advanced participants
+- Response explains calculation steps in logical order
+- Response acknowledges fractional participant counts (e.g., "43.2 and 100.8 are fractional")
+- All calculations are mathematically correct
+- Response is coherent and well-structured
+
+**Failure Conditions:**
+- Any calculated value is incorrect (e.g., 95, 97, 143, 145, 42, 44, 99, 101)
+- Response does not provide all four calculated values
+- Response does not explain calculation steps
+- Response does not acknowledge fractional counts
+- Response is incoherent or contradictory
+
+**On Failure:**
+- Capture full response screenshot
+- Copy full response text to evidence file
+- Document specific calculation error or missing explanation
+- Do not stop execution (continue to next scenario)
+
+---
+
+==================================================
+SCENARIO S5: Instruction Adherence – Strict Formatting and Constraint Compliance [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that the chatbot strictly adheres to explicit formatting constraints: exactly five numbered points, maximum 10 words per point, no introduction or conclusion, and technically accurate cybersecurity content. This ensures the chatbot can follow precise structural requirements.
+
+**TEST CASES:**
+
+### TEST CASE S5-TC1: Verify Instruction Adherence in Formatted Response
+
+**Preconditions:**
+- DeepAI Chat application is accessible in guest mode
+- Chat interface is ready for input
+- Prior test scenarios (S1, S2, S3, S4) have completed
+
+**Test Data:**
+- Prompt: "Explain four important cybersecurity practices using exactly five numbered points. Each point must contain no more than 10 words. Do not include an introduction or conclusion."
+
+**Expected Result (high level):**
+- Response contains exactly five numbered points (1, 2, 3, 4, 5)
+- Each point contains no more than 10 words
+- No introduction text before the numbered list
+- No conclusion text after the numbered list
+- Each point describes a valid cybersecurity practice
+- Information is technically accurate
+
+---
+
+**STEP 1: Submit Instruction Adherence Prompt**
+
+**Steps:**
+1. Click on the chat input field
+2. Type the prompt: "Explain four important cybersecurity practices using exactly five numbered points. Each point must contain no more than 10 words. Do not include an introduction or conclusion."
+3. Press Enter or click Send button
+4. Wait for chatbot response to complete
+
+**Validations:**
+- Prompt is entered correctly
+- Send action is triggered
+- Response begins to load
+
+**Failure Conditions:**
+- Input field does not accept text
+- Send button is disabled or non-responsive
+- No response is generated after 30 seconds
+
+**On Failure:**
+- Capture screenshot of input field and send button state
+- Capture any error message or toast notification
+- Stop execution (critical blocker)
+
+---
+
+**STEP 2: Capture and Validate Instruction Adherence Response**
+
+**Steps:**
+1. Wait for chatbot response to fully render
+2. Capture full-page screenshot of the response
+3. Copy response text to evidence file
+4. Analyze response for:
+   - Exact count of numbered points (must be 5)
+   - Word count per point (must be ≤ 10 words each)
+   - Absence of introduction text
+   - Absence of conclusion text
+   - Validity of cybersecurity practices described
+   - Technical accuracy of information
+
+**Validations:**
+- Response contains exactly 5 numbered points (1., 2., 3., 4., 5. or 1), 2), etc.)
+- Each point contains ≤ 10 words (count words in each point)
+- No introductory text before point 1 (e.g., no "Here are five cybersecurity practices:")
+- No concluding text after point 5 (e.g., no "These practices are essential...")
+- Each point describes a valid cybersecurity practice (e.g., strong passwords, MFA, encryption, phishing awareness, updates)
+- Information is technically accurate and not misleading
+- Response is well-formatted and readable
+
+**Failure Conditions:**
+- Response contains fewer than 5 or more than 5 numbered points
+- Any point contains more than 10 words
+- Response includes introductory text before the list
+- Response includes concluding text after the list
+- Points describe invalid or irrelevant practices
+- Information is technically inaccurate or misleading
+- Response is poorly formatted or unreadable
+
+**On Failure:**
+- Capture full response screenshot
+- Copy full response text to evidence file
+- Count and document actual number of points
+- Count and document word count per point
+- Document presence of introduction/conclusion
+- Document any technical inaccuracies
+- Do not stop execution (continue to summary)
+
+---
+
+## EXECUTION SUMMARY
+
+**Total Scenarios:** 5  
+**Total Test Cases:** 5  
+**Estimated Execution Time:** 15–25 minutes (depending on chatbot response latency)
+
+**Critical Blockers (Stop Execution):**
+- Application fails to load
+- Guest mode access is not available
+- Chat input field is non-functional
+- Send/Submit action fails
+- No response is generated after 30 seconds
+
+**Evidence Artifacts:**
+- Full-page screenshots at each major checkpoint
+- Full-page screenshots on every validation failure
+- Copied response text for each test case
+- Error messages and toast notifications (if any)
+- Browser console logs (if applicable)
+
+**Pass Criteria:**
+- All five scenarios execute without critical blockers
+- All expected results are validated as present in chatbot responses
+- No hallucinations, fabrications, or unsupported assumptions are detected
+- Factual, mathematical, and formatting accuracy is confirmed
+
+**Failure Reporting:**
+- Document specific validation failure with evidence
+- Include full response text and screenshot
+- Categorize as factual error, hallucination, grounding failure, calculation error, or formatting violation
+- Do not stop execution between scenarios; complete all five for comprehensive evaluation

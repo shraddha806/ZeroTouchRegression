@@ -1,0 +1,2338 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261210-142117-83c4",
+  "plan_id": "DEMO-SELFTEST",
+  "test_case_id": "TC-DEMO-001",
+  "test_case_name": "User signs in, updates the profile, deletes the account and opens help",
+  "application_url": "http://127.0.0.1:8765",
+  "generated_at": "2026-12-10T08:53:49.128986Z",
+  "locator_priority": [
+    "role",
+    "label",
+    "placeholder",
+    "test_id",
+    "css",
+    "xpath"
+  ],
+  "steps": [
+    {
+      "step_id": "S1",
+      "order": 1,
+      "description": "Open the sign-in page",
+      "action": "navigate",
+      "target": null,
+      "value_template": "/login.html",
+      "expected_result": null,
+      "executed_by": "engine",
+      "status": "passed",
+      "url_before": "http://127.0.0.1:8765/",
+      "url_after": "http://127.0.0.1:8765/login.html",
+      "dom_snapshot": "dom/01_S1.json",
+      "interactions": [],
+      "agent_actions": [
+        {
+          "action": "navigate",
+          "target": "http://127.0.0.1:8765/login.html",
+          "executed_by": "engine"
+        }
+      ]
+    },
+    {
+      "step_id": "S2",
+      "order": 2,
+      "description": "Enter the username",
+      "action": "fill",
+      "target": "Username field",
+      "value_template": "{{username}}",
+      "expected_result": null,
+      "executed_by": "agent",
+      "status": "passed",
+      "url_before": "http://127.0.0.1:8765/login.html",
+      "url_after": "http://127.0.0.1:8765/login.html",
+      "dom_snapshot": "dom/02_S2.json",
+      "interactions": [
+        {
+          "sequence": 1,
+          "step_id": "S2",
+          "action": "fill",
+          "element_ref": "E1",
+          "events": [
+            "input"
+          ],
+          "page_url": "http://127.0.0.1:8765/login.html",
+          "details": {
+            "value_present": true
+          },
+          "trusted": true,
+          "source": "recorded"
+        }
+      ],
+      "agent_actions": [
+        {
+          "action": "fill",
+          "target": "Username field",
+          "executed_by": "agent"
+        }
+      ]
+    },
+    {
+      "step_id": "S3",
+      "order": 3,
+      "description": "Enter the password",
+      "action": "fill",
+      "target": "Password field",
+      "value_template": "{{password}}",
+      "expected_result": null,
+      "executed_by": "agent",
+      "status": "passed",
+      "url_before": "http://127.0.0.1:8765/login.html",
+      "url_after": "http://127.0.0.1:8765/login.html",
+      "dom_snapshot": "dom/03_S3.json",
+      "interactions": [
+        {
+          "sequence": 2,
+          "step_id": "S3",
+          "action": "fill",
+          "element_ref": "E2",
+          "events": [
+            "input"
+          ],
+          "page_url": "http://127.0.0.1:8765/login.html",
+          "details": {
+            "value_present": true
+          },
+          "trusted": true,
+          "source": "recorded"
+        }
+      ],
+      "agent_actions": [
+        {
+          "action": "fill",
+          "target": "Password field",
+          "executed_by": "agent"
+        }
+      ]
+    },
+    {
+      "step_id": "S4",
+      "order": 4,
+      "description": "Click the Sign in button",
+      "action": "click",
+      "target": "Sign in button",
+      "value_template": null,
+      "expected_result": "The Profile settings page is displayed",
+      "executed_by": "agent",
+      "status": "passed",
+      "url_before": "http://127.0.0.1:8765/login.html",
+      "url_after": "http://127.0.0.1:8765/profile.html",
+      "dom_snapshot": "dom/04_S4.json",
+      "interactions": [
+        {
+          "sequence": 3,
+          "step_id": "S4",
+          "action": "click",
+          "element_ref": "E3",
+          "events": [
+            "click",
+            "submit"
+          ],
+          "page_url": "http://127.0.0.1:8765/login.html",
+          "details": {
+            "submits_form": true
+          },
+          "trusted": true,
+          "source": "recorded"
+        }
+      ],
+      "agent_actions": [
+        {
+          "action": "click",
+          "target": "Sign in button",
+          "executed_by": "agent"
+        }
+      ]
+    },
+    {
+      "step_id": "S5",
+      "order": 5,
+      "description": "Select the country",
+      "action": "select",
+      "target": "Country dropdown",
+      "value_template": "{{country}}",
+      "expected_result": "Germany is selected",
+      "executed_by": "agent",
+      "status": "passed",
+      "url_before": "http://127.0.0.1:8765/profile.html",
+      "url_after": "http://127.0.0.1:8765/profile.html",
+      "dom_snapshot": "dom/05_S5.json",
+      "interactions": [
+        {
+          "sequence": 4,
+          "step_id": "S5",
+          "action": "select",
+          "element_ref": "E4",
+          "events": [
+            "input",
+            "change"
+          ],
+          "page_url": "http://127.0.0.1:8765/profile.html",
+          "details": {
+            "selected_option": {
+              "text": "Germany",
+              "value": "de"
+            }
+          },
+          "trusted": false,
+          "source": "recorded"
+        }
+      ],
+      "agent_actions": [
+        {
+          "action": "select",
+          "target": "Country dropdown",
+          "executed_by": "agent"
+        }
+      ]
+    },
+    {
+      "step_id": "S6",
+      "order": 6,
+      "description": "Tick the newsletter checkbox",
+      "action": "click",
+      "target": "Subscribe to newsletter checkbox",
+      "value_template": null,
+      "expected_result": "The checkbox is checked",
+      "executed_by": "agent",
+      "status": "passed",
+      "url_before": "http://127.0.0.1:8765/profile.html",
+      "url_after": "http://127.0.0.1:8765/profile.html",
+      "dom_snapshot": "dom/06_S6.json",
+      "interactions": [
+        {
+          "sequence": 5,
+          "step_id": "S6",
+          "action": "check",
+          "element_ref": "E5",
+          "events": [
+            "click",
+            "input",
+            "change"
+          ],
+          "page_url": "http://127.0.0.1:8765/profile.html",
+          "details": {
+            "checked": true
+          },
+          "trusted": true,
+          "source": "recorded"
+        }
+      ],
+      "agent_actions": [
+        {
+          "action": "check",
+          "target": "Subscribe to newsletter checkbox",
+          "executed_by": "agent"
+        }
+      ]
+    },
+    {
+      "step_id": "S7",
+      "order": 7,
+      "description": "Choose the Pro plan",
+      "action": "click",
+      "target": "Pro radio button",
+      "value_template": null,
+      "expected_result": "Pro is selected and Basic is not",
+      "executed_by": "agent",
+      "status": "passed",
+      "url_before": "http://127.0.0.1:8765/profile.html",
+      "url_after": "http://127.0.0.1:8765/profile.html",
+      "dom_snapshot": "dom/07_S7.json",
+      "interactions": [
+        {
+          "sequence": 6,
+          "step_id": "S7",
+          "action": "check",
+          "element_ref": "E6",
+          "events": [
+            "click",
+            "input",
+            "change"
+          ],
+          "page_url": "http://127.0.0.1:8765/profile.html",
+          "details": {
+            "checked": true
+          },
+          "trusted": true,
+          "source": "recorded"
+        }
+      ],
+      "agent_actions": [
+        {
+          "action": "choose_radio",
+          "target": "Pro radio button",
+          "executed_by": "agent"
+        }
+      ]
+    },
+    {
+      "step_id": "S8",
+      "order": 8,
+      "description": "Click the Save button",
+      "action": "click",
+      "target": "Save button",
+      "value_template": null,
+      "expected_result": "A Confirm changes dialog shows the chosen country, newsletter and plan",
+      "executed_by": "agent",
+      "status": "passed",
+      "url_before": "http://127.0.0.1:8765/profile.html",
+      "url_after": "http://127.0.0.1:8765/profile.html",
+      "dom_snapshot": "dom/08_S8.json",
+      "interactions": [
+        {
+          "sequence": 7,
+          "step_id": "S8",
+          "action": "click",
+          "element_ref": "E7",
+          "events": [
+            "click"
+          ],
+          "page_url": "http://127.0.0.1:8765/profile.html",
+          "details": {},
+          "trusted": true,
+          "source": "recorded"
+        }
+      ],
+      "agent_actions": [
+        {
+          "action": "click",
+          "target": "Save button",
+          "executed_by": "agent"
+        }
+      ]
+    },
+    {
+      "step_id": "S9",
+      "order": 9,
+      "description": "Confirm the changes in the dialog",
+      "action": "click",
+      "target": "Confirm button in the dialog",
+      "value_template": null,
+      "expected_result": "The dialog closes and 'Profile saved' is shown",
+      "executed_by": "agent",
+      "status": "passed",
+      "url_before": "http://127.0.0.1:8765/profile.html",
+      "url_after": "http://127.0.0.1:8765/profile.html",
+      "dom_snapshot": "dom/09_S9.json",
+      "interactions": [
+        {
+          "sequence": 8,
+          "step_id": "S9",
+          "action": "click",
+          "element_ref": "E8",
+          "events": [
+            "click"
+          ],
+          "page_url": "http://127.0.0.1:8765/profile.html",
+          "details": {},
+          "trusted": true,
+          "source": "recorded"
+        }
+      ],
+      "agent_actions": [
+        {
+          "action": "click",
+          "target": "Confirm button in the Confirm changes dialog",
+          "executed_by": "agent"
+        }
+      ]
+    },
+    {
+      "step_id": "S10",
+      "order": 10,
+      "description": "Click Delete account and accept the browser confirmation",
+      "action": "click",
+      "target": "Delete account button",
+      "value_template": null,
+      "expected_result": "'Account deleted' is shown",
+      "executed_by": "agent",
+      "status": "passed",
+      "url_before": "http://127.0.0.1:8765/profile.html",
+      "url_after": "http://127.0.0.1:8765/profile.html",
+      "dom_snapshot": "dom/10_S10.json",
+      "interactions": [
+        {
+          "sequence": 9,
+          "step_id": "S10",
+          "action": "click",
+          "element_ref": "E9",
+          "events": [
+            "click"
+          ],
+          "page_url": "http://127.0.0.1:8765/profile.html",
+          "details": {},
+          "trusted": true,
+          "source": "recorded"
+        }
+      ],
+      "agent_actions": [
+        {
+          "action": "click",
+          "target": "Delete account button",
+          "executed_by": "agent"
+        },
+        {
+          "action": "accept_dialog",
+          "target": "Browser confirmation",
+          "executed_by": "agent"
+        }
+      ]
+    },
+    {
+      "step_id": "S11",
+      "order": 11,
+      "description": "Open the Help link",
+      "action": "click",
+      "target": "Help link",
+      "value_template": null,
+      "expected_result": "The Help center page is displayed",
+      "executed_by": "agent",
+      "status": "passed",
+      "url_before": "http://127.0.0.1:8765/profile.html",
+      "url_after": "http://127.0.0.1:8765/help.html",
+      "dom_snapshot": "dom/11_S11.json",
+      "interactions": [
+        {
+          "sequence": 10,
+          "step_id": "S11",
+          "action": "click",
+          "element_ref": "E10",
+          "events": [
+            "click"
+          ],
+          "page_url": "http://127.0.0.1:8765/profile.html",
+          "details": {},
+          "trusted": true,
+          "source": "recorded"
+        }
+      ],
+      "agent_actions": [
+        {
+          "action": "click",
+          "target": "Help link",
+          "executed_by": "agent"
+        }
+      ]
+    },
+    {
+      "step_id": "S12",
+      "order": 12,
+      "description": "Check the Help center heading text",
+      "action": "assert_text",
+      "target": null,
+      "value_template": "Help center",
+      "expected_result": null,
+      "executed_by": "agent",
+      "status": "passed",
+      "url_before": "http://127.0.0.1:8765/help.html",
+      "url_after": "http://127.0.0.1:8765/help.html",
+      "dom_snapshot": "dom/12_S12.json",
+      "interactions": [
+        {
+          "sequence": 11,
+          "step_id": "S12",
+          "action": "verify",
+          "element_ref": "E11",
+          "events": [],
+          "page_url": "http://127.0.0.1:8765/help.html",
+          "details": {},
+          "trusted": null,
+          "source": "agent_reported"
+        }
+      ],
+      "agent_actions": [
+        {
+          "action": "verify",
+          "target": "Help center heading",
+          "executed_by": "agent"
+        }
+      ]
+    }
+  ],
+  "elements": {
+    "E1": {
+      "ref": "E1",
+      "page_url": "http://127.0.0.1:8765/login.html",
+      "descriptor": {
+        "tag": "input",
+        "type": "text",
+        "role": "textbox",
+        "accessible_name": "Username",
+        "label": "Username",
+        "placeholder": "Enter username",
+        "text": null,
+        "test_id": null,
+        "test_id_attribute": null,
+        "id": "username",
+        "id_stable": true,
+        "name": "username",
+        "title": null,
+        "alt": null,
+        "href": null,
+        "attributes": {
+          "id": "username",
+          "name": "username",
+          "placeholder": "Enter username",
+          "autocomplete": "off"
+        },
+        "classes": [],
+        "form": "login-form",
+        "visible": true,
+        "enabled": true,
+        "checked": null,
+        "selected_option": null,
+        "value_present": true,
+        "sensitive": false,
+        "in_iframe": false,
+        "css_path": "input:nth-of-type(1)",
+        "xpath": "/html/body/form/input[1]",
+        "bounding_box": {
+          "x": 473.0,
+          "y": 116.0,
+          "width": 436.0,
+          "height": 31.0
+        }
+      },
+      "locators": [
+        {
+          "strategy": "role",
+          "args": {
+            "role": "textbox",
+            "name": "Username",
+            "exact": true
+          },
+          "playwright_python": "page.get_by_role(\"textbox\", name=\"Username\", exact=True)",
+          "playwright_js": "page.getByRole(\"textbox\", { name: \"Username\", exact: true })",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 1
+        },
+        {
+          "strategy": "label",
+          "args": {
+            "text": "Username",
+            "exact": true
+          },
+          "playwright_python": "page.get_by_label(\"Username\", exact=True)",
+          "playwright_js": "page.getByLabel(\"Username\", { exact: true })",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 2
+        },
+        {
+          "strategy": "placeholder",
+          "args": {
+            "text": "Enter username",
+            "exact": true
+          },
+          "playwright_python": "page.get_by_placeholder(\"Enter username\", exact=True)",
+          "playwright_js": "page.getByPlaceholder(\"Enter username\", { exact: true })",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 3
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "#username"
+          },
+          "playwright_python": "page.locator(\"#username\")",
+          "playwright_js": "page.locator(\"#username\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 4
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "input[name=\"username\"]"
+          },
+          "playwright_python": "page.locator(\"input[name=\\\"username\\\"]\")",
+          "playwright_js": "page.locator(\"input[name=\\\"username\\\"]\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 5
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "input[placeholder=\"Enter username\"]"
+          },
+          "playwright_python": "page.locator(\"input[placeholder=\\\"Enter username\\\"]\")",
+          "playwright_js": "page.locator(\"input[placeholder=\\\"Enter username\\\"]\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 6
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "//input[@id='username']"
+          },
+          "playwright_python": "page.locator(\"xpath=//input[@id='username']\")",
+          "playwright_js": "page.locator(\"xpath=//input[@id='username']\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 7
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "//input[@name='username']"
+          },
+          "playwright_python": "page.locator(\"xpath=//input[@name='username']\")",
+          "playwright_js": "page.locator(\"xpath=//input[@name='username']\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 8
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "input:nth-of-type(1)"
+          },
+          "playwright_python": "page.locator(\"input:nth-of-type(1)\")",
+          "playwright_js": "page.locator(\"input:nth-of-type(1)\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": false,
+          "notes": "position-based path; breaks when the page layout changes",
+          "rank": 9
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "/html/body/form/input[1]"
+          },
+          "playwright_python": "page.locator(\"xpath=/html/body/form/input[1]\")",
+          "playwright_js": "page.locator(\"xpath=/html/body/form/input[1]\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": false,
+          "notes": "absolute XPath; last resort",
+          "rank": 10
+        }
+      ],
+      "recommended": {
+        "strategy": "role",
+        "args": {
+          "role": "textbox",
+          "name": "Username",
+          "exact": true
+        },
+        "playwright_python": "page.get_by_role(\"textbox\", name=\"Username\", exact=True)",
+        "playwright_js": "page.getByRole(\"textbox\", { name: \"Username\", exact: true })",
+        "match_count": 1,
+        "unique": true,
+        "verified_by": "playwright",
+        "stable": true,
+        "notes": null,
+        "rank": 1
+      },
+      "needs_review": false,
+      "used_in_steps": [
+        "S2"
+      ]
+    },
+    "E2": {
+      "ref": "E2",
+      "page_url": "http://127.0.0.1:8765/login.html",
+      "descriptor": {
+        "tag": "input",
+        "type": "password",
+        "role": "textbox",
+        "accessible_name": "Password",
+        "label": "Password",
+        "placeholder": "Enter password",
+        "text": null,
+        "test_id": null,
+        "test_id_attribute": null,
+        "id": "password",
+        "id_stable": true,
+        "name": "password",
+        "title": null,
+        "alt": null,
+        "href": null,
+        "attributes": {
+          "id": "password",
+          "name": "password",
+          "type": "password",
+          "placeholder": "Enter password"
+        },
+        "classes": [],
+        "form": "login-form",
+        "visible": true,
+        "enabled": true,
+        "checked": null,
+        "selected_option": null,
+        "value_present": true,
+        "sensitive": true,
+        "in_iframe": false,
+        "css_path": "input:nth-of-type(2)",
+        "xpath": "/html/body/form/input[2]",
+        "bounding_box": {
+          "x": 473.0,
+          "y": 177.0,
+          "width": 436.0,
+          "height": 31.0
+        }
+      },
+      "locators": [
+        {
+          "strategy": "role",
+          "args": {
+            "role": "textbox",
+            "name": "Password",
+            "exact": true
+          },
+          "playwright_python": "page.get_by_role(\"textbox\", name=\"Password\", exact=True)",
+          "playwright_js": "page.getByRole(\"textbox\", { name: \"Password\", exact: true })",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 1
+        },
+        {
+          "strategy": "label",
+          "args": {
+            "text": "Password",
+            "exact": true
+          },
+          "playwright_python": "page.get_by_label(\"Password\", exact=True)",
+          "playwright_js": "page.getByLabel(\"Password\", { exact: true })",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 2
+        },
+        {
+          "strategy": "placeholder",
+          "args": {
+            "text": "Enter password",
+            "exact": true
+          },
+          "playwright_python": "page.get_by_placeholder(\"Enter password\", exact=True)",
+          "playwright_js": "page.getByPlaceholder(\"Enter password\", { exact: true })",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 3
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "#password"
+          },
+          "playwright_python": "page.locator(\"#password\")",
+          "playwright_js": "page.locator(\"#password\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 4
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "input[name=\"password\"]"
+          },
+          "playwright_python": "page.locator(\"input[name=\\\"password\\\"]\")",
+          "playwright_js": "page.locator(\"input[name=\\\"password\\\"]\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 5
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "input[placeholder=\"Enter password\"]"
+          },
+          "playwright_python": "page.locator(\"input[placeholder=\\\"Enter password\\\"]\")",
+          "playwright_js": "page.locator(\"input[placeholder=\\\"Enter password\\\"]\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 6
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "//input[@id='password']"
+          },
+          "playwright_python": "page.locator(\"xpath=//input[@id='password']\")",
+          "playwright_js": "page.locator(\"xpath=//input[@id='password']\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 7
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "//input[@name='password']"
+          },
+          "playwright_python": "page.locator(\"xpath=//input[@name='password']\")",
+          "playwright_js": "page.locator(\"xpath=//input[@name='password']\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 8
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "input:nth-of-type(2)"
+          },
+          "playwright_python": "page.locator(\"input:nth-of-type(2)\")",
+          "playwright_js": "page.locator(\"input:nth-of-type(2)\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": false,
+          "notes": "position-based path; breaks when the page layout changes",
+          "rank": 9
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "/html/body/form/input[2]"
+          },
+          "playwright_python": "page.locator(\"xpath=/html/body/form/input[2]\")",
+          "playwright_js": "page.locator(\"xpath=/html/body/form/input[2]\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": false,
+          "notes": "absolute XPath; last resort",
+          "rank": 10
+        }
+      ],
+      "recommended": {
+        "strategy": "role",
+        "args": {
+          "role": "textbox",
+          "name": "Password",
+          "exact": true
+        },
+        "playwright_python": "page.get_by_role(\"textbox\", name=\"Password\", exact=True)",
+        "playwright_js": "page.getByRole(\"textbox\", { name: \"Password\", exact: true })",
+        "match_count": 1,
+        "unique": true,
+        "verified_by": "playwright",
+        "stable": true,
+        "notes": null,
+        "rank": 1
+      },
+      "needs_review": false,
+      "used_in_steps": [
+        "S3"
+      ]
+    },
+    "E3": {
+      "ref": "E3",
+      "page_url": "http://127.0.0.1:8765/login.html",
+      "descriptor": {
+        "tag": "button",
+        "type": null,
+        "role": "button",
+        "accessible_name": "Sign in",
+        "label": null,
+        "placeholder": null,
+        "text": "Sign in",
+        "test_id": "sign-in",
+        "test_id_attribute": "data-testid",
+        "id": "sign-in",
+        "id_stable": true,
+        "name": null,
+        "title": null,
+        "alt": null,
+        "href": null,
+        "attributes": {
+          "id": "sign-in",
+          "type": "submit",
+          "data-testid": "sign-in"
+        },
+        "classes": [],
+        "form": "login-form",
+        "visible": true,
+        "enabled": true,
+        "checked": null,
+        "selected_option": null,
+        "value_present": null,
+        "sensitive": false,
+        "in_iframe": false,
+        "css_path": "button",
+        "xpath": "/html/body/form/button",
+        "bounding_box": {
+          "x": 473.0,
+          "y": 208.0,
+          "width": 57.0,
+          "height": 21.0
+        }
+      },
+      "locators": [
+        {
+          "strategy": "role",
+          "args": {
+            "role": "button",
+            "name": "Sign in",
+            "exact": true
+          },
+          "playwright_python": "page.get_by_role(\"button\", name=\"Sign in\", exact=True)",
+          "playwright_js": "page.getByRole(\"button\", { name: \"Sign in\", exact: true })",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "in_page",
+          "stable": true,
+          "notes": null,
+          "rank": 1
+        },
+        {
+          "strategy": "test_id",
+          "args": {
+            "test_id": "sign-in"
+          },
+          "playwright_python": "page.get_by_test_id(\"sign-in\")",
+          "playwright_js": "page.getByTestId(\"sign-in\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "in_page",
+          "stable": true,
+          "notes": null,
+          "rank": 2
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "#sign-in"
+          },
+          "playwright_python": "page.locator(\"#sign-in\")",
+          "playwright_js": "page.locator(\"#sign-in\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "in_page",
+          "stable": true,
+          "notes": null,
+          "rank": 3
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "[data-testid=\"sign-in\"]"
+          },
+          "playwright_python": "page.locator(\"[data-testid=\\\"sign-in\\\"]\")",
+          "playwright_js": "page.locator(\"[data-testid=\\\"sign-in\\\"]\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "in_page",
+          "stable": true,
+          "notes": null,
+          "rank": 4
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "//button[@id='sign-in']"
+          },
+          "playwright_python": "page.locator(\"xpath=//button[@id='sign-in']\")",
+          "playwright_js": "page.locator(\"xpath=//button[@id='sign-in']\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "in_page",
+          "stable": true,
+          "notes": null,
+          "rank": 5
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "//button[normalize-space(.)='Sign in']"
+          },
+          "playwright_python": "page.locator(\"xpath=//button[normalize-space(.)='Sign in']\")",
+          "playwright_js": "page.locator(\"xpath=//button[normalize-space(.)='Sign in']\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "in_page",
+          "stable": true,
+          "notes": null,
+          "rank": 6
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "button"
+          },
+          "playwright_python": "page.locator(\"button\")",
+          "playwright_js": "page.locator(\"button\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "in_page",
+          "stable": false,
+          "notes": "position-based path; breaks when the page layout changes",
+          "rank": 7
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "/html/body/form/button"
+          },
+          "playwright_python": "page.locator(\"xpath=/html/body/form/button\")",
+          "playwright_js": "page.locator(\"xpath=/html/body/form/button\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "in_page",
+          "stable": false,
+          "notes": "absolute XPath; last resort",
+          "rank": 8
+        }
+      ],
+      "recommended": {
+        "strategy": "role",
+        "args": {
+          "role": "button",
+          "name": "Sign in",
+          "exact": true
+        },
+        "playwright_python": "page.get_by_role(\"button\", name=\"Sign in\", exact=True)",
+        "playwright_js": "page.getByRole(\"button\", { name: \"Sign in\", exact: true })",
+        "match_count": 1,
+        "unique": true,
+        "verified_by": "in_page",
+        "stable": true,
+        "notes": null,
+        "rank": 1
+      },
+      "needs_review": false,
+      "used_in_steps": [
+        "S4"
+      ]
+    },
+    "E4": {
+      "ref": "E4",
+      "page_url": "http://127.0.0.1:8765/profile.html",
+      "descriptor": {
+        "tag": "select",
+        "type": null,
+        "role": "combobox",
+        "accessible_name": "Country",
+        "label": "Country",
+        "placeholder": null,
+        "text": null,
+        "test_id": null,
+        "test_id_attribute": null,
+        "id": "country",
+        "id_stable": true,
+        "name": "country",
+        "title": null,
+        "alt": null,
+        "href": null,
+        "attributes": {
+          "id": "country",
+          "name": "country"
+        },
+        "classes": [],
+        "form": "profile-form",
+        "visible": true,
+        "enabled": true,
+        "checked": null,
+        "selected_option": {
+          "text": "Germany",
+          "value": "de"
+        },
+        "value_present": null,
+        "sensitive": false,
+        "in_iframe": false,
+        "css_path": "select",
+        "xpath": "/html/body/form/select",
+        "bounding_box": {
+          "x": 483.0,
+          "y": 98.0,
+          "width": 127.0,
+          "height": 19.0
+        }
+      },
+      "locators": [
+        {
+          "strategy": "role",
+          "args": {
+            "role": "combobox",
+            "name": "Country",
+            "exact": true
+          },
+          "playwright_python": "page.get_by_role(\"combobox\", name=\"Country\", exact=True)",
+          "playwright_js": "page.getByRole(\"combobox\", { name: \"Country\", exact: true })",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 1
+        },
+        {
+          "strategy": "label",
+          "args": {
+            "text": "Country",
+            "exact": true
+          },
+          "playwright_python": "page.get_by_label(\"Country\", exact=True)",
+          "playwright_js": "page.getByLabel(\"Country\", { exact: true })",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 2
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "#country"
+          },
+          "playwright_python": "page.locator(\"#country\")",
+          "playwright_js": "page.locator(\"#country\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 3
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "select[name=\"country\"]"
+          },
+          "playwright_python": "page.locator(\"select[name=\\\"country\\\"]\")",
+          "playwright_js": "page.locator(\"select[name=\\\"country\\\"]\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 4
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "//select[@id='country']"
+          },
+          "playwright_python": "page.locator(\"xpath=//select[@id='country']\")",
+          "playwright_js": "page.locator(\"xpath=//select[@id='country']\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 5
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "//select[@name='country']"
+          },
+          "playwright_python": "page.locator(\"xpath=//select[@name='country']\")",
+          "playwright_js": "page.locator(\"xpath=//select[@name='country']\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 6
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "select"
+          },
+          "playwright_python": "page.locator(\"select\")",
+          "playwright_js": "page.locator(\"select\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": false,
+          "notes": "position-based path; breaks when the page layout changes",
+          "rank": 7
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "/html/body/form/select"
+          },
+          "playwright_python": "page.locator(\"xpath=/html/body/form/select\")",
+          "playwright_js": "page.locator(\"xpath=/html/body/form/select\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": false,
+          "notes": "absolute XPath; last resort",
+          "rank": 8
+        }
+      ],
+      "recommended": {
+        "strategy": "role",
+        "args": {
+          "role": "combobox",
+          "name": "Country",
+          "exact": true
+        },
+        "playwright_python": "page.get_by_role(\"combobox\", name=\"Country\", exact=True)",
+        "playwright_js": "page.getByRole(\"combobox\", { name: \"Country\", exact: true })",
+        "match_count": 1,
+        "unique": true,
+        "verified_by": "playwright",
+        "stable": true,
+        "notes": null,
+        "rank": 1
+      },
+      "needs_review": false,
+      "used_in_steps": [
+        "S5"
+      ]
+    },
+    "E5": {
+      "ref": "E5",
+      "page_url": "http://127.0.0.1:8765/profile.html",
+      "descriptor": {
+        "tag": "input",
+        "type": "checkbox",
+        "role": "checkbox",
+        "accessible_name": "Subscribe to newsletter",
+        "label": "Subscribe to newsletter",
+        "placeholder": null,
+        "text": null,
+        "test_id": null,
+        "test_id_attribute": null,
+        "id": "newsletter",
+        "id_stable": true,
+        "name": "newsletter",
+        "title": null,
+        "alt": null,
+        "href": null,
+        "attributes": {
+          "id": "newsletter",
+          "name": "newsletter",
+          "type": "checkbox"
+        },
+        "classes": [],
+        "form": "profile-form",
+        "visible": true,
+        "enabled": true,
+        "checked": true,
+        "selected_option": null,
+        "value_present": null,
+        "sensitive": false,
+        "in_iframe": false,
+        "css_path": "p > label > input",
+        "xpath": "/html/body/form/p/label/input",
+        "bounding_box": {
+          "x": 427.0,
+          "y": 136.0,
+          "width": 13.0,
+          "height": 13.0
+        }
+      },
+      "locators": [
+        {
+          "strategy": "role",
+          "args": {
+            "role": "checkbox",
+            "name": "Subscribe to newsletter",
+            "exact": true
+          },
+          "playwright_python": "page.get_by_role(\"checkbox\", name=\"Subscribe to newsletter\", exact=True)",
+          "playwright_js": "page.getByRole(\"checkbox\", { name: \"Subscribe to newsletter\", exact: true })",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 1
+        },
+        {
+          "strategy": "label",
+          "args": {
+            "text": "Subscribe to newsletter",
+            "exact": true
+          },
+          "playwright_python": "page.get_by_label(\"Subscribe to newsletter\", exact=True)",
+          "playwright_js": "page.getByLabel(\"Subscribe to newsletter\", { exact: true })",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 2
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "#newsletter"
+          },
+          "playwright_python": "page.locator(\"#newsletter\")",
+          "playwright_js": "page.locator(\"#newsletter\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 3
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "input[name=\"newsletter\"]"
+          },
+          "playwright_python": "page.locator(\"input[name=\\\"newsletter\\\"]\")",
+          "playwright_js": "page.locator(\"input[name=\\\"newsletter\\\"]\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 4
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "//input[@id='newsletter']"
+          },
+          "playwright_python": "page.locator(\"xpath=//input[@id='newsletter']\")",
+          "playwright_js": "page.locator(\"xpath=//input[@id='newsletter']\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 5
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "//input[@name='newsletter']"
+          },
+          "playwright_python": "page.locator(\"xpath=//input[@name='newsletter']\")",
+          "playwright_js": "page.locator(\"xpath=//input[@name='newsletter']\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 6
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "p > label > input"
+          },
+          "playwright_python": "page.locator(\"p > label > input\")",
+          "playwright_js": "page.locator(\"p > label > input\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": false,
+          "notes": "position-based path; breaks when the page layout changes",
+          "rank": 7
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "/html/body/form/p/label/input"
+          },
+          "playwright_python": "page.locator(\"xpath=/html/body/form/p/label/input\")",
+          "playwright_js": "page.locator(\"xpath=/html/body/form/p/label/input\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": false,
+          "notes": "absolute XPath; last resort",
+          "rank": 8
+        }
+      ],
+      "recommended": {
+        "strategy": "role",
+        "args": {
+          "role": "checkbox",
+          "name": "Subscribe to newsletter",
+          "exact": true
+        },
+        "playwright_python": "page.get_by_role(\"checkbox\", name=\"Subscribe to newsletter\", exact=True)",
+        "playwright_js": "page.getByRole(\"checkbox\", { name: \"Subscribe to newsletter\", exact: true })",
+        "match_count": 1,
+        "unique": true,
+        "verified_by": "playwright",
+        "stable": true,
+        "notes": null,
+        "rank": 1
+      },
+      "needs_review": false,
+      "used_in_steps": [
+        "S6"
+      ]
+    },
+    "E6": {
+      "ref": "E6",
+      "page_url": "http://127.0.0.1:8765/profile.html",
+      "descriptor": {
+        "tag": "input",
+        "type": "radio",
+        "role": "radio",
+        "accessible_name": "Pro",
+        "label": "Pro",
+        "placeholder": null,
+        "text": null,
+        "test_id": null,
+        "test_id_attribute": null,
+        "id": "plan-pro",
+        "id_stable": true,
+        "name": "plan",
+        "title": null,
+        "alt": null,
+        "href": null,
+        "attributes": {
+          "id": "plan-pro",
+          "name": "plan",
+          "type": "radio",
+          "value": "pro"
+        },
+        "classes": [],
+        "form": "profile-form",
+        "visible": true,
+        "enabled": true,
+        "checked": true,
+        "selected_option": null,
+        "value_present": null,
+        "sensitive": false,
+        "in_iframe": false,
+        "css_path": "label:nth-of-type(2) > input",
+        "xpath": "/html/body/form/fieldset/label[2]/input",
+        "bounding_box": {
+          "x": 513.0,
+          "y": 196.0,
+          "width": 13.0,
+          "height": 13.0
+        }
+      },
+      "locators": [
+        {
+          "strategy": "role",
+          "args": {
+            "role": "radio",
+            "name": "Pro",
+            "exact": true
+          },
+          "playwright_python": "page.get_by_role(\"radio\", name=\"Pro\", exact=True)",
+          "playwright_js": "page.getByRole(\"radio\", { name: \"Pro\", exact: true })",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 1
+        },
+        {
+          "strategy": "label",
+          "args": {
+            "text": "Pro",
+            "exact": true
+          },
+          "playwright_python": "page.get_by_label(\"Pro\", exact=True)",
+          "playwright_js": "page.getByLabel(\"Pro\", { exact: true })",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 2
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "#plan-pro"
+          },
+          "playwright_python": "page.locator(\"#plan-pro\")",
+          "playwright_js": "page.locator(\"#plan-pro\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 3
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "input[name=\"plan\"][value=\"pro\"]"
+          },
+          "playwright_python": "page.locator(\"input[name=\\\"plan\\\"][value=\\\"pro\\\"]\")",
+          "playwright_js": "page.locator(\"input[name=\\\"plan\\\"][value=\\\"pro\\\"]\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 4
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "//input[@id='plan-pro']"
+          },
+          "playwright_python": "page.locator(\"xpath=//input[@id='plan-pro']\")",
+          "playwright_js": "page.locator(\"xpath=//input[@id='plan-pro']\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 5
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "label:nth-of-type(2) > input"
+          },
+          "playwright_python": "page.locator(\"label:nth-of-type(2) > input\")",
+          "playwright_js": "page.locator(\"label:nth-of-type(2) > input\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": false,
+          "notes": "position-based path; breaks when the page layout changes",
+          "rank": 6
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "/html/body/form/fieldset/label[2]/input"
+          },
+          "playwright_python": "page.locator(\"xpath=/html/body/form/fieldset/label[2]/input\")",
+          "playwright_js": "page.locator(\"xpath=/html/body/form/fieldset/label[2]/input\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": false,
+          "notes": "absolute XPath; last resort",
+          "rank": 7
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "//input[@name='plan']"
+          },
+          "playwright_python": "page.locator(\"xpath=//input[@name='plan']\")",
+          "playwright_js": "page.locator(\"xpath=//input[@name='plan']\")",
+          "match_count": 2,
+          "unique": false,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 8
+        }
+      ],
+      "recommended": {
+        "strategy": "role",
+        "args": {
+          "role": "radio",
+          "name": "Pro",
+          "exact": true
+        },
+        "playwright_python": "page.get_by_role(\"radio\", name=\"Pro\", exact=True)",
+        "playwright_js": "page.getByRole(\"radio\", { name: \"Pro\", exact: true })",
+        "match_count": 1,
+        "unique": true,
+        "verified_by": "playwright",
+        "stable": true,
+        "notes": null,
+        "rank": 1
+      },
+      "needs_review": false,
+      "used_in_steps": [
+        "S7"
+      ]
+    },
+    "E7": {
+      "ref": "E7",
+      "page_url": "http://127.0.0.1:8765/profile.html",
+      "descriptor": {
+        "tag": "button",
+        "type": null,
+        "role": "button",
+        "accessible_name": "Save",
+        "label": null,
+        "placeholder": null,
+        "text": "Save",
+        "test_id": null,
+        "test_id_attribute": null,
+        "id": "save",
+        "id_stable": true,
+        "name": null,
+        "title": null,
+        "alt": null,
+        "href": null,
+        "attributes": {
+          "id": "save",
+          "type": "button"
+        },
+        "classes": [],
+        "form": "profile-form",
+        "visible": true,
+        "enabled": true,
+        "checked": null,
+        "selected_option": null,
+        "value_present": null,
+        "sensitive": false,
+        "in_iframe": false,
+        "css_path": "#profile-form > button:nth-of-type(1)",
+        "xpath": "/html/body/form/button[1]",
+        "bounding_box": {
+          "x": 423.0,
+          "y": 225.0,
+          "width": 46.0,
+          "height": 21.0
+        }
+      },
+      "locators": [
+        {
+          "strategy": "role",
+          "args": {
+            "role": "button",
+            "name": "Save",
+            "exact": true
+          },
+          "playwright_python": "page.get_by_role(\"button\", name=\"Save\", exact=True)",
+          "playwright_js": "page.getByRole(\"button\", { name: \"Save\", exact: true })",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 1
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "#save"
+          },
+          "playwright_python": "page.locator(\"#save\")",
+          "playwright_js": "page.locator(\"#save\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 2
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "//button[@id='save']"
+          },
+          "playwright_python": "page.locator(\"xpath=//button[@id='save']\")",
+          "playwright_js": "page.locator(\"xpath=//button[@id='save']\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 3
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "//button[normalize-space(.)='Save']"
+          },
+          "playwright_python": "page.locator(\"xpath=//button[normalize-space(.)='Save']\")",
+          "playwright_js": "page.locator(\"xpath=//button[normalize-space(.)='Save']\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 4
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "#profile-form > button:nth-of-type(1)"
+          },
+          "playwright_python": "page.locator(\"#profile-form > button:nth-of-type(1)\")",
+          "playwright_js": "page.locator(\"#profile-form > button:nth-of-type(1)\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": false,
+          "notes": "position-based path; breaks when the page layout changes",
+          "rank": 5
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "/html/body/form/button[1]"
+          },
+          "playwright_python": "page.locator(\"xpath=/html/body/form/button[1]\")",
+          "playwright_js": "page.locator(\"xpath=/html/body/form/button[1]\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": false,
+          "notes": "absolute XPath; last resort",
+          "rank": 6
+        }
+      ],
+      "recommended": {
+        "strategy": "role",
+        "args": {
+          "role": "button",
+          "name": "Save",
+          "exact": true
+        },
+        "playwright_python": "page.get_by_role(\"button\", name=\"Save\", exact=True)",
+        "playwright_js": "page.getByRole(\"button\", { name: \"Save\", exact: true })",
+        "match_count": 1,
+        "unique": true,
+        "verified_by": "playwright",
+        "stable": true,
+        "notes": null,
+        "rank": 1
+      },
+      "needs_review": false,
+      "used_in_steps": [
+        "S8"
+      ]
+    },
+    "E8": {
+      "ref": "E8",
+      "page_url": "http://127.0.0.1:8765/profile.html",
+      "descriptor": {
+        "tag": "button",
+        "type": null,
+        "role": "button",
+        "accessible_name": "Confirm",
+        "label": null,
+        "placeholder": null,
+        "text": "Confirm",
+        "test_id": null,
+        "test_id_attribute": null,
+        "id": "confirm",
+        "id_stable": true,
+        "name": null,
+        "title": null,
+        "alt": null,
+        "href": null,
+        "attributes": {
+          "id": "confirm",
+          "type": "button"
+        },
+        "classes": [],
+        "form": null,
+        "visible": true,
+        "enabled": true,
+        "checked": null,
+        "selected_option": null,
+        "value_present": null,
+        "sensitive": false,
+        "in_iframe": false,
+        "css_path": "#modal > button:nth-of-type(1)",
+        "xpath": "/html/body/div/div/button[1]",
+        "bounding_box": {
+          "x": 533.0,
+          "y": 256.0,
+          "width": 63.0,
+          "height": 21.0
+        }
+      },
+      "locators": [
+        {
+          "strategy": "role",
+          "args": {
+            "role": "button",
+            "name": "Confirm",
+            "exact": true
+          },
+          "playwright_python": "page.get_by_role(\"button\", name=\"Confirm\", exact=True)",
+          "playwright_js": "page.getByRole(\"button\", { name: \"Confirm\", exact: true })",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "in_page",
+          "stable": true,
+          "notes": null,
+          "rank": 1
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "#confirm"
+          },
+          "playwright_python": "page.locator(\"#confirm\")",
+          "playwright_js": "page.locator(\"#confirm\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "in_page",
+          "stable": true,
+          "notes": null,
+          "rank": 2
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "//button[@id='confirm']"
+          },
+          "playwright_python": "page.locator(\"xpath=//button[@id='confirm']\")",
+          "playwright_js": "page.locator(\"xpath=//button[@id='confirm']\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "in_page",
+          "stable": true,
+          "notes": null,
+          "rank": 3
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "//button[normalize-space(.)='Confirm']"
+          },
+          "playwright_python": "page.locator(\"xpath=//button[normalize-space(.)='Confirm']\")",
+          "playwright_js": "page.locator(\"xpath=//button[normalize-space(.)='Confirm']\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "in_page",
+          "stable": true,
+          "notes": null,
+          "rank": 4
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "#modal > button:nth-of-type(1)"
+          },
+          "playwright_python": "page.locator(\"#modal > button:nth-of-type(1)\")",
+          "playwright_js": "page.locator(\"#modal > button:nth-of-type(1)\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "in_page",
+          "stable": false,
+          "notes": "position-based path; breaks when the page layout changes",
+          "rank": 5
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "/html/body/div/div/button[1]"
+          },
+          "playwright_python": "page.locator(\"xpath=/html/body/div/div/button[1]\")",
+          "playwright_js": "page.locator(\"xpath=/html/body/div/div/button[1]\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "in_page",
+          "stable": false,
+          "notes": "absolute XPath; last resort",
+          "rank": 6
+        }
+      ],
+      "recommended": {
+        "strategy": "role",
+        "args": {
+          "role": "button",
+          "name": "Confirm",
+          "exact": true
+        },
+        "playwright_python": "page.get_by_role(\"button\", name=\"Confirm\", exact=True)",
+        "playwright_js": "page.getByRole(\"button\", { name: \"Confirm\", exact: true })",
+        "match_count": 1,
+        "unique": true,
+        "verified_by": "in_page",
+        "stable": true,
+        "notes": null,
+        "rank": 1
+      },
+      "needs_review": false,
+      "used_in_steps": [
+        "S9"
+      ]
+    },
+    "E9": {
+      "ref": "E9",
+      "page_url": "http://127.0.0.1:8765/profile.html",
+      "descriptor": {
+        "tag": "button",
+        "type": null,
+        "role": "button",
+        "accessible_name": "Delete account",
+        "label": null,
+        "placeholder": null,
+        "text": "Delete account",
+        "test_id": null,
+        "test_id_attribute": null,
+        "id": "delete",
+        "id_stable": true,
+        "name": null,
+        "title": null,
+        "alt": null,
+        "href": null,
+        "attributes": {
+          "id": "delete",
+          "type": "button"
+        },
+        "classes": [],
+        "form": "profile-form",
+        "visible": true,
+        "enabled": true,
+        "checked": null,
+        "selected_option": null,
+        "value_present": null,
+        "sensitive": false,
+        "in_iframe": false,
+        "css_path": "#profile-form > button:nth-of-type(2)",
+        "xpath": "/html/body/form/button[2]",
+        "bounding_box": {
+          "x": 474.0,
+          "y": 225.0,
+          "width": 105.0,
+          "height": 21.0
+        }
+      },
+      "locators": [
+        {
+          "strategy": "role",
+          "args": {
+            "role": "button",
+            "name": "Delete account",
+            "exact": true
+          },
+          "playwright_python": "page.get_by_role(\"button\", name=\"Delete account\", exact=True)",
+          "playwright_js": "page.getByRole(\"button\", { name: \"Delete account\", exact: true })",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 1
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "#delete"
+          },
+          "playwright_python": "page.locator(\"#delete\")",
+          "playwright_js": "page.locator(\"#delete\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 2
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "//button[@id='delete']"
+          },
+          "playwright_python": "page.locator(\"xpath=//button[@id='delete']\")",
+          "playwright_js": "page.locator(\"xpath=//button[@id='delete']\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 3
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "//button[normalize-space(.)='Delete account']"
+          },
+          "playwright_python": "page.locator(\"xpath=//button[normalize-space(.)='Delete account']\")",
+          "playwright_js": "page.locator(\"xpath=//button[normalize-space(.)='Delete account']\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 4
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "#profile-form > button:nth-of-type(2)"
+          },
+          "playwright_python": "page.locator(\"#profile-form > button:nth-of-type(2)\")",
+          "playwright_js": "page.locator(\"#profile-form > button:nth-of-type(2)\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": false,
+          "notes": "position-based path; breaks when the page layout changes",
+          "rank": 5
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "/html/body/form/button[2]"
+          },
+          "playwright_python": "page.locator(\"xpath=/html/body/form/button[2]\")",
+          "playwright_js": "page.locator(\"xpath=/html/body/form/button[2]\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": false,
+          "notes": "absolute XPath; last resort",
+          "rank": 6
+        }
+      ],
+      "recommended": {
+        "strategy": "role",
+        "args": {
+          "role": "button",
+          "name": "Delete account",
+          "exact": true
+        },
+        "playwright_python": "page.get_by_role(\"button\", name=\"Delete account\", exact=True)",
+        "playwright_js": "page.getByRole(\"button\", { name: \"Delete account\", exact: true })",
+        "match_count": 1,
+        "unique": true,
+        "verified_by": "playwright",
+        "stable": true,
+        "notes": null,
+        "rank": 1
+      },
+      "needs_review": false,
+      "used_in_steps": [
+        "S10"
+      ]
+    },
+    "E10": {
+      "ref": "E10",
+      "page_url": "http://127.0.0.1:8765/profile.html",
+      "descriptor": {
+        "tag": "a",
+        "type": null,
+        "role": "link",
+        "accessible_name": "Help",
+        "label": null,
+        "placeholder": null,
+        "text": "Help",
+        "test_id": null,
+        "test_id_attribute": null,
+        "id": "help-link",
+        "id_stable": true,
+        "name": null,
+        "title": null,
+        "alt": null,
+        "href": "help.html",
+        "attributes": {
+          "id": "help-link",
+          "href": "help.html"
+        },
+        "classes": [],
+        "form": null,
+        "visible": true,
+        "enabled": true,
+        "checked": null,
+        "selected_option": null,
+        "value_present": null,
+        "sensitive": false,
+        "in_iframe": false,
+        "css_path": "a",
+        "xpath": "/html/body/p[2]/a",
+        "bounding_box": {
+          "x": 423.0,
+          "y": 292.0,
+          "width": 33.0,
+          "height": 17.0
+        }
+      },
+      "locators": [
+        {
+          "strategy": "role",
+          "args": {
+            "role": "link",
+            "name": "Help",
+            "exact": true
+          },
+          "playwright_python": "page.get_by_role(\"link\", name=\"Help\", exact=True)",
+          "playwright_js": "page.getByRole(\"link\", { name: \"Help\", exact: true })",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "in_page",
+          "stable": true,
+          "notes": null,
+          "rank": 1
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "#help-link"
+          },
+          "playwright_python": "page.locator(\"#help-link\")",
+          "playwright_js": "page.locator(\"#help-link\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "in_page",
+          "stable": true,
+          "notes": null,
+          "rank": 2
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "a[href=\"help.html\"]"
+          },
+          "playwright_python": "page.locator(\"a[href=\\\"help.html\\\"]\")",
+          "playwright_js": "page.locator(\"a[href=\\\"help.html\\\"]\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "in_page",
+          "stable": true,
+          "notes": null,
+          "rank": 3
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "//a[@id='help-link']"
+          },
+          "playwright_python": "page.locator(\"xpath=//a[@id='help-link']\")",
+          "playwright_js": "page.locator(\"xpath=//a[@id='help-link']\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "in_page",
+          "stable": true,
+          "notes": null,
+          "rank": 4
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "//a[normalize-space(.)='Help']"
+          },
+          "playwright_python": "page.locator(\"xpath=//a[normalize-space(.)='Help']\")",
+          "playwright_js": "page.locator(\"xpath=//a[normalize-space(.)='Help']\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "in_page",
+          "stable": true,
+          "notes": null,
+          "rank": 5
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "a"
+          },
+          "playwright_python": "page.locator(\"a\")",
+          "playwright_js": "page.locator(\"a\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "in_page",
+          "stable": false,
+          "notes": "position-based path; breaks when the page layout changes",
+          "rank": 6
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "/html/body/p[2]/a"
+          },
+          "playwright_python": "page.locator(\"xpath=/html/body/p[2]/a\")",
+          "playwright_js": "page.locator(\"xpath=/html/body/p[2]/a\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "in_page",
+          "stable": false,
+          "notes": "absolute XPath; last resort",
+          "rank": 7
+        }
+      ],
+      "recommended": {
+        "strategy": "role",
+        "args": {
+          "role": "link",
+          "name": "Help",
+          "exact": true
+        },
+        "playwright_python": "page.get_by_role(\"link\", name=\"Help\", exact=True)",
+        "playwright_js": "page.getByRole(\"link\", { name: \"Help\", exact: true })",
+        "match_count": 1,
+        "unique": true,
+        "verified_by": "in_page",
+        "stable": true,
+        "notes": null,
+        "rank": 1
+      },
+      "needs_review": false,
+      "used_in_steps": [
+        "S11"
+      ]
+    },
+    "E11": {
+      "ref": "E11",
+      "page_url": "http://127.0.0.1:8765/help.html",
+      "descriptor": {
+        "tag": "h1",
+        "type": null,
+        "role": "heading",
+        "accessible_name": "Help center",
+        "label": null,
+        "placeholder": null,
+        "text": "Help center",
+        "test_id": null,
+        "test_id_attribute": null,
+        "id": null,
+        "id_stable": null,
+        "name": null,
+        "title": null,
+        "alt": null,
+        "href": null,
+        "attributes": {},
+        "classes": [],
+        "form": null,
+        "visible": true,
+        "enabled": true,
+        "checked": null,
+        "selected_option": null,
+        "value_present": null,
+        "sensitive": false,
+        "in_iframe": false,
+        "css_path": "h1",
+        "xpath": "/html/body/h1",
+        "bounding_box": {
+          "x": 8.0,
+          "y": 21.0,
+          "width": 1350.0,
+          "height": 37.0
+        }
+      },
+      "locators": [
+        {
+          "strategy": "role",
+          "args": {
+            "role": "heading",
+            "name": "Help center",
+            "exact": true
+          },
+          "playwright_python": "page.get_by_role(\"heading\", name=\"Help center\", exact=True)",
+          "playwright_js": "page.getByRole(\"heading\", { name: \"Help center\", exact: true })",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 1
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "//h1[normalize-space(.)='Help center']"
+          },
+          "playwright_python": "page.locator(\"xpath=//h1[normalize-space(.)='Help center']\")",
+          "playwright_js": "page.locator(\"xpath=//h1[normalize-space(.)='Help center']\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": true,
+          "notes": null,
+          "rank": 2
+        },
+        {
+          "strategy": "css",
+          "args": {
+            "selector": "h1"
+          },
+          "playwright_python": "page.locator(\"h1\")",
+          "playwright_js": "page.locator(\"h1\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": false,
+          "notes": "position-based path; breaks when the page layout changes",
+          "rank": 3
+        },
+        {
+          "strategy": "xpath",
+          "args": {
+            "selector": "/html/body/h1"
+          },
+          "playwright_python": "page.locator(\"xpath=/html/body/h1\")",
+          "playwright_js": "page.locator(\"xpath=/html/body/h1\")",
+          "match_count": 1,
+          "unique": true,
+          "verified_by": "playwright",
+          "stable": false,
+          "notes": "absolute XPath; last resort",
+          "rank": 4
+        }
+      ],
+      "recommended": {
+        "strategy": "role",
+        "args": {
+          "role": "heading",
+          "name": "Help center",
+          "exact": true
+        },
+        "playwright_python": "page.get_by_role(\"heading\", name=\"Help center\", exact=True)",
+        "playwright_js": "page.getByRole(\"heading\", { name: \"Help center\", exact: true })",
+        "match_count": 1,
+        "unique": true,
+        "verified_by": "playwright",
+        "stable": true,
+        "notes": null,
+        "rank": 1
+      },
+      "needs_review": false,
+      "used_in_steps": [
+        "S12"
+      ]
+    }
+  }
+}

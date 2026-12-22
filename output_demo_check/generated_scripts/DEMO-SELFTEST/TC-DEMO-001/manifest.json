@@ -1,0 +1,118 @@
+{
+  "plan_id": "DEMO-SELFTEST",
+  "test_case_id": "TC-DEMO-001",
+  "test_case_name": "User signs in, updates the profile, deletes the account and opens help",
+  "latest_version": 1,
+  "versions": [
+    {
+      "version": 1,
+      "file": "test_tc_demo_001_v001.py",
+      "generated_at": "2026-12-10T08:53:59.342794Z",
+      "generator_version": "1.2",
+      "content_sha256": "8538c772c72fbcfef52bd9b413cd3482bc635c80273264fd7aeffdff09c82f93",
+      "file_sha256": "cdec4e8e533c9cd7d7cda184d05b0a5c4d83268f9ecac473e20dfec0ae05a825",
+      "source_run_id": "20261210-142117-83c4",
+      "source_execution": "output_demo_check/runs/20261210-142117-83c4/TC-DEMO-001/execution.json",
+      "confirmed_by_runs": [],
+      "plan_source": "tests\\demo_app\\demo_plan.json",
+      "plan_fingerprint": "ae13f42e3dbeeec4",
+      "assertion_counts": {
+        "navigation": 1,
+        "action_state": 2,
+        "expected_result": 15,
+        "dialog": 1,
+        "plan_assertion": 1
+      },
+      "expected_results": [
+        {
+          "step_id": "S4",
+          "expected": "The Profile settings page is displayed",
+          "assertions": [
+            "expect(page, 'The Profile settings page is displayed').to_have_url(path_pattern('/profile.html'))",
+            "expect(page.get_by_role('heading', name='Profile settings', exact=True), 'The Profile settings page is displayed').to_be_visible()"
+          ]
+        },
+        {
+          "step_id": "S5",
+          "expected": "Germany is selected",
+          "assertions": [
+            "expect(country_dropdown.locator(\"option:checked\"), 'Germany is selected').to_have_text('Germany')"
+          ]
+        },
+        {
+          "step_id": "S6",
+          "expected": "The checkbox is checked",
+          "assertions": [
+            "expect(subscribe_to_newsletter_checkbox, 'The checkbox is checked').to_be_checked()"
+          ]
+        },
+        {
+          "step_id": "S7",
+          "expected": "Pro is selected and Basic is not",
+          "assertions": [
+            "expect(page.get_by_role('radio', name='Basic', exact=True), 'Pro is selected and Basic is not').not_to_be_checked()",
+            "expect(pro_radio, 'Pro is selected and Basic is not').to_be_checked()"
+          ]
+        },
+        {
+          "step_id": "S8",
+          "expected": "A Confirm changes dialog shows the chosen country, newsletter and plan",
+          "assertions": [
+            "expect(page.get_by_role('dialog', name='Confirm changes', exact=True), 'A Confirm changes dialog shows the chosen country, newsletter and plan').to_be_visible()",
+            "expect(page.get_by_role('combobox', name='Country', exact=True).locator(\"option:checked\"), 'A Confirm changes dialog shows the chosen country, newsletter and plan').to_have_text('Germany')"
+          ]
+        },
+        {
+          "step_id": "S9",
+          "expected": "The dialog closes and 'Profile saved' is shown",
+          "assertions": [
+            "expect(page.get_by_role('status'), \"The dialog closes and 'Profile saved' is shown\").to_contain_text('Profile saved')",
+            "expect(page.get_by_role('dialog', name='Confirm changes', exact=True), \"The dialog closes and 'Profile saved' is shown\").to_be_hidden()"
+          ]
+        },
+        {
+          "step_id": "S10",
+          "expected": "'Account deleted' is shown",
+          "assertions": [
+            "expect(page.get_by_role('status'), \"'Account deleted' is shown\").to_contain_text('Account deleted')"
+          ]
+        },
+        {
+          "step_id": "S11",
+          "expected": "The Help center page is displayed",
+          "assertions": [
+            "expect(page, 'The Help center page is displayed').to_have_url(path_pattern('/help.html'))",
+            "expect(page.get_by_role('heading', name='Help center', exact=True), 'The Help center page is displayed').to_be_visible()"
+          ]
+        },
+        {
+          "step_id": null,
+          "expected": "The Help center page is displayed",
+          "assertions": [
+            "expect(page, 'The Help center page is displayed').to_have_url(path_pattern('/help.html'))",
+            "expect(page.get_by_role('heading', name='Help center', exact=True), 'The Help center page is displayed').to_be_visible()"
+          ]
+        }
+      ],
+      "review_required": false,
+      "warnings": [],
+      "approval": null,
+      "first_execution": {
+        "run_id": "20261210-142117-83c4",
+        "status": "PASSED",
+        "executed_at": "2026-12-10T08:53:59.405195Z",
+        "duration_ms": 2688,
+        "report": "output_demo_check\\reports\\playwright_20261210-142117-83c4_DEMO-SELFTEST.json"
+      },
+      "last_execution": {
+        "run_id": "20261210-142117-83c4",
+        "status": "PASSED",
+        "executed_at": "2026-12-10T08:53:59.405195Z",
+        "duration_ms": 2688,
+        "report": "output_demo_check\\reports\\playwright_20261210-142117-83c4_DEMO-SELFTEST.json"
+      },
+      "recovery": null,
+      "withdrawn": null
+    }
+  ]
+}

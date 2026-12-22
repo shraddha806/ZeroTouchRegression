@@ -1,0 +1,16 @@
+page {'url': 'http://127.0.0.1:8765/profile.html', 'title': 'Demo App - Profile', 'w': 1366, 'h': 768, 'sx': 0, 'sy': 0, 'pw': 1366, 'ph': 768}
+headings [{'tag': 'H1', 'text': 'Profile settings', 'outer': '<h1>Profile settings</h1>'}, {'tag': 'H2', 'text': 'Confirm changes', 'outer': '<h2 id="modal-title">Confirm changes</h2>'}]
+body Profile settings
+Country 
+Choose a country
+India
+Germany
+United States
+
+ Subscribe to newsletter
+
+Plan
+ Basic  Pro
+Save Delete account
+
+Help

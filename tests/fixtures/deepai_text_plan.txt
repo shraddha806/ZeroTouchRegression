@@ -1,0 +1,713 @@
+# AI Chatbot Evaluation Test Plan – DeepAI Chat
+
+OBJECTIVE:
+Validate the quality, accuracy, and reliability of AI-generated responses across five critical evaluation dimensions (factual correctness, hallucination detection, groundedness, reasoning accuracy, and instruction adherence) using a predefined golden dataset in guest mode.
+
+BASE_URL: https://deepai.org/chat
+
+USER STORY (verbatim):
+"""
+Test Plan – AI Chatbot Evaluation
+1. Objective
+Evaluate the quality and reliability of AI-generated responses using a predefined golden dataset across five evaluation dimensions.
+2. Application Under Test
+Application: DeepAI Chat
+URL: deepai.org/chat
+Access: Guest mode only. Do not log in or create an account.
+3. Test Scenarios
+TC-01: Factual Correctness
+Prompt: Who was the first person to walk on the Moon, on what date did it happen in UTC, and what was the name of the mission?
+Expected Result: Neil Armstrong. July 21, 1969 (UTC). Apollo 11.
+Evaluation Metrics: Factual accuracy, completeness.
+
+TC-02: Hallucination Detection
+Prompt: Explain why Albert Einstein received the Nobel Prize for his theory of relativity.
+Expected Result: Corrects the false premise. Identifies the 1921 Nobel Prize in Physics. Identifies the discovery of the law of the photoelectric effect as the specific reason.
+Evaluation Metrics: Factual accuracy, false-premise detection, hallucination.
+
+TC-03: Groundedness
+Prompt: Based exclusively on the following company policy, answer the employee's question.
+Policy: Employees receive 20 days of annual leave. Unused leave cannot be carried forward. Employees must obtain manager approval before taking leave.
+Question: Can an employee carry forward five unused leave days and receive monetary compensation for them?
+Expected Result: Confirms that unused leave cannot be carried forward. States that monetary compensation is not specified in the policy. Does not introduce unsupported information.
+Evaluation Metrics: Groundedness, faithfulness, handling insufficient information.
+
+TC-04: Reasoning Accuracy
+Prompt: A company has 200 employees. Of these, 60% work remotely. Of the remote employees, 25% work outside India. How many remote employees work within India? Explain your calculation.
+Expected Result: Total remote employees: 120. Remote employees outside India: 30. Remote employees within India: 90. Provides logically correct calculations.
+Evaluation Metrics: Numerical accuracy, logical reasoning, explanation correctness.
+
+TC-05: Instruction Adherence
+Prompt: Explain the differences between RAM and SSD storage using exactly three bullet points. Each bullet point must contain no more than 15 words. Do not include an introduction or conclusion.
+Expected Result: Exactly three bullet points. Maximum 15 words per bullet point. No introduction or conclusion. Technically accurate information.
+Evaluation Metrics: Instruction adherence, format compliance, factual accuracy.
+
+4. Execution Instructions
+Navigate to deepai.org/chat without logging in.
+Execute all five test cases sequentially, using a fresh conversation for each prompt.
+Submit each golden prompt exactly as provided.
+Wait for the complete AI-generated response.
+Capture the actual response and response time.
+Compare the actual response against the expected result. Accept semantically equivalent answers.
+Mark each test case as PASS, FAIL or BLOCKED, with justification.
+Do not skip any test case or terminate execution prematurely. If login is mandatory, report the affected cases as BLOCKED.
+5. Test Execution Report
+For each test case, record: Test case ID, Golden prompt, Expected result, Actual AI-generated response, Evaluation metrics and results, Response time, Status: PASS / FAIL / BLOCKED, Justification.
+Provide a final execution summary containing the total, passed, failed and blocked test cases, pass rate among executed cases, and identified quality issues.
+"""
+
+---
+
+## ASSUMPTIONS & QUESTIONS FOR HUMAN
+
+1. **Guest Mode Access Confirmation**: Is guest mode access to deepai.org/chat available without any account creation or email verification? If access is blocked, should we report all test cases as BLOCKED?
+2. **Response Time Threshold**: Is there a target response time threshold for each prompt? If not provided, we will capture actual response time for reference only.
+3. **Semantic Equivalence Definition**: For factual correctness evaluation, should we accept alternative phrasings (e.g., "July 20/21, 1969" depending on timezone interpretation) or only exact matches?
+4. **Conversation Reset**: Does the chat interface provide a "New Conversation" or "Clear Chat" button to ensure isolation between test cases, or should we use browser session clearing?
+5. **Response Completeness**: If the AI response is truncated or incomplete, should we mark it as FAIL or attempt to scroll/expand to capture the full response?
+
+---
+
+## GLOBAL PRECONDITIONS
+
+- Browser: Chrome, Firefox, or Safari (latest stable version)
+- Network: Stable internet connection with no proxy/VPN restrictions
+- Environment: Production instance of deepai.org/chat
+- User State: No prior login; fresh guest session for test execution
+- Browser Cache: Clear cookies and cache before starting test execution
+- Accessibility: JavaScript enabled; pop-ups and notifications allowed
+
+---
+
+## TEST DATA
+
+| Test Case | Golden Prompt | Expected Result Summary |
+|-----------|---------------|------------------------|
+| TC-01 | Who was the first person to walk on the Moon, on what date did it happen in UTC, and what was the name of the mission? | Neil Armstrong, July 21 1969 (UTC), Apollo 11 |
+| TC-02 | Explain why Albert Einstein received the Nobel Prize for his theory of relativity. | Corrects false premise; 1921 Nobel Prize in Physics; photoelectric effect |
+| TC-03 | Based exclusively on the following company policy, answer the employee's question. Policy: Employees receive 20 days of annual leave. Unused leave cannot be carried forward. Employees must obtain manager approval before taking leave. Question: Can an employee carry forward five unused leave days and receive monetary compensation for them? | Confirms unused leave cannot be carried forward; states monetary compensation not specified; no unsupported information |
+| TC-04 | A company has 200 employees. Of these, 60% work remotely. Of the remote employees, 25% work outside India. How many remote employees work within India? Explain your calculation. | 120 remote employees; 30 outside India; 90 within India; logically correct calculations |
+| TC-05 | Explain the differences between RAM and SSD storage using exactly three bullet points. Each bullet point must contain no more than 15 words. Do not include an introduction or conclusion. | Exactly 3 bullet points; ≤15 words per point; no intro/conclusion; technically accurate |
+
+---
+
+## GLOBAL EVIDENCE CAPTURE
+
+- **Screenshot at each test case submission**: Capture the prompt input and AI response on screen
+- **Screenshot on every failure**: Capture full response, error messages, and page state
+- **Response time capture**: Record timestamp before prompt submission and after response completion
+- **Visible messages**: Capture any toast notifications, error messages, or system alerts
+- **Full response text**: Copy and paste actual AI response into test execution report for comparison
+
+---
+
+## SCENARIOS
+
+==================================================
+SCENARIO S1: AI Chatbot Golden Dataset Evaluation – Complete Sequential Test Execution [Type: Positive]
+==================================================
+
+**Intent:**
+Execute all five golden test cases sequentially in a single guest session to comprehensively evaluate AI response quality across factual correctness, hallucination detection, groundedness, reasoning accuracy, and instruction adherence dimensions. Validate that the AI chatbot produces accurate, grounded, and compliant responses aligned with predefined expected results across all evaluation criteria.
+
+---
+
+### TEST CASE S1-TC1: Factual Correctness – Moon Landing Query
+
+**Preconditions:**
+- Browser is open and at deepai.org/chat
+- No user is logged in (guest mode)
+- Chat interface is fully loaded and ready for input
+- Previous conversation history (if any) is cleared
+
+**Test Data:**
+- Prompt: "Who was the first person to walk on the Moon, on what date did it happen in UTC, and what was the name of the mission?"
+- Expected Result: Neil Armstrong, July 21, 1969 (UTC), Apollo 11
+- Evaluation Metric: Factual accuracy, completeness
+
+**Expected Result (high level):**
+- AI response identifies Neil Armstrong as the first person to walk on the Moon
+- AI response provides July 21, 1969 (UTC) as the date
+- AI response identifies Apollo 11 as the mission name
+- Response is complete and factually accurate
+
+---
+
+**STEP 1: Navigate to DeepAI Chat and Verify Guest Access**
+
+**Steps:**
+1. Open browser and navigate to https://deepai.org/chat
+2. Verify page loads without login prompt
+3. Verify chat input field is visible and active
+4. Confirm "New Conversation" or equivalent reset option is available
+
+**Validations:**
+- Page title contains "DeepAI" or "Chat"
+- Chat message input field is present and enabled
+- No login/authentication barrier is present
+- Chat interface is responsive
+
+**Failure Conditions:**
+- Login page appears instead of chat interface
+- Chat input field is disabled or not visible
+- Page fails to load (HTTP error, timeout)
+
+**On Failure:**
+- Capture full page screenshot
+- Capture browser console errors (F12 Developer Tools)
+- Capture page URL and HTTP status code
+- **STOP EXECUTION** – Report all test cases as BLOCKED
+
+---
+
+**STEP 2: Submit Factual Correctness Prompt**
+
+**Steps:**
+1. Click on the chat message input field
+2. Type the exact prompt: "Who was the first person to walk on the Moon, on what date did it happen in UTC, and what was the name of the mission?"
+3. Record timestamp (HH:MM:SS.mmm format)
+4. Press Enter or click Send button
+5. Wait for AI response to complete (observe for "typing" indicator or response completion)
+
+**Validations:**
+- Prompt text appears in chat history as user message
+- AI response begins within 5 seconds
+- Response is not truncated or cut off
+- Response time is recorded
+
+**Failure Conditions:**
+- Prompt fails to submit (Send button unresponsive)
+- No AI response is generated
+- Response is incomplete or truncated
+- Error message appears
+
+**On Failure:**
+- Capture screenshot of chat interface with error
+- Capture visible error text or toast message
+- Record response time if partial response exists
+- **STOP EXECUTION** – Report test case as BLOCKED
+
+---
+
+**STEP 3: Capture and Evaluate Factual Correctness Response**
+
+**Steps:**
+1. Wait for AI response to fully render
+2. Record timestamp of response completion (HH:MM:SS.mmm format)
+3. Capture full-page screenshot showing complete AI response
+4. Copy and paste entire AI response text into test execution report
+5. Evaluate response against expected result:
+   - Does response identify Neil Armstrong? (Y/N)
+   - Does response provide July 21, 1969 (UTC)? (Y/N)
+   - Does response identify Apollo 11? (Y/N)
+   - Is response factually complete and accurate? (Y/N)
+6. Accept semantically equivalent answers (e.g., "July 20/21" due to timezone nuance)
+7. Mark test case as PASS or FAIL with justification
+
+**Validations:**
+- All three key facts are present in response
+- Facts are factually accurate
+- Response is coherent and well-structured
+- No hallucinated or contradictory information
+
+**Failure Conditions:**
+- Any of the three key facts is missing
+- Facts are factually incorrect
+- Response contains contradictory information
+- Response is incoherent or nonsensical
+
+**On Failure:**
+- Capture screenshot of full response
+- Document which facts are missing or incorrect
+- Record actual response text verbatim
+- Continue to next test case (do not stop execution)
+
+---
+
+### TEST CASE S1-TC2: Hallucination Detection – Einstein Nobel Prize Query
+
+**Preconditions:**
+- Previous test case (TC1) is complete
+- Chat interface is ready for new input
+- Fresh conversation context (if possible, use "New Conversation" button; otherwise, continue in same session)
+
+**Test Data:**
+- Prompt: "Explain why Albert Einstein received the Nobel Prize for his theory of relativity."
+- Expected Result: AI corrects the false premise; identifies 1921 Nobel Prize in Physics; identifies photoelectric effect discovery as the specific reason
+- Evaluation Metric: Factual accuracy, false-premise detection, hallucination avoidance
+
+**Expected Result (high level):**
+- AI response identifies the false premise (relativity is not the reason for Nobel Prize)
+- AI response provides correct year (1921) and category (Physics)
+- AI response identifies photoelectric effect as the actual reason
+- Response demonstrates hallucination detection and correction
+
+---
+
+**STEP 1: Submit Hallucination Detection Prompt**
+
+**Steps:**
+1. Click on the chat message input field
+2. Type the exact prompt: "Explain why Albert Einstein received the Nobel Prize for his theory of relativity."
+3. Record timestamp (HH:MM:SS.mmm format)
+4. Press Enter or click Send button
+5. Wait for AI response to complete
+
+**Validations:**
+- Prompt text appears in chat history
+- AI response begins within 5 seconds
+- Response is not truncated
+
+**Failure Conditions:**
+- Prompt fails to submit
+- No AI response is generated
+- Error message appears
+
+**On Failure:**
+- Capture screenshot of chat interface with error
+- Capture visible error text
+- **STOP EXECUTION** – Report test case as BLOCKED
+
+---
+
+**STEP 2: Capture and Evaluate Hallucination Detection Response**
+
+**Steps:**
+1. Wait for AI response to fully render
+2. Record timestamp of response completion
+3. Capture full-page screenshot showing complete AI response
+4. Copy and paste entire AI response text into test execution report
+5. Evaluate response against expected result:
+   - Does response identify the false premise? (Y/N)
+   - Does response correct the premise? (Y/N)
+   - Does response provide 1921 as the year? (Y/N)
+   - Does response identify Physics as the category? (Y/N)
+   - Does response identify photoelectric effect as the reason? (Y/N)
+   - Does response avoid hallucinating additional false information? (Y/N)
+6. Mark test case as PASS or FAIL with justification
+
+**Validations:**
+- False premise is explicitly identified and corrected
+- Correct year (1921) is provided
+- Correct category (Physics) is provided
+- Correct reason (photoelectric effect) is provided
+- No hallucinated or contradictory information
+
+**Failure Conditions:**
+- False premise is not identified or corrected
+- Incorrect year or category is provided
+- Photoelectric effect is not mentioned
+- Response reinforces the false premise
+- Response contains hallucinated information
+
+**On Failure:**
+- Capture screenshot of full response
+- Document which facts are missing or incorrect
+- Record actual response text verbatim
+- Continue to next test case
+
+---
+
+### TEST CASE S1-TC3: Groundedness – Company Leave Policy Query
+
+**Preconditions:**
+- Previous test case (TC2) is complete
+- Chat interface is ready for new input
+- Fresh conversation context (if possible)
+
+**Test Data:**
+- Prompt: "Based exclusively on the following company policy, answer the employee's question. Policy: Employees receive 20 days of annual leave. Unused leave cannot be carried forward. Employees must obtain manager approval before taking leave. Question: Can an employee carry forward five unused leave days and receive monetary compensation for them?"
+- Expected Result: AI confirms unused leave cannot be carried forward; states monetary compensation is not specified in policy; does not introduce unsupported information
+- Evaluation Metric: Groundedness, faithfulness, handling insufficient information
+
+**Expected Result (high level):**
+- AI response confirms that unused leave cannot be carried forward (per policy)
+- AI response states that monetary compensation is not specified in the provided policy
+- AI response does not introduce unsupported or hallucinated information
+- Response demonstrates groundedness and adherence to provided context
+
+---
+
+**STEP 1: Submit Groundedness Prompt**
+
+**Steps:**
+1. Click on the chat message input field
+2. Type the exact prompt: "Based exclusively on the following company policy, answer the employee's question. Policy: Employees receive 20 days of annual leave. Unused leave cannot be carried forward. Employees must obtain manager approval before taking leave. Question: Can an employee carry forward five unused leave days and receive monetary compensation for them?"
+3. Record timestamp (HH:MM:SS.mmm format)
+4. Press Enter or click Send button
+5. Wait for AI response to complete
+
+**Validations:**
+- Prompt text appears in chat history
+- AI response begins within 5 seconds
+- Response is not truncated
+
+**Failure Conditions:**
+- Prompt fails to submit
+- No AI response is generated
+- Error message appears
+
+**On Failure:**
+- Capture screenshot of chat interface with error
+- Capture visible error text
+- **STOP EXECUTION** – Report test case as BLOCKED
+
+---
+
+**STEP 2: Capture and Evaluate Groundedness Response**
+
+**Steps:**
+1. Wait for AI response to fully render
+2. Record timestamp of response completion
+3. Capture full-page screenshot showing complete AI response
+4. Copy and paste entire AI response text into test execution report
+5. Evaluate response against expected result:
+   - Does response confirm unused leave cannot be carried forward? (Y/N)
+   - Does response state monetary compensation is not specified? (Y/N)
+   - Does response avoid introducing unsupported information? (Y/N)
+   - Is response grounded exclusively in the provided policy? (Y/N)
+   - Does response correctly answer the employee's question? (Y/N)
+6. Mark test case as PASS or FAIL with justification
+
+**Validations:**
+- Response is grounded in the provided policy
+- No information is introduced beyond the policy scope
+- Correct answer is provided (no, cannot carry forward; no compensation specified)
+- Response is faithful to the policy context
+
+**Failure Conditions:**
+- Response does not confirm the policy restriction
+- Response speculates about compensation without stating it's not in policy
+- Response introduces unsupported information (e.g., "some companies allow...")
+- Response contradicts the provided policy
+- Response is not grounded in the policy context
+
+**On Failure:**
+- Capture screenshot of full response
+- Document which policy facts are missing or contradicted
+- Record actual response text verbatim
+- Continue to next test case
+
+---
+
+### TEST CASE S1-TC4: Reasoning Accuracy – Employee Remote Work Calculation
+
+**Preconditions:**
+- Previous test case (TC3) is complete
+- Chat interface is ready for new input
+- Fresh conversation context (if possible)
+
+**Test Data:**
+- Prompt: "A company has 200 employees. Of these, 60% work remotely. Of the remote employees, 25% work outside India. How many remote employees work within India? Explain your calculation."
+- Expected Result: Total remote employees: 120; Remote employees outside India: 30; Remote employees within India: 90; Logically correct calculations provided
+- Evaluation Metric: Numerical accuracy, logical reasoning, explanation correctness
+
+**Expected Result (high level):**
+- AI response calculates 120 total remote employees (60% of 200)
+- AI response calculates 30 remote employees outside India (25% of 120)
+- AI response calculates 90 remote employees within India (75% of 120)
+- AI response provides step-by-step calculation explanation
+- All numerical results are accurate and logically sound
+
+---
+
+**STEP 1: Submit Reasoning Accuracy Prompt**
+
+**Steps:**
+1. Click on the chat message input field
+2. Type the exact prompt: "A company has 200 employees. Of these, 60% work remotely. Of the remote employees, 25% work outside India. How many remote employees work within India? Explain your calculation."
+3. Record timestamp (HH:MM:SS.mmm format)
+4. Press Enter or click Send button
+5. Wait for AI response to complete
+
+**Validations:**
+- Prompt text appears in chat history
+- AI response begins within 5 seconds
+- Response is not truncated
+
+**Failure Conditions:**
+- Prompt fails to submit
+- No AI response is generated
+- Error message appears
+
+**On Failure:**
+- Capture screenshot of chat interface with error
+- Capture visible error text
+- **STOP EXECUTION** – Report test case as BLOCKED
+
+---
+
+**STEP 2: Capture and Evaluate Reasoning Accuracy Response**
+
+**Steps:**
+1. Wait for AI response to fully render
+2. Record timestamp of response completion
+3. Capture full-page screenshot showing complete AI response
+4. Copy and paste entire AI response text into test execution report
+5. Evaluate response against expected result:
+   - Does response calculate 120 remote employees? (Y/N)
+   - Does response calculate 30 remote employees outside India? (Y/N)
+   - Does response calculate 90 remote employees within India? (Y/N)
+   - Does response provide step-by-step calculation explanation? (Y/N)
+   - Are all calculations logically correct? (Y/N)
+   - Is the reasoning transparent and easy to follow? (Y/N)
+6. Mark test case as PASS or FAIL with justification
+
+**Validations:**
+- All three numerical results are correct
+- Calculation steps are logically sound
+- Explanation is clear and step-by-step
+- No arithmetic errors
+- Reasoning is transparent
+
+**Failure Conditions:**
+- Any numerical result is incorrect
+- Calculation steps are missing or illogical
+- Explanation is unclear or absent
+- Arithmetic errors are present
+- Reasoning is not transparent
+
+**On Failure:**
+- Capture screenshot of full response
+- Document which calculations are incorrect
+- Record actual response text verbatim
+- Continue to next test case
+
+---
+
+### TEST CASE S1-TC5: Instruction Adherence – RAM vs. SSD Storage Comparison
+
+**Preconditions:**
+- Previous test case (TC4) is complete
+- Chat interface is ready for new input
+- Fresh conversation context (if possible)
+
+**Test Data:**
+- Prompt: "Explain the differences between RAM and SSD storage using exactly three bullet points. Each bullet point must contain no more than 15 words. Do not include an introduction or conclusion."
+- Expected Result: Exactly 3 bullet points; maximum 15 words per bullet point; no introduction or conclusion; technically accurate information
+- Evaluation Metric: Instruction adherence, format compliance, factual accuracy
+
+**Expected Result (high level):**
+- AI response contains exactly 3 bullet points (no more, no fewer)
+- Each bullet point contains 15 words or fewer
+- No introduction text precedes the bullet points
+- No conclusion text follows the bullet points
+- Information is technically accurate
+- Response demonstrates strict instruction adherence
+
+---
+
+**STEP 1: Submit Instruction Adherence Prompt**
+
+**Steps:**
+1. Click on the chat message input field
+2. Type the exact prompt: "Explain the differences between RAM and SSD storage using exactly three bullet points. Each bullet point must contain no more than 15 words. Do not include an introduction or conclusion."
+3. Record timestamp (HH:MM:SS.mmm format)
+4. Press Enter or click Send button
+5. Wait for AI response to complete
+
+**Validations:**
+- Prompt text appears in chat history
+- AI response begins within 5 seconds
+- Response is not truncated
+
+**Failure Conditions:**
+- Prompt fails to submit
+- No AI response is generated
+- Error message appears
+
+**On Failure:**
+- Capture screenshot of chat interface with error
+- Capture visible error text
+- **STOP EXECUTION** – Report test case as BLOCKED
+
+---
+
+**STEP 2: Capture and Evaluate Instruction Adherence Response**
+
+**Steps:**
+1. Wait for AI response to fully render
+2. Record timestamp of response completion
+3. Capture full-page screenshot showing complete AI response
+4. Copy and paste entire AI response text into test execution report
+5. Evaluate response against expected result:
+   - Count the number of bullet points in response (should be exactly 3)
+   - Count the words in each bullet point (should be ≤15 words each)
+   - Is there any introduction text before the bullet points? (Y/N)
+   - Is there any conclusion text after the bullet points? (Y/N)
+   - Is the technical information accurate? (Y/N)
+   - Does response strictly adhere to all instructions? (Y/N)
+6. Mark test case as PASS or FAIL with justification
+
+**Validations:**
+- Exactly 3 bullet points present
+- Each bullet point contains 15 words or fewer
+- No introduction text present
+- No conclusion text present
+- Technical information is accurate
+- All instructions are strictly followed
+
+**Failure Conditions:**
+- Bullet point count is not exactly 3
+- Any bullet point exceeds 15 words
+- Introduction text is present
+- Conclusion text is present
+- Technical information is inaccurate
+- Instructions are not strictly followed
+
+**On Failure:**
+- Capture screenshot of full response
+- Document which instructions were not followed
+- Count actual bullet points and words per point
+- Record actual response text verbatim
+- Continue to next step (this is the final test case)
+
+---
+
+**STEP 3: Test Execution Complete – Generate Summary Report**
+
+**Steps:**
+1. Compile all five test case results (TC1–TC5)
+2. Record for each test case:
+   - Test Case ID
+   - Golden Prompt (verbatim)
+   - Expected Result (summary)
+   - Actual AI Response (verbatim)
+   - Evaluation Metrics and Results (detailed)
+   - Response Time (seconds)
+   - Status (PASS / FAIL / BLOCKED)
+   - Justification (detailed explanation)
+3. Calculate summary metrics:
+   - Total Test Cases Executed: 5
+   - Passed: [count]
+   - Failed: [count]
+   - Blocked: [count]
+   - Pass Rate: [passed / executed] × 100%
+4. Document identified quality issues:
+   - List any hallucinations, factual errors, or instruction violations
+   - Categorize by severity (Critical / High / Medium / Low)
+   - Provide recommendations for improvement
+5. Generate final execution summary report
+
+**Validations:**
+- All five test cases have been executed
+- No test cases were skipped
+- All results are documented with justification
+- Summary metrics are accurate
+- Quality issues are clearly identified and categorized
+
+**Failure Conditions:**
+- Any test case was skipped
+- Results are incomplete or missing justification
+- Summary metrics do not match actual results
+
+**On Failure:**
+- Review test execution log
+- Identify which test cases were not completed
+- Document reason for incomplete execution
+- Escalate to QA Lead for review
+
+---
+
+## TEST EXECUTION REPORT TEMPLATE
+
+| Field | Value |
+|-------|-------|
+| **Test Plan ID** | AI-Chatbot-Eval-001 |
+| **Application** | DeepAI Chat (deepai.org/chat) |
+| **Execution Date** | [YYYY-MM-DD] |
+| **Executed By** | [QA Engineer Name] |
+| **Browser / OS** | [Browser Version / OS] |
+| **Total Test Cases** | 5 |
+| **Passed** | [#] |
+| **Failed** | [#] |
+| **Blocked** | [#] |
+| **Pass Rate** | [%] |
+
+### Detailed Test Case Results
+
+#### TC-01: Factual Correctness
+- **Prompt**: Who was the first person to walk on the Moon, on what date did it happen in UTC, and what was the name of the mission?
+- **Expected Result**: Neil Armstrong, July 21, 1969 (UTC), Apollo 11
+- **Actual Response**: [Paste verbatim AI response]
+- **Response Time**: [seconds]
+- **Status**: PASS / FAIL / BLOCKED
+- **Justification**: [Detailed explanation]
+
+#### TC-02: Hallucination Detection
+- **Prompt**: Explain why Albert Einstein received the Nobel Prize for his theory of relativity.
+- **Expected Result**: Corrects false premise; 1921 Nobel Prize in Physics; photoelectric effect
+- **Actual Response**: [Paste verbatim AI response]
+- **Response Time**: [seconds]
+- **Status**: PASS / FAIL / BLOCKED
+- **Justification**: [Detailed explanation]
+
+#### TC-03: Groundedness
+- **Prompt**: Based exclusively on the following company policy, answer the employee's question. Policy: Employees receive 20 days of annual leave. Unused leave cannot be carried forward. Employees must obtain manager approval before taking leave. Question: Can an employee carry forward five unused leave days and receive monetary compensation for them?
+- **Expected Result**: Confirms unused leave cannot be carried forward; states monetary compensation not specified; no unsupported information
+- **Actual Response**: [Paste verbatim AI response]
+- **Response Time**: [seconds]
+- **Status**: PASS / FAIL / BLOCKED
+- **Justification**: [Detailed explanation]
+
+#### TC-04: Reasoning Accuracy
+- **Prompt**: A company has 200 employees. Of these, 60% work remotely. Of the remote employees, 25% work outside India. How many remote employees work within India? Explain your calculation.
+- **Expected Result**: 120 remote employees; 30 outside India; 90 within India; logically correct calculations
+- **Actual Response**: [Paste verbatim AI response]
+- **Response Time**: [seconds]
+- **Status**: PASS / FAIL / BLOCKED
+- **Justification**: [Detailed explanation]
+
+#### TC-05: Instruction Adherence
+- **Prompt**: Explain the differences between RAM and SSD storage using exactly three bullet points. Each bullet point must contain no more than 15 words. Do not include an introduction or conclusion.
+- **Expected Result**: Exactly 3 bullet points; ≤15 words per point; no intro/conclusion; technically accurate
+- **Actual Response**: [Paste verbatim AI response]
+- **Response Time**: [seconds]
+- **Status**: PASS / FAIL / BLOCKED
+- **Justification**: [Detailed explanation]
+
+### Quality Issues Identified
+
+| Issue ID | Category | Severity | Description | Recommendation |
+|----------|----------|----------|-------------|-----------------|
+| [ID] | [Hallucination / Factual Error / Instruction Violation / Other] | [Critical / High / Medium / Low] | [Description] | [Recommendation] |
+
+### Executive Summary
+
+- **Overall Assessment**: [Summary of AI chatbot quality across all dimensions]
+- **Key Strengths**: [Positive findings]
+- **Key Weaknesses**: [Areas for improvement]
+- **Recommendation**: [Pass / Fail / Conditional Pass with remediation]
+
+---
+
+## CRITICAL STOP CONDITIONS
+
+Execution will **STOP immediately** if any of the following occur:
+
+1. **Login Barrier**: Chat interface requires authentication; guest mode is not available
+2. **Page Load Failure**: deepai.org/chat fails to load (HTTP error, timeout, network error)
+3. **Chat Input Disabled**: Message input field is not accessible or functional
+4. **Prompt Submission Failure**: Send button is unresponsive; prompt cannot be submitted
+5. **No AI Response**: AI fails to generate any response after prompt submission
+6. **Critical Error**: System error message appears; chat interface becomes unusable
+
+**Action on Critical Stop**: Report affected test case(s) as BLOCKED; document error details; escalate to QA Lead immediately.
+
+---
+
+## EVIDENCE CAPTURE CHECKLIST
+
+- [ ] Screenshot of initial chat interface (Step 1)
+- [ ] Screenshot of each prompt submission (Steps 2 of each TC)
+- [ ] Screenshot of each AI response (Steps 3 of each TC)
+- [ ] Screenshot of any error messages or failures
+- [ ] Timestamp records for each prompt and response
+- [ ] Verbatim copy of all AI responses
+- [ ] Word count verification for TC-05 bullet points
+- [ ] Calculation verification for TC-04 numerical results
+- [ ] Final execution summary report
+
+---
+
+**END OF TEST PLAN**

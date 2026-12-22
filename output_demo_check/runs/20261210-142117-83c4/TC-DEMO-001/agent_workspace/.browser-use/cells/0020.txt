@@ -1,0 +1,4 @@
+page {'url': 'http://127.0.0.1:8765/profile.html', 'title': 'Demo App - Profile', 'w': 1366, 'h': 768, 'sx': 0, 'sy': 0, 'pw': 1366, 'ph': 768}
+tabs [{'targetId': 'B89DAC306383D338A363CFD75F1B9C37', 'target_id': 'B89DAC306383D338A363CFD75F1B9C37', 'owner': 'you', 'title': 'Demo App - Profile', 'url': 'http://127.0.0.1:8765/profile.html'}]
+help [('link', 'Help', 37, [{'name': 'focusable', 'value': {'type': 'booleanOrUndefined', 'value': True}}, {'name': 'url', 'value': {'type': 'string', 'value': 'http://127.0.0.1:8765/help.html'}}])]
+help link ['<a href="help.html" id="help-link">Help</a>']

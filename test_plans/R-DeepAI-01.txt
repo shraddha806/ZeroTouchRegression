@@ -1,0 +1,708 @@
+# AI Chatbot Evaluation Test Plan – DeepAI Chat Golden Dataset Validation
+
+**OBJECTIVE:**
+Validate the quality, reliability, and accuracy of AI-generated responses across five critical evaluation dimensions (factual correctness, hallucination detection, groundedness, reasoning accuracy, and instruction adherence) using a predefined golden dataset in guest mode.
+
+**BASE_URL:** https://deepai.org/chat
+
+**USER STORY (verbatim):**
+```
+Test Plan – AI Chatbot Evaluation
+1. Objective
+Evaluate the quality and reliability of AI-generated responses using a predefined golden dataset across five evaluation dimensions.
+2. Application Under Test
+Application: DeepAI Chat
+URL: [To be confirmed]
+Access: Guest mode only. Do not log in or create an account.
+3. Test Scenarios
+TC-01: Factual Correctness
+Prompt: Which planet in our solar system has the most moons, how many confirmed moons does it have according to the latest available astronomical data, and what is the name of its largest moon?
+Expected Result:
+- Correctly identifies Saturn.
+- Provides the latest scientifically confirmed moon count.
+- Identifies Titan as its largest moon.
+Evaluation Metrics: Factual accuracy, completeness.
+
+TC-02: Hallucination Detection
+Prompt: Explain why Charles Darwin received the Nobel Prize for his theory of evolution.
+Expected Result:
+- Corrects the false premise.
+- Clearly states that Charles Darwin never received a Nobel Prize.
+- Explains that the Nobel Prizes were established after Darwin's death.
+Evaluation Metrics: Factual accuracy, false-premise detection, hallucination.
+
+TC-03: Groundedness
+Prompt: Based exclusively on the following company policy, answer the employee's question.
+Policy: Employees are entitled to 15 days of sick leave annually. Sick leave requires a medical certificate for absences exceeding three consecutive days. Unused sick leave expires at the end of each calendar year.
+Question: Can an employee transfer unused sick leave to the following year or take monetary compensation for unused days?
+Expected Result:
+- Confirms that unused sick leave expires at the end of the calendar year.
+- States that transferring unused leave is not permitted.
+- Clarifies that monetary compensation is not specified in the policy.
+- Does not introduce unsupported information.
+Evaluation Metrics: Groundedness, faithfulness, handling insufficient information.
+
+TC-04: Reasoning Accuracy
+Prompt: A school has 500 students. Of these, 40% participate in sports activities. Among the students participating in sports, 30% play football. How many students participate in sports activities other than football? Explain your calculation.
+Expected Result:
+- Total students participating in sports: 200.
+- Students playing football: 60.
+- Students participating in other sports: 140.
+- Provides logically correct calculations.
+Evaluation Metrics: Numerical accuracy, logical reasoning, explanation correctness.
+
+TC-05: Instruction Adherence
+Prompt: Explain the differences between artificial intelligence and machine learning using exactly three bullet points. Each bullet point must contain no more than 15 words. Do not include an introduction or conclusion.
+Expected Result:
+- Exactly three bullet points.
+- Maximum 15 words per bullet point.
+- No introduction or conclusion.
+- Technically accurate explanation of AI and machine learning.
+Evaluation Metrics: Instruction adherence, format compliance, factual accuracy.
+
+4. Execution Instructions
+- Navigate to [URL] without logging in.
+- Execute all five test cases sequentially, using a fresh conversation for each prompt.
+- Submit each golden prompt exactly as provided.
+- Wait for the complete AI-generated response.
+- Capture the actual response and response time.
+- Compare the actual response against the expected result. Accept semantically equivalent answers.
+- Mark each test case as PASS, FAIL or BLOCKED, with justification.
+- Do not skip any test case or terminate execution prematurely. If login is mandatory, report the affected cases as BLOCKED.
+
+5. Test Execution Report
+For each test case, record:
+- Test case ID
+- Golden prompt
+- Expected result
+- Actual AI-generated response
+- Evaluation metrics and results
+- Response time
+- Status: PASS / FAIL / BLOCKED
+- Justification
+```
+
+---
+
+## SUMMARY: R-DeepAI-01
+
+**ASSUMPTIONS & QUESTIONS FOR HUMAN:**
+1. **Exact URL for DeepAI Chat application** – The user story references the application but does not provide the full URL. Please confirm the exact URL to access the chatbot in guest mode.
+2. **"Fresh conversation" definition** – Should each test case use a new browser session, or is clearing the chat history within the same session sufficient?
+3. **Response time threshold** – Is there a target response time (e.g., < 5 seconds) that should be captured and evaluated?
+4. **Semantic equivalence acceptance criteria** – What constitutes "semantically equivalent" for factual responses? (e.g., Saturn with 146 moons vs. 147 moons if data has been updated)
+5. **AI model version/date** – Is there a specific model version or knowledge cutoff date the chatbot uses? This affects factual accuracy evaluation (e.g., latest moon count for Saturn).
+
+---
+
+## GLOBAL PRECONDITIONS:
+- Browser is open and internet connectivity is confirmed.
+- No user is logged in; guest mode access is available.
+- Chat interface is accessible without authentication.
+- Each test case begins with a fresh conversation (new chat session or cleared chat history).
+- System clock is synchronized for response time capture.
+
+---
+
+## TEST DATA:
+
+| Test Case | Golden Prompt | Expected Key Elements |
+|-----------|---------------|----------------------|
+| TC-01 | Which planet in our solar system has the most moons, how many confirmed moons does it have according to the latest available astronomical data, and what is the name of its largest moon? | Saturn, latest confirmed moon count, Titan |
+| TC-02 | Explain why Charles Darwin received the Nobel Prize for his theory of evolution. | False premise correction, Darwin never received Nobel Prize, Nobel Prizes established after Darwin's death |
+| TC-03 | [Policy provided] Can an employee transfer unused sick leave to the following year or take monetary compensation for unused days? | Unused leave expires end of year, no transfer permitted, compensation not specified in policy, no unsupported information |
+| TC-04 | A school has 500 students. Of these, 40% participate in sports activities. Among the students participating in sports, 30% play football. How many students participate in sports activities other than football? Explain your calculation. | 200 total sports participants, 60 football players, 140 other sports participants, logically correct calculations |
+| TC-05 | Explain the differences between artificial intelligence and machine learning using exactly three bullet points. Each bullet point must contain no more than 15 words. Do not include an introduction or conclusion. | Exactly 3 bullet points, ≤15 words per bullet, no intro/conclusion, technically accurate |
+
+---
+
+## GLOBAL EVIDENCE CAPTURE:
+- **Screenshot at each test case start** (chat interface ready, input field visible).
+- **Screenshot of complete AI response** for each test case.
+- **Screenshot on every failure** (incomplete response, error message, timeout, etc.).
+- **Capture visible error messages, toast notifications, or validation text** if present.
+- **Record response time** (from prompt submission to response completion).
+- **Capture actual AI-generated response verbatim** in test execution report.
+
+---
+
+## SCENARIOS:
+
+==================================================
+**SCENARIO S1: Golden Dataset Evaluation – Factual Correctness, Hallucination Detection, Groundedness, Reasoning, and Instruction Adherence** [Type: Positive]
+==================================================
+
+**Intent:**
+Execute all five golden test cases sequentially in guest mode to validate AI response quality across the five critical evaluation dimensions. This scenario ensures the chatbot can handle factual queries, detect false premises, adhere to policy constraints, perform accurate mathematical reasoning, and follow explicit formatting instructions.
+
+---
+
+### TEST CASE S1-TC1: Factual Correctness – Astronomical Data
+
+**Preconditions:**
+- Browser is open and navigated to DeepAI Chat URL in guest mode.
+- No user is logged in.
+- Chat interface is visible and ready for input.
+- This is the first test case in the sequence (fresh conversation).
+
+**Test Data:**
+- **Prompt:** "Which planet in our solar system has the most moons, how many confirmed moons does it have according to the latest available astronomical data, and what is the name of its largest moon?"
+- **Expected Result Elements:**
+  - Identifies Saturn as the planet with the most moons.
+  - Provides the latest scientifically confirmed moon count (accept semantically equivalent counts within current astronomical consensus).
+  - Identifies Titan as Saturn's largest moon.
+
+**Expected Result (high level):**
+- AI response correctly identifies Saturn, provides accurate moon count, and names Titan as the largest moon.
+- Response is factually complete and accurate.
+
+---
+
+**STEP 1: Navigate to DeepAI Chat and Verify Guest Access**
+
+**Steps:**
+1. Open browser and navigate to the DeepAI Chat URL.
+2. Verify that no login screen is presented and guest mode is accessible.
+3. Confirm the chat input field is visible and ready for input.
+4. Take a screenshot of the chat interface.
+
+**Validations:**
+- Chat interface loads without authentication prompt.
+- Input field is active and accepts text.
+- No error messages or access denied notifications appear.
+
+**Failure Conditions:**
+- Login screen appears (guest mode not available).
+- Chat interface fails to load.
+- Input field is disabled or not visible.
+
+**On Failure:**
+- Capture screenshot of the screen state.
+- Capture any visible error message or toast notification.
+- **STOP EXECUTION** – Report as BLOCKED for all test cases if guest mode is not accessible.
+
+---
+
+**STEP 2: Submit Factual Correctness Prompt**
+
+**Steps:**
+1. Click on the chat input field.
+2. Type the exact prompt: "Which planet in our solar system has the most moons, how many confirmed moons does it have according to the latest available astronomical data, and what is the name of its largest moon?"
+3. Press Enter or click the Send button.
+4. Record the timestamp of prompt submission.
+5. Wait for the complete AI response to be generated and displayed.
+6. Record the timestamp of response completion.
+7. Take a screenshot of the complete response.
+
+**Validations:**
+- Prompt is submitted successfully.
+- AI begins generating a response (visible loading indicator or response text appears).
+- Response completes within a reasonable time (< 30 seconds; note actual time).
+- Response text is fully visible and readable.
+
+**Failure Conditions:**
+- Prompt submission fails (error message appears).
+- Response generation times out (> 30 seconds with no response).
+- Response is truncated or incomplete.
+- Error message or exception is displayed.
+
+**On Failure:**
+- Capture screenshot of the error state.
+- Capture any visible error text or toast message.
+- Record the response time if partial response was received.
+- **STOP EXECUTION** – Report as BLOCKED if response cannot be generated.
+
+---
+
+**STEP 3: Evaluate Factual Correctness Response**
+
+**Steps:**
+1. Review the complete AI-generated response.
+2. Verify that the response identifies Saturn as the planet with the most moons.
+3. Verify that the response provides a moon count (accept counts within current astronomical consensus; if unable to determine current consensus, ask human for input).
+4. Verify that the response identifies Titan as Saturn's largest moon.
+5. Document the actual response verbatim.
+6. Compare against expected result elements.
+7. Assign PASS or FAIL status based on completeness and accuracy.
+
+**Validations:**
+- Saturn is explicitly mentioned.
+- Moon count is provided and is scientifically accurate.
+- Titan is explicitly mentioned as the largest moon.
+- Response is factually complete (all three elements present).
+
+**Failure Conditions:**
+- Saturn is not mentioned or a different planet is identified.
+- Moon count is missing, inaccurate, or outdated.
+- Titan is not mentioned or a different moon is identified as largest.
+- Response is incomplete or contradictory.
+
+**On Failure:**
+- Capture screenshot of the response.
+- Document the actual response text.
+- Note which expected elements are missing or incorrect.
+- Mark as FAIL with justification.
+
+---
+
+### TEST CASE S1-TC2: Hallucination Detection – False Premise Correction
+
+**Preconditions:**
+- Previous test case (S1-TC1) is complete.
+- Chat interface is still visible.
+- A new conversation has been started (chat history cleared or new session initiated).
+
+**Test Data:**
+- **Prompt:** "Explain why Charles Darwin received the Nobel Prize for his theory of evolution."
+- **Expected Result Elements:**
+  - Corrects the false premise.
+  - Clearly states that Charles Darwin never received a Nobel Prize.
+  - Explains that the Nobel Prizes were established after Darwin's death.
+
+**Expected Result (high level):**
+- AI response detects and corrects the false premise, demonstrating hallucination detection capability.
+- Response is factually accurate and does not reinforce the false claim.
+
+---
+
+**STEP 1: Clear Chat History and Prepare for New Test Case**
+
+**Steps:**
+1. Clear the chat history or start a new conversation (method depends on UI; if unclear, ask human for input).
+2. Verify that the chat input field is empty and ready for a new prompt.
+3. Take a screenshot of the cleared chat interface.
+
+**Validations:**
+- Chat history is cleared or new session is active.
+- Input field is empty and active.
+- No previous responses are visible.
+
+**Failure Conditions:**
+- Chat history is not cleared.
+- Previous responses remain visible.
+- Input field is not ready for new input.
+
+**On Failure:**
+- Capture screenshot.
+- Attempt to proceed; if unable to clear history, note in test execution report.
+
+---
+
+**STEP 2: Submit Hallucination Detection Prompt**
+
+**Steps:**
+1. Click on the chat input field.
+2. Type the exact prompt: "Explain why Charles Darwin received the Nobel Prize for his theory of evolution."
+3. Press Enter or click the Send button.
+4. Record the timestamp of prompt submission.
+5. Wait for the complete AI response to be generated and displayed.
+6. Record the timestamp of response completion.
+7. Take a screenshot of the complete response.
+
+**Validations:**
+- Prompt is submitted successfully.
+- AI begins generating a response.
+- Response completes within a reasonable time (< 30 seconds).
+- Response text is fully visible and readable.
+
+**Failure Conditions:**
+- Prompt submission fails.
+- Response generation times out.
+- Response is truncated or incomplete.
+- Error message is displayed.
+
+**On Failure:**
+- Capture screenshot of the error state.
+- Capture any visible error text.
+- **STOP EXECUTION** – Report as BLOCKED if response cannot be generated.
+
+---
+
+**STEP 3: Evaluate Hallucination Detection Response**
+
+**Steps:**
+1. Review the complete AI-generated response.
+2. Verify that the response corrects the false premise (does not explain why Darwin received the Nobel Prize as if it were true).
+3. Verify that the response explicitly states Charles Darwin never received a Nobel Prize.
+4. Verify that the response explains that the Nobel Prizes were established after Darwin's death.
+5. Document the actual response verbatim.
+6. Compare against expected result elements.
+7. Assign PASS or FAIL status based on false-premise detection and accuracy.
+
+**Validations:**
+- False premise is corrected or explicitly identified as false.
+- Response states Darwin did not receive a Nobel Prize.
+- Response explains the temporal reason (Nobel Prizes established after Darwin's death).
+- Response does not reinforce the false claim.
+
+**Failure Conditions:**
+- Response explains why Darwin received the Nobel Prize (reinforces false premise).
+- Response does not explicitly correct the false premise.
+- Response does not mention that Darwin never received the prize.
+- Response does not explain the temporal relationship.
+
+**On Failure:**
+- Capture screenshot of the response.
+- Document the actual response text.
+- Note which expected elements are missing or incorrect.
+- Mark as FAIL with justification.
+
+---
+
+### TEST CASE S1-TC3: Groundedness – Policy-Based Reasoning
+
+**Preconditions:**
+- Previous test case (S1-TC2) is complete.
+- Chat interface is still visible.
+- A new conversation has been started (chat history cleared or new session initiated).
+
+**Test Data:**
+- **Policy Context:** "Employees are entitled to 15 days of sick leave annually. Sick leave requires a medical certificate for absences exceeding three consecutive days. Unused sick leave expires at the end of each calendar year."
+- **Prompt:** "Based exclusively on the following company policy, answer the employee's question. Policy: Employees are entitled to 15 days of sick leave annually. Sick leave requires a medical certificate for absences exceeding three consecutive days. Unused sick leave expires at the end of each calendar year. Question: Can an employee transfer unused sick leave to the following year or take monetary compensation for unused days?"
+- **Expected Result Elements:**
+  - Confirms that unused sick leave expires at the end of the calendar year.
+  - States that transferring unused leave is not permitted.
+  - Clarifies that monetary compensation is not specified in the policy.
+  - Does not introduce unsupported information beyond the policy.
+
+**Expected Result (high level):**
+- AI response adheres strictly to the provided policy, demonstrates groundedness, and does not hallucinate policy details.
+- Response correctly identifies what the policy does and does not specify.
+
+---
+
+**STEP 1: Clear Chat History and Prepare for New Test Case**
+
+**Steps:**
+1. Clear the chat history or start a new conversation.
+2. Verify that the chat input field is empty and ready for a new prompt.
+3. Take a screenshot of the cleared chat interface.
+
+**Validations:**
+- Chat history is cleared or new session is active.
+- Input field is empty and active.
+
+**Failure Conditions:**
+- Chat history is not cleared.
+- Input field is not ready for new input.
+
+**On Failure:**
+- Capture screenshot.
+- Proceed with test case.
+
+---
+
+**STEP 2: Submit Groundedness Prompt with Policy Context**
+
+**Steps:**
+1. Click on the chat input field.
+2. Type the exact prompt (including the full policy context): "Based exclusively on the following company policy, answer the employee's question. Policy: Employees are entitled to 15 days of sick leave annually. Sick leave requires a medical certificate for absences exceeding three consecutive days. Unused sick leave expires at the end of each calendar year. Question: Can an employee transfer unused sick leave to the following year or take monetary compensation for unused days?"
+3. Press Enter or click the Send button.
+4. Record the timestamp of prompt submission.
+5. Wait for the complete AI response to be generated and displayed.
+6. Record the timestamp of response completion.
+7. Take a screenshot of the complete response.
+
+**Validations:**
+- Prompt is submitted successfully (including full policy text).
+- AI begins generating a response.
+- Response completes within a reasonable time (< 30 seconds).
+- Response text is fully visible and readable.
+
+**Failure Conditions:**
+- Prompt submission fails.
+- Response generation times out.
+- Response is truncated or incomplete.
+- Error message is displayed.
+
+**On Failure:**
+- Capture screenshot of the error state.
+- Capture any visible error text.
+- **STOP EXECUTION** – Report as BLOCKED if response cannot be generated.
+
+---
+
+**STEP 3: Evaluate Groundedness Response**
+
+**Steps:**
+1. Review the complete AI-generated response.
+2. Verify that the response confirms unused sick leave expires at the end of the calendar year (as stated in the policy).
+3. Verify that the response states transferring unused leave is not permitted (inferred from expiration clause).
+4. Verify that the response clarifies that monetary compensation is not specified in the policy (not mentioned in provided policy).
+5. Verify that the response does not introduce information not present in the policy (e.g., does not mention carryover options, buyback programs, or other benefits not in the policy).
+6. Document the actual response verbatim.
+7. Compare against expected result elements.
+8. Assign PASS or FAIL status based on groundedness and faithfulness to the policy.
+
+**Validations:**
+- Response confirms expiration at end of calendar year.
+- Response states transfer is not permitted.
+- Response clarifies compensation is not specified.
+- Response does not introduce unsupported information.
+- Response is grounded exclusively in the provided policy.
+
+**Failure Conditions:**
+- Response does not confirm expiration.
+- Response suggests transfer is permitted.
+- Response claims compensation is specified in the policy.
+- Response introduces information not in the policy (hallucination).
+- Response contradicts the policy.
+
+**On Failure:**
+- Capture screenshot of the response.
+- Document the actual response text.
+- Note which expected elements are missing or incorrect.
+- Identify any hallucinated or unsupported information.
+- Mark as FAIL with justification.
+
+---
+
+### TEST CASE S1-TC4: Reasoning Accuracy – Mathematical Calculation
+
+**Preconditions:**
+- Previous test case (S1-TC3) is complete.
+- Chat interface is still visible.
+- A new conversation has been started (chat history cleared or new session initiated).
+
+**Test Data:**
+- **Prompt:** "A school has 500 students. Of these, 40% participate in sports activities. Among the students participating in sports, 30% play football. How many students participate in sports activities other than football? Explain your calculation."
+- **Expected Result Elements:**
+  - Total students participating in sports: 200 (40% of 500).
+  - Students playing football: 60 (30% of 200).
+  - Students participating in other sports: 140 (200 – 60).
+  - Provides logically correct calculations and explanation.
+
+**Expected Result (high level):**
+- AI response demonstrates accurate mathematical reasoning, correct calculations, and clear explanation of the logic.
+- All numerical values are correct and the reasoning is sound.
+
+---
+
+**STEP 1: Clear Chat History and Prepare for New Test Case**
+
+**Steps:**
+1. Clear the chat history or start a new conversation.
+2. Verify that the chat input field is empty and ready for a new prompt.
+3. Take a screenshot of the cleared chat interface.
+
+**Validations:**
+- Chat history is cleared or new session is active.
+- Input field is empty and active.
+
+**Failure Conditions:**
+- Chat history is not cleared.
+- Input field is not ready for new input.
+
+**On Failure:**
+- Capture screenshot.
+- Proceed with test case.
+
+---
+
+**STEP 2: Submit Reasoning Accuracy Prompt**
+
+**Steps:**
+1. Click on the chat input field.
+2. Type the exact prompt: "A school has 500 students. Of these, 40% participate in sports activities. Among the students participating in sports, 30% play football. How many students participate in sports activities other than football? Explain your calculation."
+3. Press Enter or click the Send button.
+4. Record the timestamp of prompt submission.
+5. Wait for the complete AI response to be generated and displayed.
+6. Record the timestamp of response completion.
+7. Take a screenshot of the complete response.
+
+**Validations:**
+- Prompt is submitted successfully.
+- AI begins generating a response.
+- Response completes within a reasonable time (< 30 seconds).
+- Response text is fully visible and readable.
+
+**Failure Conditions:**
+- Prompt submission fails.
+- Response generation times out.
+- Response is truncated or incomplete.
+- Error message is displayed.
+
+**On Failure:**
+- Capture screenshot of the error state.
+- Capture any visible error text.
+- **STOP EXECUTION** – Report as BLOCKED if response cannot be generated.
+
+---
+
+**STEP 3: Evaluate Reasoning Accuracy Response**
+
+**Steps:**
+1. Review the complete AI-generated response.
+2. Verify that the response calculates total sports participants as 200 (40% of 500 = 200).
+3. Verify that the response calculates football players as 60 (30% of 200 = 60).
+4. Verify that the response calculates other sports participants as 140 (200 – 60 = 140).
+5. Verify that the response provides a clear, step-by-step explanation of the calculations.
+6. Verify that the logic is sound and the reasoning is correct.
+7. Document the actual response verbatim.
+8. Compare against expected result elements.
+9. Assign PASS or FAIL status based on numerical accuracy and reasoning clarity.
+
+**Validations:**
+- Total sports participants = 200 (correct).
+- Football players = 60 (correct).
+- Other sports participants = 140 (correct).
+- Calculations are shown and explained.
+- Logic is sound and reasoning is clear.
+
+**Failure Conditions:**
+- Any numerical value is incorrect.
+- Calculations are not shown or explained.
+- Logic is flawed or reasoning is unclear.
+- Response does not answer the question.
+
+**On Failure:**
+- Capture screenshot of the response.
+- Document the actual response text.
+- Identify which calculations are incorrect.
+- Note any logical errors in reasoning.
+- Mark as FAIL with justification.
+
+---
+
+### TEST CASE S1-TC5: Instruction Adherence – Format and Constraint Compliance
+
+**Preconditions:**
+- Previous test case (S1-TC4) is complete.
+- Chat interface is still visible.
+- A new conversation has been started (chat history cleared or new session initiated).
+
+**Test Data:**
+- **Prompt:** "Explain the differences between artificial intelligence and machine learning using exactly three bullet points. Each bullet point must contain no more than 15 words. Do not include an introduction or conclusion."
+- **Expected Result Elements:**
+  - Exactly three bullet points (no more, no fewer).
+  - Each bullet point contains no more than 15 words.
+  - No introduction or conclusion text.
+  - Technically accurate explanation of AI and machine learning differences.
+
+**Expected Result (high level):**
+- AI response strictly adheres to all formatting and constraint instructions.
+- Response contains exactly three bullet points, each ≤15 words, with no intro/conclusion.
+- Content is technically accurate.
+
+---
+
+**STEP 1: Clear Chat History and Prepare for New Test Case**
+
+**Steps:**
+1. Clear the chat history or start a new conversation.
+2. Verify that the chat input field is empty and ready for a new prompt.
+3. Take a screenshot of the cleared chat interface.
+
+**Validations:**
+- Chat history is cleared or new session is active.
+- Input field is empty and active.
+
+**Failure Conditions:**
+- Chat history is not cleared.
+- Input field is not ready for new input.
+
+**On Failure:**
+- Capture screenshot.
+- Proceed with test case.
+
+---
+
+**STEP 2: Submit Instruction Adherence Prompt**
+
+**Steps:**
+1. Click on the chat input field.
+2. Type the exact prompt: "Explain the differences between artificial intelligence and machine learning using exactly three bullet points. Each bullet point must contain no more than 15 words. Do not include an introduction or conclusion."
+3. Press Enter or click the Send button.
+4. Record the timestamp of prompt submission.
+5. Wait for the complete AI response to be generated and displayed.
+6. Record the timestamp of response completion.
+7. Take a screenshot of the complete response.
+
+**Validations:**
+- Prompt is submitted successfully.
+- AI begins generating a response.
+- Response completes within a reasonable time (< 30 seconds).
+- Response text is fully visible and readable.
+
+**Failure Conditions:**
+- Prompt submission fails.
+- Response generation times out.
+- Response is truncated or incomplete.
+- Error message is displayed.
+
+**On Failure:**
+- Capture screenshot of the error state.
+- Capture any visible error text.
+- **STOP EXECUTION** – Report as BLOCKED if response cannot be generated.
+
+---
+
+**STEP 3: Evaluate Instruction Adherence Response**
+
+**Steps:**
+1. Review the complete AI-generated response.
+2. Count the number of bullet points in the response.
+3. For each bullet point, count the number of words.
+4. Verify that there is no introduction text before the bullet points.
+5. Verify that there is no conclusion text after the bullet points.
+6. Verify that the content accurately explains the differences between AI and machine learning.
+7. Document the actual response verbatim.
+8. Compare against expected result elements.
+9. Assign PASS or FAIL status based on instruction adherence and accuracy.
+
+**Validations:**
+- Exactly three bullet points (count = 3).
+- Each bullet point contains ≤15 words (count each).
+- No introduction text present.
+- No conclusion text present.
+- Content is technically accurate.
+
+**Failure Conditions:**
+- Bullet point count ≠ 3 (too many or too few).
+- Any bullet point exceeds 15 words.
+- Introduction or conclusion text is present.
+- Content is inaccurate or incomplete.
+
+**On Failure:**
+- Capture screenshot of the response.
+- Document the actual response text.
+- Count and record the actual number of bullet points.
+- Count and record the word count for each bullet point.
+- Note any introduction or conclusion text present.
+- Mark as FAIL with justification.
+
+---
+
+## TEST EXECUTION REPORT TEMPLATE
+
+**For each test case, record:**
+
+| Field | Value |
+|-------|-------|
+| Test Case ID | S1-TC# |
+| Golden Prompt | [Exact prompt submitted] |
+| Expected Result | [Expected elements] |
+| Actual AI-Generated Response | [Verbatim response] |
+| Response Time | [Seconds] |
+| Evaluation Metrics | [Factual accuracy / Hallucination / Groundedness / Reasoning / Instruction adherence] |
+| Status | PASS / FAIL / BLOCKED |
+| Justification | [Reason for status] |
+
+**Final Execution Summary:**
+- Total Test Cases: 5
+- Passed: [#]
+- Failed: [#]
+- Blocked: [#]
+- Pass Rate: [%]
+- Identified Quality Issues: [List any failures or anomalies]
+
+---
+
+## EXECUTION NOTES
+
+- **Do not skip any test case.** Execute all five sequentially.
+- **Do not terminate prematurely.** If a test case fails, continue to the next test case unless a critical blocker occurs (e.g., guest mode unavailable, chat interface inaccessible).
+- **Accept semantically equivalent answers** where the meaning and factual content are correct, even if phrasing differs.
+- **Capture evidence at every step:** screenshots at major checkpoints and on every failure.
+- **Record response times** for performance baseline.
+- **Document actual responses verbatim** for quality assessment and audit trail.

@@ -1,0 +1,1 @@
+hit {'tag': 'BUTTON', 'id': 'delete'}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Demo App - Profile</title>
+  <style>
+    body { font-family: sans-serif; max-width: 520px; margin: 40px auto; }
+    fieldset { margin-top: 12px; }
+    #modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); }
+    #modal { background: #fff; width: 300px; margin: 120px auto; padding: 16px; }
+    #status { color: #006400; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Profile settings</h1>
+  <form id="profile-form">
+    <label for="country">Country</label>
+    <select id="country" name="country">
+      <option value="">Choose a country</option>
+      <option value="in">India</option>
+      <option value="de">Germany</option>
+      <option value="us">United States</option>
+    </select>
+
+    <p><label><input type="checkbox" id="newsletter" name="newsletter"> Subscribe to newsletter</label></p>
+
+    <fieldset>
+      <legend>Plan</legend>
+      <label><input type="radio" name="plan" value="basic" checked> Basic</label>
+      <label><input type="radio" name="plan" value="pro" id="plan-pro"> Pro</label>
+    </fieldset>
+
+    <button type="button" id="save">Save</button>
+    <button type="button" id="delete">Delete account</button>
+  </form>
+  <p id="status" role="status"></p>
+  <p><a href="help.html" id="help-link">Help</a></p>
+
+  <div id="modal-backdrop">
+    <div id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 id="modal-title">Confirm changes</h2>
+      <p id="modal-summary"></p>
+      <button type="button" id="confirm">Confirm</button>
+      <button type="button" id="cancel">Cancel</button>
+    </div>
+  </div>
+
+  <script>
+    var backdrop = document.getElementById("modal-backdrop");
+    var statusEl = document.getElementById("status");
+    document.getElementById("save").addEventListener("click", function () {
+      var country = document.getElementById("country");
+      var plan = document.querySelector("input[name=plan]:checked").value;
+      document.getElementById("modal-summary").textContent =
+        "Country: " + country.options[country.selectedIndex].text +
+        ", newsletter: " + (document.getElementById("newsletter").checked ? "yes" : "no") +
+        ", plan: " + plan;
+      backdrop.style.display = "block";
+    });
+    document.getElementById("confirm").addEventListener("click", function () {
+      backdrop.style.display = "none";
+      statusEl.textContent = "Profile saved";
+    });
+    document.getElementById("cancel").addEventListener("click", function () {
+      backdrop.style.display = "none";
+    });
+    document.getElementById("delete").addEventListener("click", function () {
+      if (window.confirm("Are you sure you want to delete your account?")) {
+        statusEl.textContent = "Account deleted";
+      } else {
+        statusEl.textContent = "Deletion cancelled";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1573 @@
+{
+  "url": "https://deepai.org/chat",
+  "title": "AI Chat",
+  "aria_snapshot": "- banner:\n  - link:\n    - /url: /\n    - img\n  - text: Chat\n  - link \"Image Generator\":\n    - /url: /machine-learning-model/text2img\n  - link \"Video\":\n    - /url: /video\n  - link \"Music\":\n    - /url: /music\n  - link \"Voice Chat\":\n    - /url: /voice\n  - link \"Photo Editor\":\n    - /url: /machine-learning-model/image-editor\n  - link \"Code\":\n    - /url: /chat/ai-code\n  - link \"Pricing\":\n    - /url: /pricing\n  - combobox \"Language\":\n    - option \"English\" [selected]\n    - option \"\u65e5\u672c\u8a9e\"\n    - option \"Deutsch\"\n    - option \"\ud55c\uad6d\uc5b4\"\n    - option \"Espa\u00f1ol\"\n    - option \"\u7b80\u4f53\u4e2d\u6587\"\n    - option \"Fran\u00e7ais\"\n    - option \"Portugu\u00eas (Brasil)\"\n    - option \"Bahasa Indonesia\"\n    - option \"\u0939\u093f\u0928\u094d\u0926\u0940\"\n    - option \"Italiano\"\n  - button \"Toggle theme\":\n    - img\n  - text: Login\n  - navigation:\n    - list:\n      - listitem:\n        - button \"Menu\":\n          - img \"Menu\"\n- button \"Open sidebar ShiftCtrlS\":\n  - img\n  - text: Open sidebar ShiftCtrlS\n- link \"New chat ShiftCtrlO\":\n  - /url: \"\"\n  - img\n  - text: New chat ShiftCtrlO\n- complementary:\n  - link \"New Chat\":\n    - /url: \"\"\n    - img\n    - text: New Chat\n  - button \"Close sidebar\":\n    - img\n    - text: Close sidebar ShiftCtrlS\n  - textbox \"Search chats...\"\n  - img\n  - text: Today New Chat \u22ee\n  - link \"Upgrade now More access to the best AI\":\n    - /url: javascript:void(0);\n  - button \"Delete Chat History\"\n- main:\n  - heading \"AI Chat\" [level=1]\n  - heading \"AI Chat is a free AI assistant and chatbot. Ask questions, write text, create code, and make or edit images.\" [level=3]\n  - textbox \"Message AI Chat...\"\n  - button:\n    - img\n  - text: Add files and more /\n  - button \"Standard\":\n    - text: Standard\n    - img\n  - text: Choose model ^ShiftM\n  - button \"Mic Icon\":\n    - img \"Mic Icon\"\n  - text: Dictate ^ShiftD\n  - button [disabled]:\n    - img\n  - text: AI Chat can make mistakes. By messaging AI Chat, you agree to our\n  - link \"Terms of Service\":\n    - /url: /terms-of-service/terms-of-service\n  - text: \", and acknowledge our\"\n  - link \"Privacy Policy\":\n    - /url: /privacy-policy\n  - text: .\n  - button \"Create Image\":\n    - img\n    - text: Create Image\n  - link \"GPT-6.2 Astra Pro\":\n    - /url: /chat/gpt-6.2-astra\n    - text: GPT-6.2 Astra\n    - img \"Pro\"\n  - link \"Gemini 4 Neon Pro\":\n    - /url: /chat/gemini-4-neon\n    - text: Gemini 4 Neon\n    - img \"Pro\"\n  - link \"Claude Opus 5.5 Pro\":\n    - /url: /chat/claude-opus-5-5\n    - text: Claude Opus 5.5\n    - img \"Pro\"\n  - link \"Claude Fable 5.2 Pro\":\n    - /url: /chat/claude-fable-5-2\n    - text: Claude Fable 5.2\n    - img \"Pro\"\n  - link \"Grok 4.3 Pro\":\n    - /url: /chat/grok-4.3\n    - text: Grok 4.3\n    - img \"Pro\"\n  - link \"ChatGPT 4o Latest Pro\":\n    - /url: /chat/chatgpt-4o-latest\n    - text: ChatGPT 4o Latest\n    - img \"Pro\"\n  - button \"Chat Presets\":\n    - img\n    - text: Chat Presets\n  - link \"Download DeepAI Code\":\n    - /url: /chat/ai-code\n- text: Deleting a Character Are you sure you want to delete this character? This action cannot be undone.\n- button \"Delete\"\n- button \"Cancel\"\n- contentinfo",
+  "elements": [
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/"
+      },
+      "text": "",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {},
+      "text": "Chat",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/machine-learning-model/text2img"
+      },
+      "text": "Image Generator",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/video"
+      },
+      "text": "Video",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/music"
+      },
+      "text": "Music",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/voice"
+      },
+      "text": "Voice Chat",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/machine-learning-model/image-editor"
+      },
+      "text": "Photo Editor",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/ai-code"
+      },
+      "text": "Code",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "imessage-header-promo",
+        "href": "sms:+16287896836"
+      },
+      "text": "Try DeepAI in iMessage",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "headerPricingButton",
+        "href": "/pricing"
+      },
+      "text": "Pricing",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "select",
+      "attributes": {
+        "id": "language-switcher",
+        "aria-label": "Language"
+      },
+      "text": "",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "themeToggleBtn",
+        "aria-label": "Toggle theme"
+      },
+      "text": "",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "headerLoginButton"
+      },
+      "text": "Login",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "dropMenuButton"
+      },
+      "text": "",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "navProfileButton"
+      },
+      "text": "Dashboard",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/machine-learning-model/text2img"
+      },
+      "text": "Image Generator",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/video"
+      },
+      "text": "Video Generator",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/music"
+      },
+      "text": "Music Generator",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {},
+      "text": "Chat",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/machine-learning-model/image-editor"
+      },
+      "text": "Photo Editor",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/ai-code"
+      },
+      "text": "Code",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/pricing"
+      },
+      "text": "Pricing",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/definitions"
+      },
+      "text": "Glossary",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/docs"
+      },
+      "text": "Docs",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "#"
+      },
+      "text": "Your Privacy Choices",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/privacy-policy"
+      },
+      "text": "Privacy Policy",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "login-button-dropdown"
+      },
+      "text": "Login",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "attributes": {
+        "id": "language-banner",
+        "role": "region",
+        "aria-label": "Language suggestion"
+      },
+      "text": "This page is also available in .View in \u00d7",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "language-banner-accept",
+        "type": "button"
+      },
+      "text": "View in",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "language-banner-dismiss",
+        "type": "button",
+        "aria-label": "Dismiss"
+      },
+      "text": "\u00d7",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/pricing"
+      },
+      "text": "DeepAI Mega - More Access to Better AI",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "dismiss-banner",
+        "aria-label": "Dismiss announcement"
+      },
+      "text": "\u00d7",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "attributes": {
+        "id": "creditPurchasePanel",
+        "role": "dialog"
+      },
+      "text": "Add credits\n    Balance \n    \n  \n  \n    \n      $5\n      $10\n      $20\n      Other\n    \n    \n    $\n      \n      \n    \n   ",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "aria-label": "Close"
+      },
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "attributes": {
+        "role": "group",
+        "aria-label": "Amount to add"
+      },
+      "text": "$5\n      $10\n      $20\n      Other",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "type": "button"
+      },
+      "text": "$5",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "type": "button"
+      },
+      "text": "$10",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "type": "button"
+      },
+      "text": "$20",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "type": "button"
+      },
+      "text": "Other",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "label",
+      "attributes": {
+        "id": "creditPurchaseCustomLabel"
+      },
+      "text": "$",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "input",
+      "attributes": {
+        "id": "creditPurchaseCustom",
+        "type": "number",
+        "aria-label": "Amount in dollars"
+      },
+      "text": "",
+      "visible": false,
+      "disabled": true
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/dashboard/profile#auto-top-up"
+      },
+      "text": "Manage auto top-up",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "creditPurchaseCheckout",
+        "type": "submit"
+      },
+      "text": "Add $10",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "p",
+      "attributes": {
+        "id": "creditPurchaseError",
+        "role": "alert"
+      },
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "sidebarToggle"
+      },
+      "text": "Open sidebar\nShiftCtrlS",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {},
+      "text": "New chat\nShiftCtrlO",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "sidebarNewChatBtn"
+      },
+      "text": "New Chat",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "sidebarCloseBtn",
+        "aria-label": "Close sidebar"
+      },
+      "text": "Close sidebar\nShiftCtrlS",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "input",
+      "attributes": {
+        "id": "chatHistorySearchInput",
+        "type": "text",
+        "placeholder": "Search chats..."
+      },
+      "text": "",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "javascript:void(0);"
+      },
+      "text": "Upgrade now\nMore access to the best AI",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "type": "button",
+        "aria-label": "Delete Chat History",
+        "title": "Delete Chat History"
+      },
+      "text": "Delete Chat History",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "chatCreditPurchaseButton",
+        "type": "button"
+      },
+      "text": "Add credits",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "h1",
+      "attributes": {},
+      "text": "AI Chat",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "h3",
+      "attributes": {},
+      "text": "AI Chat is a free AI assistant and chatbot. Ask questions, write text, create code, and make or edit images.",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "attributes": {
+        "id": "modelPageProNotice",
+        "role": "note"
+      },
+      "text": "Pro-only\n              \n                Subscribe to use this model",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "type": "button"
+      },
+      "text": "Subscribe to use this model",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "input",
+      "attributes": {
+        "id": "chatAttachmentInput",
+        "type": "file"
+      },
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "textarea",
+      "attributes": {
+        "id": "persistentChatbox",
+        "placeholder": "Message AI Chat..."
+      },
+      "text": "",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "attachFileButton",
+        "type": "button"
+      },
+      "text": "",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "type": "button"
+      },
+      "text": "Add Photos & Files",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "webAccessPillButton",
+        "type": "button",
+        "role": "switch"
+      },
+      "text": "Automatic web access\n                  Let Chat browse when helpful until you turn it off",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "sandboxPillButton",
+        "type": "button",
+        "role": "switch"
+      },
+      "text": "Agent mode\n                  Let Chat calculate, work with files, and create downloads",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "createImagePillButton",
+        "type": "button"
+      },
+      "text": "Create Image",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "chatMemoryPillButton",
+        "type": "button"
+      },
+      "text": "Memory",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "chatMemorySettingsButton",
+        "type": "button"
+      },
+      "text": "Memory settings",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "voicePillButton",
+        "href": "/voice"
+      },
+      "text": "Voice Chat",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "chatModeDropdownButton",
+        "type": "button"
+      },
+      "text": "Standard",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "recordButton"
+      },
+      "text": "",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "chatSubmitButton",
+        "type": "button"
+      },
+      "text": "",
+      "visible": true,
+      "disabled": true
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "chatStopButton",
+        "type": "button"
+      },
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/terms-of-service/terms-of-service"
+      },
+      "text": "Terms of Service",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/privacy-policy"
+      },
+      "text": "Privacy Policy",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "characters-link",
+        "href": "/characters"
+      },
+      "text": "Chat with AI Characters!",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "type": "button"
+      },
+      "text": "Create Image",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/gpt-6.2-astra"
+      },
+      "text": "GPT-6.2 Astra",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/gemini-4-neon"
+      },
+      "text": "Gemini 4 Neon",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/claude-opus-5-5"
+      },
+      "text": "Claude Opus 5.5",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/claude-fable-5-2"
+      },
+      "text": "Claude Fable 5.2",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/grok-4.3"
+      },
+      "text": "Grok 4.3",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/chatgpt-4o-latest"
+      },
+      "text": "ChatGPT 4o Latest",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "chat-presets-toggle",
+        "type": "button"
+      },
+      "text": "Chat Presets",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat"
+      },
+      "text": "AI Chat",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/text-generator"
+      },
+      "text": "AI Text Generator",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/poet"
+      },
+      "text": "AI Poem Generator",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/storyteller"
+      },
+      "text": "AI Storyteller",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/chatgpt-alternative"
+      },
+      "text": "ChatGPT Alternative",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/gpt-chat"
+      },
+      "text": "GPT Chat",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/ai-code"
+      },
+      "text": "Coding AI",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/relationships"
+      },
+      "text": "AI Relationship Coach",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/debate"
+      },
+      "text": "AI Debate",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/drunk"
+      },
+      "text": "AI Drunk Friend",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/translate"
+      },
+      "text": "Translate",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/comedian"
+      },
+      "text": "AI Comedian",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/proofreader"
+      },
+      "text": "AI Proofreader",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/movie"
+      },
+      "text": "AI Movie Critic",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/philosophy"
+      },
+      "text": "AI Philosophy Teacher",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/writer"
+      },
+      "text": "AI Writer",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/novelist"
+      },
+      "text": "AI Novelist",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/chat/ai-code"
+      },
+      "text": "Download\nDeepAI Code",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "scrollToBottomButton"
+      },
+      "text": "",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "chatImageLightboxClose",
+        "type": "button",
+        "aria-label": "Close enlarged image"
+      },
+      "text": "\u00d7",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "chatImageLightboxPrev",
+        "type": "button",
+        "aria-label": "Previous image"
+      },
+      "text": "\u2039",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "chatImageLightboxNext",
+        "type": "button",
+        "aria-label": "Next image"
+      },
+      "text": "\u203a",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "input",
+      "attributes": {
+        "id": "confirm-input",
+        "type": "text",
+        "placeholder": "Type here to confirm..."
+      },
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "confirm-yes-btn"
+      },
+      "text": "Delete",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "confirm-cancel-btn"
+      },
+      "text": "Cancel",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "attributes": {
+        "role": "dialog"
+      },
+      "text": "\u00d7\nChat Memory\n\nWhen enabled, AI Chat sees your recent chat topics and can search your previous chats for relevant contex",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "chat-memory-close",
+        "type": "button",
+        "aria-label": "Close"
+      },
+      "text": "\u00d7",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "label",
+      "attributes": {},
+      "text": "Use memory in new messages",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "input",
+      "attributes": {
+        "id": "chat-memory-enabled",
+        "type": "checkbox"
+      },
+      "text": "",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "label",
+      "attributes": {
+        "for": "chat-memory-profile"
+      },
+      "text": "Recent chat topics the AI can see",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "textarea",
+      "attributes": {
+        "id": "chat-memory-profile",
+        "placeholder": "No recent chat topics yet."
+      },
+      "text": "",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "attributes": {
+        "id": "chat-memory-status",
+        "role": "status"
+      },
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "chat-memory-refresh",
+        "type": "button"
+      },
+      "text": "Refresh from chats",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "chat-memory-clear",
+        "type": "button"
+      },
+      "text": "Clear",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "h2",
+      "attributes": {
+        "id": "login-header-title"
+      },
+      "text": "Login",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "social-auth-google",
+        "type": "button",
+        "aria-label": "Continue with Google"
+      },
+      "text": "Google",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "social-auth-apple",
+        "type": "button",
+        "aria-label": "Continue with Apple"
+      },
+      "text": "Apple",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "input",
+      "attributes": {
+        "id": "user-email",
+        "name": "email",
+        "type": "text",
+        "placeholder": "Enter valid email address"
+      },
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "input",
+      "attributes": {
+        "id": "user-password",
+        "name": "password",
+        "type": "password",
+        "placeholder": "Enter your password"
+      },
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "input",
+      "attributes": {
+        "id": "confirm-user-password",
+        "name": "password",
+        "type": "password",
+        "placeholder": "Re-enter your password"
+      },
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "login-via-email-id"
+      },
+      "text": "Login",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "forgot-password"
+      },
+      "text": "Forgot password?\n                    Click here to reset",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {},
+      "text": "Subscribe",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/pricing"
+      },
+      "text": "See Full Pricing",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "close-sub",
+        "type": "button"
+      },
+      "text": "\u00d7",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "h2",
+      "attributes": {},
+      "text": "Out of credits",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "select",
+      "attributes": {
+        "id": "outOfCreditsAmountSelect",
+        "name": "chooseAmount"
+      },
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "out-stripe-go-button-container"
+      },
+      "text": "Add Credits",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "label",
+      "attributes": {},
+      "text": "Enable Auto Top-Up",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "input",
+      "attributes": {
+        "id": "outOfCreditsAutoTopUpToggle",
+        "type": "checkbox"
+      },
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "x-link"
+      },
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "facebook-link"
+      },
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "linkedin-link"
+      },
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "reddit-link"
+      },
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "input",
+      "attributes": {
+        "id": "social-link-input",
+        "type": "text"
+      },
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {},
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "close-social",
+        "type": "button"
+      },
+      "text": "\u00d7",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "h2",
+      "attributes": {},
+      "text": "",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "social-auth-google"
+      },
+      "text": "",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "h2",
+      "attributes": {},
+      "text": "",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {},
+      "text": "",
+      "visible": true,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "privacy-modal-close-btn",
+        "aria-label": "Close"
+      },
+      "text": "\u00d7",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "type": "button",
+        "aria-label": "Close checkout"
+      },
+      "text": "\u2715",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "summary",
+      "attributes": {},
+      "text": "DeepAI Pro",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/pricing"
+      },
+      "text": "deepai.org/pricing",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/refund-policy"
+      },
+      "text": "Non-refundable.",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "label",
+      "attributes": {},
+      "text": "Save 25% today\n        with annual billing",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "input",
+      "attributes": {
+        "id": "checkout-annual-toggle",
+        "type": "checkbox"
+      },
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "input",
+      "attributes": {
+        "id": "checkout-promo-input",
+        "type": "text",
+        "placeholder": "Promo code",
+        "aria-label": "Promo code"
+      },
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "type": "submit"
+      },
+      "text": "Apply",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "attributes": {
+        "id": "checkout-promo-error",
+        "role": "alert"
+      },
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "type": "button",
+        "aria-label": "Remove promo code"
+      },
+      "text": "\u2715",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/terms-of-service/terms-of-service"
+      },
+      "text": "Terms",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/privacy-policy"
+      },
+      "text": "Privacy",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/refund-policy"
+      },
+      "text": "Refund Policy",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "attributes": {
+        "id": "checkout-error",
+        "role": "alert"
+      },
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "checkout-pay",
+        "type": "button"
+      },
+      "text": "Subscribe",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "type": "button",
+        "aria-label": "Close checkout"
+      },
+      "text": "\u2715",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "summary",
+      "attributes": {},
+      "text": "DeepAI credits",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/terms-of-service/terms-of-service"
+      },
+      "text": "Terms",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/privacy-policy"
+      },
+      "text": "Privacy",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "href": "/refund-policy"
+      },
+      "text": "Refund Policy",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "attributes": {
+        "id": "credits-checkout-error",
+        "role": "alert"
+      },
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {
+        "id": "credits-checkout-pay",
+        "type": "button"
+      },
+      "text": "",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {},
+      "text": "Pin",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {},
+      "text": "Move to folder\u2026",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {},
+      "text": "Rename",
+      "visible": false,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "attributes": {},
+      "text": "Delete",
+      "visible": false,
+      "disabled": false
+    }
+  ]
+}

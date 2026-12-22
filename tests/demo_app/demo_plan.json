@@ -1,0 +1,41 @@
+{
+  "plan_id": "DEMO-SELFTEST",
+  "name": "Engine self-test against the local demo app",
+  "base_url": "http://127.0.0.1:8765",
+  "test_data": {
+    "username": "alice",
+    "password": "${DEMO_PASSWORD}",
+    "country": "Germany"
+  },
+  "test_cases": [
+    {
+      "id": "TC-DEMO-001",
+      "title": "User signs in, updates the profile, deletes the account and opens help",
+      "tags": ["selftest"],
+      "preconditions": ["Demo app is running (python -m tests.demo_app.server)"],
+      "expected_results": ["The Help center page is displayed"],
+      "steps": [
+        {"id": "S1", "action": "navigate", "description": "Open the sign-in page", "value": "/login.html"},
+        {"id": "S2", "action": "fill", "description": "Enter the username", "target": "Username field", "value": "{{username}}"},
+        {"id": "S3", "action": "fill", "description": "Enter the password", "target": "Password field", "value": "{{password}}"},
+        {"id": "S4", "action": "click", "description": "Click the Sign in button", "target": "Sign in button",
+         "expected_result": "The Profile settings page is displayed"},
+        {"id": "S5", "action": "select", "description": "Select the country", "target": "Country dropdown", "value": "{{country}}",
+         "expected_result": "Germany is selected"},
+        {"id": "S6", "action": "click", "description": "Tick the newsletter checkbox", "target": "Subscribe to newsletter checkbox",
+         "expected_result": "The checkbox is checked"},
+        {"id": "S7", "action": "click", "description": "Choose the Pro plan", "target": "Pro radio button",
+         "expected_result": "Pro is selected and Basic is not"},
+        {"id": "S8", "action": "click", "description": "Click the Save button", "target": "Save button",
+         "expected_result": "A Confirm changes dialog shows the chosen country, newsletter and plan"},
+        {"id": "S9", "action": "click", "description": "Confirm the changes in the dialog", "target": "Confirm button in the dialog",
+         "expected_result": "The dialog closes and 'Profile saved' is shown"},
+        {"id": "S10", "action": "click", "description": "Click Delete account and accept the browser confirmation",
+         "target": "Delete account button", "expected_result": "'Account deleted' is shown"},
+        {"id": "S11", "action": "click", "description": "Open the Help link", "target": "Help link",
+         "expected_result": "The Help center page is displayed"},
+        {"id": "S12", "action": "assert_text", "description": "Check the Help center heading text", "value": "Help center"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Demo App - Sign in</title>
+  <style>
+    body { font-family: sans-serif; max-width: 420px; margin: 40px auto; }
+    label { display: block; margin-top: 12px; }
+    input { width: 100%; padding: 6px; }
+    #error { color: #b00020; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Sign in</h1>
+  <form id="login-form">
+    <label for="username">Username</label>
+    <input id="username" name="username" autocomplete="off" placeholder="Enter username">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" placeholder="Enter password">
+    <button id="sign-in" type="submit" data-testid="sign-in">Sign in</button>
+  </form>
+  <p id="error" role="alert"></p>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var user = document.getElementById("username").value;
+      var pass = document.getElementById("password").value;
+      if (user === "alice" && pass === "Secr3t!pass") {
+        setTimeout(function () { window.location.href = "profile.html"; }, 300);
+      } else {
+        document.getElementById("error").textContent = "Invalid username or password";
+      }
+    });
+  </script>
+</body>
+</html>

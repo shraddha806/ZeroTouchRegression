@@ -1,0 +1,4 @@
+page {'url': 'http://127.0.0.1:8765/profile.html', 'title': 'Demo App - Profile', 'w': 1366, 'h': 768, 'sx': 0, 'sy': 0, 'pw': 1366, 'ph': 768}
+save [('button', 'Save', 34, [{'name': 'invalid', 'value': {'type': 'token', 'value': 'false'}}, {'name': 'focusable', 'value': {'type': 'booleanOrUndefined', 'value': True}}])]
+button [{'outer': '<button type="button" id="save">Save</button>', 'disabled': False}]
+chosen {'country': 'Germany', 'newsletter': True, 'plan': 'pro'}

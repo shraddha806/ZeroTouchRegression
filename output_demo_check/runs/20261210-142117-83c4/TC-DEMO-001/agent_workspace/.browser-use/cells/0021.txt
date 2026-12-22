@@ -1,0 +1,9 @@
+hit {'tag': 'A', 'id': 'help-link'}
+page {'url': 'http://127.0.0.1:8765/help.html', 'title': 'Demo App - Help', 'w': 1366, 'h': 768, 'sx': 0, 'sy': 0, 'pw': 1366, 'ph': 768}
+tabs [{'targetId': 'B89DAC306383D338A363CFD75F1B9C37', 'target_id': 'B89DAC306383D338A363CFD75F1B9C37', 'owner': 'you', 'title': 'Demo App - Help', 'url': 'http://127.0.0.1:8765/help.html'}]
+headings [{'tag': 'H1', 'text': 'Help center', 'outer': '<h1>Help center</h1>', 'visible': True}]
+body Help center
+
+Contact support at support@example.test.
+
+Back to profile

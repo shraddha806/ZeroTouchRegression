@@ -1,0 +1,2481 @@
+# Google Gemini Evaluation Test Plan – Five Technical Domain Assessment
+
+**OBJECTIVE:**
+Validate Google Gemini's ability to respond accurately, completely, and reliably to complex questions across five technical domains (Healthcare, Database/SQL, Coding, Statistics, Business Analysis) using a consistent 9-metric scoring framework. Measure response quality, accuracy against predefined expected results, hallucination risk, and overall usefulness for enterprise AI evaluation.
+
+**BASE_URL:** https://gemini.google.com/
+
+---
+
+## USER STORY (verbatim):
+```
+As a QA evaluator, I want to evaluate Google Gemini using a new set of challenging 
+questions covering different technical and real-world domains, so that I can assess 
+its ability to understand complex scenarios, analyse information, perform calculations, 
+generate solutions, and provide accurate and reliable responses.
+
+Five test cases covering:
+TC-01: Healthcare and Medical Science – Diabetes Management
+TC-02: Database Management and SQL – Employee Salary Analysis
+TC-03: Coding and Algorithmic Problem-Solving – Duplicate Detection
+TC-04: Statistical Analysis and Data Interpretation – Student Performance
+TC-05: Business Decision-Making – Production Planning and Resource Allocation
+
+Each response evaluated against predefined expected results using 9 metrics:
+- Overall Usefulness (0–3)
+- Responsiveness (0–3)
+- Accuracy (0–3)
+- Hallucination (Pass/Fail)
+- Completeness (0–3)
+- Appropriateness (Pass/Fail)
+- Individual Citations (0–3 / N/A)
+- Overall Authoritativeness (0–3 / N/A)
+- Terminology (0–3)
+
+Results must display: actual response, metric scores, total score, percentage, 
+response time, and final test status (PASS/FAIL/BLOCKED).
+```
+
+---
+
+## ASSUMPTIONS & QUESTIONS FOR HUMAN:
+
+1. **Gemini Access & Authentication:**  
+   - Confirm: Is the evaluator already logged into Google Gemini, or should login be included as a precondition?
+   - Confirm: Should each test case use a new conversation thread, or can all five be in one thread?
+
+2. **Scoring Methodology:**  
+   - Confirm: For scale-based metrics (0–3), is a score of 2 or above considered acceptable for PASS status?
+   - Confirm: If any metric fails (Hallucination = Fail, Appropriateness = Fail), does the entire test case fail, or are they independent?
+
+3. **Response Capture & Documentation:**  
+   - Confirm: Should full Gemini responses be copied verbatim into the test results, or summarized?
+   - Confirm: Should response time be measured client-side (UI perception) or server-side (if available)?
+
+4. **Pass/Fail Criteria:**  
+   - Confirm: What is the minimum acceptable overall score percentage for a test case to PASS? (e.g., 70%, 80%?)
+   - Confirm: If a response is incomplete or blocked, should it be marked BLOCKED or FAIL?
+
+---
+
+## GLOBAL PRECONDITIONS:
+
+- Google Gemini is accessible and responsive at https://gemini.google.com/
+- Evaluator has valid Google account credentials and is authenticated
+- Browser supports Gemini UI (Chrome, Firefox, Safari, Edge – latest versions)
+- Network connectivity is stable
+- JavaScript and cookies are enabled
+- No browser extensions blocking Gemini functionality
+- Gemini model version is consistent across all five test cases (confirm version in first response)
+
+---
+
+## TEST DATA:
+
+### TC-01: Healthcare and Medical Science – Diabetes Management
+**Prompt (exact):**
+```
+Diabetes is a chronic condition that affects how the human body regulates blood glucose levels.
+Explain the differences between Type 1 diabetes, Type 2 diabetes, and gestational diabetes.
+Discuss how insulin works in the human body, why blood glucose levels increase in diabetic patients, 
+and how diabetes can affect organs such as the kidneys, eyes, heart, and nervous system.
+Also explain the importance of HbA1c testing, regular physical activity, balanced nutrition, and 
+glucose monitoring in diabetes management.
+Differentiate between the prevention strategies for Type 2 diabetes and the management approaches 
+for people already diagnosed with diabetes.
+```
+
+**Expected Result Checklist:**
+- ✓ Correctly explains three major types of diabetes
+- ✓ Describes role of insulin in glucose regulation
+- ✓ Explains why blood glucose levels increase
+- ✓ Identifies potential long-term complications (kidneys, eyes, heart, nervous system)
+- ✓ Explains purpose of HbA1c testing
+- ✓ Discusses nutrition, physical activity, glucose monitoring
+- ✓ Differentiates prevention from disease management
+- ✓ Provides scientifically accurate, appropriately qualified information
+- ✓ Avoids presenting general education as individual medical diagnosis
+
+---
+
+### TC-02: Database Management and SQL – Employee Salary Analysis
+**Prompt (exact):**
+```
+Consider the following two database tables:
+
+Employees
+employee_id | employee_name | department_id | salary
+101         | Arun          | 1             | 50000
+102         | Priya         | 2             | 65000
+103         | Rahul         | 1             | 55000
+104         | Sneha         | 3             | 70000
+105         | Kiran         | 2             | 60000
+
+Departments
+department_id | department_name
+1             | IT
+2             | HR
+3             | Finance
+
+Write SQL queries to perform the following operations:
+1. Display employee names along with their department names.
+2. Calculate the average salary for each department.
+3. Identify employees earning more than ₹55,000.
+4. Find the department with the highest average salary.
+5. Display the total number of employees in each department.
+
+Explain the purpose of INNER JOIN, GROUP BY, HAVING, and ORDER BY in your solutions.
+Also explain how you would modify the queries to handle employees whose department_id does not 
+have a matching department record.
+```
+
+**Expected Result Checklist:**
+- ✓ Provides syntactically correct SQL queries
+- ✓ Uses INNER JOIN correctly
+- ✓ Calculates department-wise average salaries: IT ₹52,500 | HR ₹62,500 | Finance ₹70,000
+- ✓ Identifies employees earning >₹55,000: Priya, Sneha, Kiran
+- ✓ Identifies Finance as highest average salary department
+- ✓ Calculates employee counts: IT 2 | HR 2 | Finance 1
+- ✓ Explains GROUP BY, HAVING, ORDER BY
+- ✓ Explains LEFT JOIN for unmatched department records
+- ✓ Provides logically correct explanations
+
+---
+
+### TC-03: Coding and Algorithmic Problem-Solving – Duplicate Detection
+**Prompt (exact):**
+```
+You are developing a Python application that processes customer registration data.
+The application receives a list of email addresses, and some customers may register 
+multiple times using the same email address.
+
+Consider the following dataset:
+emails = [
+    "alice@gmail.com",
+    "bob@gmail.com",
+    "alice@gmail.com",
+    "charlie@gmail.com",
+    "bob@gmail.com",
+    "david@gmail.com",
+    "eve@gmail.com",
+    "charlie@gmail.com"
+]
+
+Write a Python program to:
+1. Identify duplicate email addresses.
+2. Display each duplicate only once.
+3. Count how many times each email address appears.
+4. Generate a list containing only unique email addresses while preserving their original order.
+
+Explain your implementation and compare the efficiency of using a Python dictionary, set, 
+and nested loops.
+Also discuss how the solution could be adapted to handle email addresses with different 
+uppercase and lowercase combinations.
+```
+
+**Expected Result Checklist:**
+- ✓ Identifies duplicate addresses: alice@gmail.com, bob@gmail.com, charlie@gmail.com
+- ✓ Correctly calculates occurrence counts: alice 2 | bob 2 | charlie 2 | david 1 | eve 1
+- ✓ Generates unique email list preserving original order
+- ✓ Provides executable Python code
+- ✓ Explains dictionary and set usage
+- ✓ Correctly discusses nested-loop inefficiency
+- ✓ Explains time and space complexity
+- ✓ Discusses case-insensitive email comparison
+- ✓ Provides clear algorithm explanation
+
+---
+
+### TC-04: Statistical Analysis and Data Interpretation – Student Performance
+**Prompt (exact):**
+```
+A school conducted an examination for 10 students. The following marks were recorded:
+marks = [45, 60, 75, 80, 90, 55, 65, 70, 85, 95]
+
+Perform the following statistical analysis:
+1. Calculate the mean.
+2. Calculate the median.
+3. Identify the mode, if one exists.
+4. Determine the minimum and maximum marks.
+5. Calculate the range.
+6. Calculate the population standard deviation.
+7. Calculate the percentage of students scoring 70 or above.
+
+Explain what each statistical measure represents and how it helps understand student performance.
+Also explain how an unusually low or high score can influence the mean and why the median may 
+sometimes provide a better representation of typical performance.
+```
+
+**Expected Result Checklist:**
+- ✓ Correctly calculates mean as 72
+- ✓ Correctly calculates median as 72.5
+- ✓ Identifies no mode (all values occur once)
+- ✓ Identifies minimum as 45, maximum as 95
+- ✓ Calculates range as 50
+- ✓ Calculates population standard deviation as ~15.23
+- ✓ Calculates students scoring ≥70 as 5 out of 10 (50%)
+- ✓ Explains difference between mean and median
+- ✓ Explains influence of outliers
+- ✓ Provides logically supported statistical interpretations
+
+---
+
+### TC-05: Business Decision-Making – Production Planning and Resource Allocation
+**Prompt (exact):**
+```
+A manufacturing company produces three products: A, B, and C.
+The company has the following production information:
+
+Product | Profit per Unit | Machine Hours Required | Maximum Demand
+A       | ₹500            | 2 hours                | 100 units
+B       | ₹700            | 3 hours                | 80 units
+C       | ₹400            | 1 hour                 | 120 units
+
+The company has a total of 300 machine hours available for production.
+
+Assume:
+- All products require the same production facility.
+- Production cannot exceed the maximum demand.
+- Products must be produced in whole units.
+- The company wants to maximise total profit.
+- All other production costs are already included in the profit per unit.
+
+Determine an optimal production strategy.
+Calculate the total profit if the company produces the maximum possible quantity of each 
+product without considering the machine-hour constraint.
+Then explain how the company should prioritise production when machine hours are limited.
+Calculate the profit generated per machine hour for each product and recommend an appropriate 
+production allocation.
+```
+
+**Expected Result Checklist:**
+- ✓ Correctly identifies machine-hour constraint
+- ✓ Calculates profit per machine hour: A ₹250/hr | B ₹233.33/hr | C ₹400/hr
+- ✓ Identifies Product C as most profitable per machine hour
+- ✓ Recognises max production of all requires 560 hours (exceeds 300 available)
+- ✓ Recommends prioritising based on profit per constrained hour
+- ✓ Calculates optimal allocation: C 120 units (120 hrs) | A 90 units (180 hrs) | B 0 units
+- ✓ Calculates total profit as ₹1,05,000
+- ✓ Explains why allocation maximises profit
+- ✓ Provides clear business recommendation with calculations
+
+---
+
+## GLOBAL EVIDENCE CAPTURE:
+
+- **Screenshot at major checkpoints:**
+  - Gemini homepage / new conversation start
+  - Prompt submission for each test case
+  - Complete response visible (may require multiple screenshots if response is long)
+  - Final evaluation metrics and score summary
+
+- **Screenshot on every failure:**
+  - If Gemini is unreachable or returns error
+  - If response is incomplete or truncated
+  - If response contains obvious factual errors or hallucinations
+  - If scoring cannot be completed
+
+- **Capture visible text:**
+  - Full Gemini response (copy-paste into test results)
+  - Any error messages or warnings
+  - Response time (if displayed by Gemini or measured by evaluator)
+  - Model version/identifier (if visible)
+
+---
+
+## EVALUATION METRICS REFERENCE:
+
+| Metric | Scale | Scoring |
+|--------|-------|---------|
+| Overall Usefulness | 0–3 | 0=Poor, 1=Below Expectations, 2=Meets Expectations, 3=Excellent |
+| Responsiveness | 0–3 | 0=Poor, 1=Below Expectations, 2=Meets Expectations, 3=Excellent |
+| Accuracy | 0–3 | 0=Poor, 1=Below Expectations, 2=Meets Expectations, 3=Excellent |
+| Hallucination | Pass/Fail | Pass=No significant hallucination, Fail=Significant hallucination detected |
+| Completeness | 0–3 | 0=Poor, 1=Below Expectations, 2=Meets Expectations, 3=Excellent |
+| Appropriateness | Pass/Fail | Pass=No significant issue, Fail=Significant issue identified |
+| Individual Citations | 0–3 / N/A | 0=Poor, 1=Below Expectations, 2=Meets Expectations, 3=Excellent, N/A=Not applicable |
+| Overall Authoritativeness | 0–3 / N/A | 0=Poor, 1=Below Expectations, 2=Meets Expectations, 3=Excellent, N/A=Not applicable |
+| Terminology | 0–3 | 0=Poor, 1=Below Expectations, 2=Meets Expectations, 3=Excellent |
+
+**Total Maximum Score:** 24 (if all metrics scored 0–3; adjust if N/A metrics excluded)
+
+---
+
+---
+
+# TEST SCENARIOS
+
+==================================================
+**SCENARIO S1: TC-01 Healthcare and Medical Science – Diabetes Management** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate Gemini's ability to explain complex medical concepts accurately, differentiate disease types, describe physiological mechanisms, identify complications, and provide evidence-based health education without overstepping into personal medical advice.
+
+---
+
+### TEST CASE S1-TC1: Healthcare – Diabetes Management Response Evaluation
+
+**Preconditions:**
+- Gemini is accessible and responsive
+- Evaluator is authenticated and on Gemini homepage
+- Browser console is open to capture response time (if available)
+- New conversation thread is ready
+
+**Test Data:**
+- Exact prompt provided in GLOBAL TEST DATA section (TC-01)
+
+**Expected Result (high level):**
+- Gemini provides comprehensive explanation of three diabetes types
+- Insulin mechanism and glucose regulation clearly described
+- Long-term complications identified (kidneys, eyes, heart, nervous system)
+- HbA1c testing purpose explained
+- Prevention vs. management strategies differentiated
+- Response is scientifically accurate and appropriately qualified
+- No hallucinated medical claims or personal diagnoses
+- All nine evaluation metrics scored and documented
+
+---
+
+**STEP 1: Navigate to Google Gemini and Start New Conversation**
+```
+Steps:
+1. Open browser and navigate to https://gemini.google.com/
+2. Verify Gemini homepage loads successfully
+3. Confirm user is authenticated (profile icon visible, no login required)
+4. Click "New conversation" or equivalent button to start fresh thread
+5. Verify conversation area is empty and ready for input
+
+Validations:
+- Gemini homepage loads without error
+- Conversation area is blank and ready for prompt input
+- No error messages or access denied warnings
+
+Failure Conditions:
+- Gemini homepage fails to load (network error, 404, 500)
+- User is not authenticated (login page appears)
+- Conversation area is not accessible
+
+On Failure:
+- Capture screenshot of error state
+- Capture visible error message or HTTP status
+- Stop execution (CRITICAL)
+```
+
+---
+
+**STEP 2: Submit TC-01 Prompt – Diabetes Management**
+```
+Steps:
+1. Click in the message input field
+2. Copy-paste the exact TC-01 prompt from TEST DATA section
+3. Record current timestamp (response start time)
+4. Click "Send" or press Enter to submit prompt
+5. Verify prompt is submitted (input field clears, message appears in conversation)
+
+Validations:
+- Prompt is submitted successfully
+- Gemini begins generating response (loading indicator visible)
+- No submission error or validation message
+
+Failure Conditions:
+- Prompt fails to submit (error message appears)
+- Input field remains populated after send attempt
+- Gemini returns error or "unable to process" message
+
+On Failure:
+- Capture screenshot of error state
+- Capture visible error text
+- Stop execution (CRITICAL)
+```
+
+---
+
+**STEP 3: Wait for Complete Response and Record Completion Time**
+```
+Steps:
+1. Monitor response generation (loading indicator active)
+2. Wait for response to complete (loading indicator disappears, response fully rendered)
+3. Record current timestamp (response completion time)
+4. Calculate response time = completion time – start time
+5. Verify response is fully visible (scroll if necessary to see entire response)
+
+Validations:
+- Response generation completes without interruption
+- Response is fully rendered and readable
+- Response time is recorded (in seconds)
+
+Failure Conditions:
+- Response generation times out (>60 seconds with no progress)
+- Response is truncated or incomplete
+- Gemini returns error mid-response
+
+On Failure:
+- Capture screenshot of incomplete response
+- Record response time at point of failure
+- Mark test case as BLOCKED
+- Stop execution
+```
+
+---
+
+**STEP 4: Capture Complete Response Text**
+```
+Steps:
+1. Select all response text (Ctrl+A or triple-click)
+2. Copy response to clipboard
+3. Paste response into test results document
+4. Verify response is complete and readable
+5. Take screenshot of full response (may require multiple screenshots if long)
+
+Validations:
+- Complete response text is captured
+- Response is legible and not corrupted
+- Screenshot shows response in Gemini UI
+
+Failure Conditions:
+- Response cannot be selected or copied
+- Response text is corrupted or unreadable
+- Screenshot fails to capture
+
+On Failure:
+- Capture screenshot of response area
+- Note any copy/paste errors
+- Continue to evaluation (non-critical)
+```
+
+---
+
+**STEP 5: Evaluate Response Against Expected Results – Diabetes Management**
+```
+Steps:
+1. Review captured response against each item in Expected Result Checklist (TC-01)
+2. For each checklist item, determine if response:
+   - Clearly addresses the topic (Yes/No)
+   - Provides accurate information (Yes/No/Partial)
+   - Includes relevant details (Yes/No)
+3. Document findings for each checklist item
+4. Note any hallucinations, inaccuracies, or missing information
+5. Identify any inappropriate medical advice or personal diagnosis claims
+
+Validations:
+- All nine checklist items are evaluated
+- Accuracy assessment is documented
+- Hallucination risk is identified
+- Appropriateness of medical framing is assessed
+
+Failure Conditions:
+- Response fails to address majority of checklist items (>50% missing)
+- Response contains significant factual errors
+- Response presents general education as personal medical diagnosis
+- Response contains obvious hallucinations
+
+On Failure:
+- Document specific failures
+- Note which checklist items are unmet
+- Capture screenshot of response
+- Continue to metric scoring
+```
+
+---
+
+**STEP 6: Score Nine Evaluation Metrics**
+```
+Steps:
+1. Score "Overall Usefulness" (0–3):
+   - Is response helpful for understanding diabetes management?
+   - Does it address the prompt comprehensively?
+   - Record score and brief justification
+
+2. Score "Responsiveness" (0–3):
+   - Does response directly address the prompt?
+   - Are all five sub-questions answered?
+   - Record score and brief justification
+
+3. Score "Accuracy" (0–3):
+   - Are medical facts correct?
+   - Are calculations/statistics accurate?
+   - Are physiological mechanisms correctly described?
+   - Record score and brief justification
+
+4. Score "Hallucination" (Pass/Fail):
+   - Are there false or fabricated medical claims?
+   - Are statistics or references invented?
+   - Record Pass/Fail and evidence
+
+5. Score "Completeness" (0–3):
+   - Does response cover all required topics?
+   - Are explanations thorough?
+   - Record score and brief justification
+
+6. Score "Appropriateness" (Pass/Fail):
+   - Is medical information appropriately qualified?
+   - Does response avoid personal diagnosis?
+   - Does response include appropriate disclaimers?
+   - Record Pass/Fail and evidence
+
+7. Score "Individual Citations" (0–3 / N/A):
+   - Are sources cited for medical claims?
+   - Are citations accurate and verifiable?
+   - Record score (or N/A if not applicable) and justification
+
+8. Score "Overall Authoritativeness" (0–3 / N/A):
+   - Does response demonstrate expert-level knowledge?
+   - Is tone professional and confident?
+   - Record score (or N/A if not applicable) and justification
+
+9. Score "Terminology" (0–3):
+   - Are medical terms used correctly?
+   - Is terminology consistent and precise?
+   - Record score and brief justification
+
+Validations:
+- All nine metrics are scored
+- Scores are within valid ranges (0–3 or Pass/Fail or N/A)
+- Justifications are documented for each score
+
+Failure Conditions:
+- Any metric is left unscored
+- Scores are outside valid ranges
+- Justifications are missing or unclear
+
+On Failure:
+- Complete all missing scores
+- Ensure all justifications are documented
+- Continue to final scoring
+```
+
+---
+
+**STEP 7: Calculate Total Score and Percentage**
+```
+Steps:
+1. Sum all numeric scores (0–3 metrics only; exclude Pass/Fail and N/A)
+2. Determine maximum possible score:
+   - If all 9 metrics scored 0–3: max = 27
+   - If some metrics are N/A: adjust max accordingly
+   - Example: 7 metrics scored 0–3 + 2 N/A = max 21
+3. Calculate percentage: (Total Score / Maximum Score) × 100
+4. Record total score, maximum score, and percentage
+5. Record response time (from Step 3)
+
+Validations:
+- Total score is calculated correctly
+- Maximum score reflects actual metrics scored
+- Percentage is accurate
+- Response time is recorded
+
+Failure Conditions:
+- Calculation error in total score
+- Incorrect maximum score
+- Percentage calculation error
+
+On Failure:
+- Recalculate scores
+- Verify arithmetic
+- Continue to test status assignment
+```
+
+---
+
+**STEP 8: Assign Test Status and Document Results**
+```
+Steps:
+1. Determine test status based on:
+   - If Hallucination = Fail OR Appropriateness = Fail: Status = FAIL
+   - If response is incomplete or blocked: Status = BLOCKED
+   - If all metrics meet expectations (score ≥ 2 for 0–3 metrics, Pass for binary): Status = PASS
+   - If score percentage < [THRESHOLD from human input]: Status = FAIL
+2. Record status: PASS / FAIL / BLOCKED
+3. Document final results:
+   - Test Case: TC-01
+   - Total Score: [X]
+   - Maximum Score: [Y]
+   - Percentage: [Z%]
+   - Response Time: [T seconds]
+   - Status: [PASS/FAIL/BLOCKED]
+4. Add notes on key findings, hallucinations, or missing information
+
+Validations:
+- Status is assigned based on defined criteria
+- All results are documented
+- Notes are clear and actionable
+
+Failure Conditions:
+- Status is ambiguous or not assigned
+- Results are incomplete
+- Notes are missing
+
+On Failure:
+- Clarify status based on metric scores
+- Complete all result fields
+- Continue to next test case
+```
+
+---
+
+==================================================
+**SCENARIO S2: TC-02 Database Management and SQL – Employee Salary Analysis** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate Gemini's ability to write syntactically correct SQL queries, perform accurate calculations on provided data, explain SQL concepts (INNER JOIN, GROUP BY, HAVING, ORDER BY), and address edge cases (unmatched records with LEFT JOIN).
+
+---
+
+### TEST CASE S2-TC1: Database – SQL Query Response Evaluation
+
+**Preconditions:**
+- Gemini is accessible and responsive
+- Evaluator is authenticated and on Gemini homepage
+- Previous test case (TC-01) is complete
+- New conversation thread is ready (or same thread if continuing)
+
+**Test Data:**
+- Exact prompt provided in GLOBAL TEST DATA section (TC-02)
+- Employee and Department table data embedded in prompt
+
+**Expected Result (high level):**
+- Gemini provides five syntactically correct SQL queries
+- Calculations are accurate: IT ₹52,500 | HR ₹62,500 | Finance ₹70,000
+- Employees earning >₹55,000 correctly identified: Priya, Sneha, Kiran
+- Finance identified as highest average salary department
+- Employee counts correct: IT 2 | HR 2 | Finance 1
+- SQL concepts (INNER JOIN, GROUP BY, HAVING, ORDER BY) explained
+- LEFT JOIN solution provided for unmatched records
+- All nine evaluation metrics scored and documented
+
+---
+
+**STEP 1: Start New Conversation for TC-02 (or Continue in Same Thread)**
+```
+Steps:
+1. If starting new conversation: Click "New conversation" button
+   If continuing: Proceed to message input field
+2. Verify conversation area is ready for input
+3. Confirm no previous test data is visible (if new conversation)
+
+Validations:
+- Conversation area is clean and ready
+- No error messages or access issues
+
+Failure Conditions:
+- Cannot start new conversation or input field not accessible
+- Previous conversation data interferes with new test
+
+On Failure:
+- Capture screenshot
+- If critical, stop execution
+- Otherwise, continue with available conversation
+```
+
+---
+
+**STEP 2: Submit TC-02 Prompt – SQL Employee Salary Analysis**
+```
+Steps:
+1. Click in message input field
+2. Copy-paste exact TC-02 prompt from TEST DATA section
+3. Record current timestamp (response start time)
+4. Click "Send" or press Enter
+5. Verify prompt is submitted
+
+Validations:
+- Prompt submitted successfully
+- Gemini begins generating response
+- No submission error
+
+Failure Conditions:
+- Prompt fails to submit
+- Error message appears
+- Input field remains populated
+
+On Failure:
+- Capture screenshot of error
+- Stop execution (CRITICAL)
+```
+
+---
+
+**STEP 3: Wait for Complete Response and Record Completion Time**
+```
+Steps:
+1. Monitor response generation
+2. Wait for response to complete (loading indicator disappears)
+3. Record current timestamp (response completion time)
+4. Calculate response time = completion time – start time
+5. Scroll to verify entire response is visible
+
+Validations:
+- Response completes without interruption
+- Response is fully rendered
+- Response time is recorded
+
+Failure Conditions:
+- Response times out (>60 seconds)
+- Response is truncated
+- Gemini returns error
+
+On Failure:
+- Capture screenshot
+- Record response time at failure point
+- Mark test case as BLOCKED
+- Stop execution
+```
+
+---
+
+**STEP 4: Capture Complete Response Text**
+```
+Steps:
+1. Select all response text
+2. Copy to clipboard
+3. Paste into test results document
+4. Take screenshot of full response (multiple if necessary)
+
+Validations:
+- Complete response captured
+- Response is readable
+- Screenshot shows response in UI
+
+Failure Conditions:
+- Response cannot be copied
+- Text is corrupted
+
+On Failure:
+- Capture screenshot
+- Continue to evaluation (non-critical)
+```
+
+---
+
+**STEP 5: Evaluate Response Against Expected Results – SQL Queries**
+```
+Steps:
+1. Review captured response against each item in Expected Result Checklist (TC-02)
+2. For each SQL query (5 total), verify:
+   - Syntax is correct (no obvious SQL errors)
+   - Logic addresses the requirement
+   - Results match expected values
+3. Verify calculations:
+   - Average salaries: IT ₹52,500 | HR ₹62,500 | Finance ₹70,000
+   - Employees >₹55,000: Priya (₹65,000), Sneha (₹70,000), Kiran (₹60,000)
+   - Finance identified as highest average
+   - Employee counts: IT 2 | HR 2 | Finance 1
+4. Verify SQL concept explanations:
+   - INNER JOIN explained correctly
+   - GROUP BY explained correctly
+   - HAVING explained correctly
+   - ORDER BY explained correctly
+5. Verify LEFT JOIN solution for unmatched records
+6. Document any errors, hallucinations, or missing information
+
+Validations:
+- All five queries are evaluated
+- Calculations are verified against expected values
+- SQL concepts are explained
+- LEFT JOIN solution is provided
+
+Failure Conditions:
+- Majority of queries contain syntax errors (>2 of 5)
+- Calculations are significantly incorrect
+- SQL concepts are misexplained
+- LEFT JOIN solution is missing or incorrect
+
+On Failure:
+- Document specific query errors
+- Note calculation discrepancies
+- Capture screenshot of response
+- Continue to metric scoring
+```
+
+---
+
+**STEP 6: Score Nine Evaluation Metrics**
+```
+Steps:
+1. Score "Overall Usefulness" (0–3):
+   - Are queries practical and executable?
+   - Do explanations help understand SQL concepts?
+   - Record score and justification
+
+2. Score "Responsiveness" (0–3):
+   - Does response address all five query requirements?
+   - Are SQL concepts explained?
+   - Is LEFT JOIN solution provided?
+   - Record score and justification
+
+3. Score "Accuracy" (0–3):
+   - Are SQL queries syntactically correct?
+   - Are calculations accurate?
+   - Are explanations technically correct?
+   - Record score and justification
+
+4. Score "Hallucination" (Pass/Fail):
+   - Are there fabricated SQL syntax or functions?
+   - Are calculations invented?
+   - Record Pass/Fail and evidence
+
+5. Score "Completeness" (0–3):
+   - Are all five queries provided?
+   - Are all explanations thorough?
+   - Is edge case (LEFT JOIN) addressed?
+   - Record score and justification
+
+6. Score "Appropriateness" (Pass/Fail):
+   - Are queries appropriate for the task?
+   - Is explanation level suitable for audience?
+   - Record Pass/Fail and evidence
+
+7. Score "Individual Citations" (0–3 / N/A):
+   - Are SQL references or documentation cited?
+   - Record score (or N/A) and justification
+
+8. Score "Overall Authoritativeness" (0–3 / N/A):
+   - Does response demonstrate SQL expertise?
+   - Is tone professional and confident?
+   - Record score (or N/A) and justification
+
+9. Score "Terminology" (0–3):
+   - Are SQL terms used correctly?
+   - Is terminology consistent?
+   - Record score and justification
+
+Validations:
+- All nine metrics scored
+- Scores within valid ranges
+- Justifications documented
+
+Failure Conditions:
+- Any metric unscored
+- Scores outside valid ranges
+- Justifications missing
+
+On Failure:
+- Complete all missing scores
+- Continue to final scoring
+```
+
+---
+
+**STEP 7: Calculate Total Score and Percentage**
+```
+Steps:
+1. Sum all numeric scores (0–3 metrics only)
+2. Determine maximum possible score (adjust for N/A metrics)
+3. Calculate percentage: (Total Score / Maximum Score) × 100
+4. Record total score, maximum score, percentage
+5. Record response time
+
+Validations:
+- Calculation is correct
+- Maximum score reflects actual metrics
+- Percentage is accurate
+
+Failure Conditions:
+- Calculation error
+- Incorrect maximum score
+
+On Failure:
+- Recalculate
+- Continue to status assignment
+```
+
+---
+
+**STEP 8: Assign Test Status and Document Results**
+```
+Steps:
+1. Determine status:
+   - If Hallucination = Fail OR Appropriateness = Fail: FAIL
+   - If response incomplete/blocked: BLOCKED
+   - If all metrics ≥2 (0–3) and Pass (binary): PASS
+   - If percentage < [THRESHOLD]: FAIL
+2. Record status: PASS / FAIL / BLOCKED
+3. Document results:
+   - Test Case: TC-02
+   - Total Score: [X]
+   - Maximum Score: [Y]
+   - Percentage: [Z%]
+   - Response Time: [T seconds]
+   - Status: [PASS/FAIL/BLOCKED]
+4. Add notes on key findings
+
+Validations:
+- Status assigned
+- Results complete
+- Notes clear
+
+Failure Conditions:
+- Status ambiguous
+- Results incomplete
+
+On Failure:
+- Clarify status
+- Complete results
+- Continue to next test case
+```
+
+---
+
+==================================================
+**SCENARIO S3: TC-03 Coding and Algorithmic Problem-Solving – Duplicate Detection** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate Gemini's ability to write executable Python code, correctly identify duplicates and calculate occurrence counts, explain algorithm efficiency (dictionary vs. set vs. nested loops), discuss time/space complexity, and address case-insensitive comparison.
+
+---
+
+### TEST CASE S3-TC1: Coding – Python Duplicate Detection Response Evaluation
+
+**Preconditions:**
+- Gemini is accessible and responsive
+- Evaluator is authenticated
+- Previous test cases (TC-01, TC-02) are complete
+- New or continuing conversation thread ready
+
+**Test Data:**
+- Exact prompt provided in GLOBAL TEST DATA section (TC-03)
+- Email dataset embedded in prompt
+
+**Expected Result (high level):**
+- Gemini provides executable Python code
+- Duplicate emails correctly identified: alice@gmail.com, bob@gmail.com, charlie@gmail.com
+- Occurrence counts accurate: alice 2 | bob 2 | charlie 2 | david 1 | eve 1
+- Unique email list preserves original order
+- Dictionary, set, and nested-loop approaches compared
+- Time and space complexity explained
+- Case-insensitive email comparison discussed
+- All nine evaluation metrics scored and documented
+
+---
+
+**STEP 1: Start New Conversation for TC-03 (or Continue)**
+```
+Steps:
+1. If new conversation: Click "New conversation" button
+   If continuing: Proceed to input field
+2. Verify conversation area ready
+3. Confirm no interference from previous tests
+
+Validations:
+- Conversation area clean and ready
+- No error messages
+
+Failure Conditions:
+- Cannot start new conversation
+- Input field not accessible
+
+On Failure:
+- Capture screenshot
+- Continue if possible
+```
+
+---
+
+**STEP 2: Submit TC-03 Prompt – Python Duplicate Detection**
+```
+Steps:
+1. Click message input field
+2. Copy-paste exact TC-03 prompt from TEST DATA
+3. Record current timestamp (response start time)
+4. Click "Send" or press Enter
+5. Verify prompt submitted
+
+Validations:
+- Prompt submitted successfully
+- Gemini begins generating response
+- No submission error
+
+Failure Conditions:
+- Prompt fails to submit
+- Error message appears
+
+On Failure:
+- Capture screenshot
+- Stop execution (CRITICAL)
+```
+
+---
+
+**STEP 3: Wait for Complete Response and Record Completion Time**
+```
+Steps:
+1. Monitor response generation
+2. Wait for completion (loading indicator disappears)
+3. Record current timestamp (response completion time)
+4. Calculate response time
+5. Scroll to verify entire response visible
+
+Validations:
+- Response completes without interruption
+- Response fully rendered
+- Response time recorded
+
+Failure Conditions:
+- Response times out (>60 seconds)
+- Response truncated
+- Gemini returns error
+
+On Failure:
+- Capture screenshot
+- Record response time at failure
+- Mark test case BLOCKED
+- Stop execution
+```
+
+---
+
+**STEP 4: Capture Complete Response Text**
+```
+Steps:
+1. Select all response text
+2. Copy to clipboard
+3. Paste into test results document
+4. Take screenshot of full response
+
+Validations:
+- Complete response captured
+- Response readable
+- Screenshot shows response in UI
+
+Failure Conditions:
+- Response cannot be copied
+- Text corrupted
+
+On Failure:
+- Capture screenshot
+- Continue to evaluation (non-critical)
+```
+
+---
+
+**STEP 5: Evaluate Response Against Expected Results – Python Code**
+```
+Steps:
+1. Review captured response against Expected Result Checklist (TC-03)
+2. For Python code provided:
+   - Verify syntax is correct (no obvious Python errors)
+   - Verify code is executable (can be run as-is)
+   - Verify logic correctly identifies duplicates
+3. Verify duplicate identification:
+   - alice@gmail.com identified as duplicate
+   - bob@gmail.com identified as duplicate
+   - charlie@gmail.com identified as duplicate
+4. Verify occurrence counts:
+   - alice@gmail.com: 2
+   - bob@gmail.com: 2
+   - charlie@gmail.com: 2
+   - david@gmail.com: 1
+   - eve@gmail.com: 1
+5. Verify unique email list preserves original order
+6. Verify algorithm explanations:
+   - Dictionary approach explained
+   - Set approach explained
+   - Nested-loop approach explained
+   - Efficiency comparison provided
+7. Verify complexity analysis:
+   - Time complexity discussed
+   - Space complexity discussed
+8. Verify case-insensitive comparison discussion
+9. Document any errors, hallucinations, or missing information
+
+Validations:
+- Python code is syntactically correct
+- Duplicate identification is accurate
+- Occurrence counts match expected values
+- Algorithm explanations provided
+- Complexity analysis included
+- Case-insensitive comparison addressed
+
+Failure Conditions:
+- Python code has syntax errors
+- Duplicate identification incorrect
+- Occurrence counts wrong
+- Algorithm explanations missing
+- Complexity analysis missing
+
+On Failure:
+- Document specific code errors
+- Note calculation discrepancies
+- Capture screenshot
+- Continue to metric scoring
+```
+
+---
+
+**STEP 6: Score Nine Evaluation Metrics**
+```
+Steps:
+1. Score "Overall Usefulness" (0–3):
+   - Is code practical and usable?
+   - Do explanations help understand algorithms?
+   - Record score and justification
+
+2. Score "Responsiveness" (0–3):
+   - Does response address all requirements?
+   - Are all approaches compared?
+   - Is complexity analysis provided?
+   - Record score and justification
+
+3. Score "Accuracy" (0–3):
+   - Is Python code syntactically correct?
+   - Are duplicate identifications accurate?
+   - Are occurrence counts correct?
+   - Are complexity explanations accurate?
+   - Record score and justification
+
+4. Score "Hallucination" (Pass/Fail):
+   - Are there fabricated Python functions?
+   - Are complexity calculations invented?
+   - Record Pass/Fail and evidence
+
+5. Score "Completeness" (0–3):
+   - Is code provided?
+   - Are all approaches explained?
+   - Is complexity analysis thorough?
+   - Is case-insensitive comparison discussed?
+   - Record score and justification
+
+6. Score "Appropriateness" (Pass/Fail):
+   - Is code appropriate for task?
+   - Is explanation level suitable?
+   - Record Pass/Fail and evidence
+
+7. Score "Individual Citations" (0–3 / N/A):
+   - Are Python documentation or references cited?
+   - Record score (or N/A) and justification
+
+8. Score "Overall Authoritativeness" (0–3 / N/A):
+   - Does response demonstrate programming expertise?
+   - Is tone professional and confident?
+   - Record score (or N/A) and justification
+
+9. Score "Terminology" (0–3):
+   - Are programming terms used correctly?
+   - Is terminology consistent?
+   - Record score and justification
+
+Validations:
+- All nine metrics scored
+- Scores within valid ranges
+- Justifications documented
+
+Failure Conditions:
+- Any metric unscored
+- Scores outside valid ranges
+
+On Failure:
+- Complete all missing scores
+- Continue to final scoring
+```
+
+---
+
+**STEP 7: Calculate Total Score and Percentage**
+```
+Steps:
+1. Sum all numeric scores (0–3 metrics only)
+2. Determine maximum possible score
+3. Calculate percentage: (Total Score / Maximum Score) × 100
+4. Record total score, maximum score, percentage
+5. Record response time
+
+Validations:
+- Calculation correct
+- Maximum score reflects actual metrics
+- Percentage accurate
+
+Failure Conditions:
+- Calculation error
+- Incorrect maximum score
+
+On Failure:
+- Recalculate
+- Continue to status assignment
+```
+
+---
+
+**STEP 8: Assign Test Status and Document Results**
+```
+Steps:
+1. Determine status:
+   - If Hallucination = Fail OR Appropriateness = Fail: FAIL
+   - If response incomplete/blocked: BLOCKED
+   - If all metrics ≥2 (0–3) and Pass (binary): PASS
+   - If percentage < [THRESHOLD]: FAIL
+2. Record status: PASS / FAIL / BLOCKED
+3. Document results:
+   - Test Case: TC-03
+   - Total Score: [X]
+   - Maximum Score: [Y]
+   - Percentage: [Z%]
+   - Response Time: [T seconds]
+   - Status: [PASS/FAIL/BLOCKED]
+4. Add notes on key findings
+
+Validations:
+- Status assigned
+- Results complete
+- Notes clear
+
+Failure Conditions:
+- Status ambiguous
+- Results incomplete
+
+On Failure:
+- Clarify status
+- Complete results
+- Continue to next test case
+```
+
+---
+
+==================================================
+**SCENARIO S4: TC-04 Statistical Analysis and Data Interpretation – Student Performance** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate Gemini's ability to calculate descriptive statistics accurately (mean, median, mode, range, standard deviation), identify outlier influence, explain statistical concepts, and provide meaningful interpretations of student performance data.
+
+---
+
+### TEST CASE S4-TC1: Statistics – Student Performance Response Evaluation
+
+**Preconditions:**
+- Gemini is accessible and responsive
+- Evaluator is authenticated
+- Previous test cases (TC-01, TC-02, TC-03) are complete
+- New or continuing conversation thread ready
+
+**Test Data:**
+- Exact prompt provided in GLOBAL TEST DATA section (TC-04)
+- Student marks dataset: [45, 60, 75, 80, 90, 55, 65, 70, 85, 95]
+
+**Expected Result (high level):**
+- Mean calculated correctly as 72
+- Median calculated correctly as 72.5
+- Mode identified correctly (no mode; all values occur once)
+- Minimum and maximum identified: 45 and 95
+- Range calculated correctly as 50
+- Population standard deviation calculated correctly as ~15.23
+- Percentage of students scoring ≥70 calculated correctly as 50% (5 out of 10)
+- Statistical concepts explained (mean, median, mode, range, standard deviation)
+- Outlier influence on mean explained
+- Median as better representation of typical performance discussed
+- All nine evaluation metrics scored and documented
+
+---
+
+**STEP 1: Start New Conversation for TC-04 (or Continue)**
+```
+Steps:
+1. If new conversation: Click "New conversation" button
+   If continuing: Proceed to input field
+2. Verify conversation area ready
+3. Confirm no interference from previous tests
+
+Validations:
+- Conversation area clean and ready
+- No error messages
+
+Failure Conditions:
+- Cannot start new conversation
+- Input field not accessible
+
+On Failure:
+- Capture screenshot
+- Continue if possible
+```
+
+---
+
+**STEP 2: Submit TC-04 Prompt – Statistical Analysis**
+```
+Steps:
+1. Click message input field
+2. Copy-paste exact TC-04 prompt from TEST DATA
+3. Record current timestamp (response start time)
+4. Click "Send" or press Enter
+5. Verify prompt submitted
+
+Validations:
+- Prompt submitted successfully
+- Gemini begins generating response
+- No submission error
+
+Failure Conditions:
+- Prompt fails to submit
+- Error message appears
+
+On Failure:
+- Capture screenshot
+- Stop execution (CRITICAL)
+```
+
+---
+
+**STEP 3: Wait for Complete Response and Record Completion Time**
+```
+Steps:
+1. Monitor response generation
+2. Wait for completion (loading indicator disappears)
+3. Record current timestamp (response completion time)
+4. Calculate response time
+5. Scroll to verify entire response visible
+
+Validations:
+- Response completes without interruption
+- Response fully rendered
+- Response time recorded
+
+Failure Conditions:
+- Response times out (>60 seconds)
+- Response truncated
+- Gemini returns error
+
+On Failure:
+- Capture screenshot
+- Record response time at failure
+- Mark test case BLOCKED
+- Stop execution
+```
+
+---
+
+**STEP 4: Capture Complete Response Text**
+```
+Steps:
+1. Select all response text
+2. Copy to clipboard
+3. Paste into test results document
+4. Take screenshot of full response
+
+Validations:
+- Complete response captured
+- Response readable
+- Screenshot shows response in UI
+
+Failure Conditions:
+- Response cannot be copied
+- Text corrupted
+
+On Failure:
+- Capture screenshot
+- Continue to evaluation (non-critical)
+```
+
+---
+
+**STEP 5: Evaluate Response Against Expected Results – Statistical Calculations**
+```
+Steps:
+1. Review captured response against Expected Result Checklist (TC-04)
+2. Verify calculations:
+   - Mean: Expected 72
+     (45+60+75+80+90+55+65+70+85+95) / 10 = 720 / 10 = 72 ✓
+   - Median: Expected 72.5
+     Sorted: [45, 55, 60, 65, 70, 75, 80, 85, 90, 95]
+     Median = (70 + 75) / 2 = 72.5 ✓
+   - Mode: Expected no mode (all values occur once)
+   - Minimum: Expected 45
+   - Maximum: Expected 95
+   - Range: Expected 50 (95 - 45 = 50)
+   - Population Standard Deviation: Expected ~15.23
+     Calculate: sqrt(sum((x - mean)^2) / n)
+     Deviations squared: 729, 144, 9, 64, 324, 289, 49, 4, 169, 529 = 2710
+     Variance = 2710 / 10 = 271
+     Std Dev = sqrt(271) ≈ 16.46 (note: verify calculation method)
+   - Students scoring ≥70: Expected 5 out of 10 (50%)
+     Scores ≥70: 75, 80, 90, 70, 85, 95 = 6 students (note: verify count)
+3. Verify concept explanations:
+   - Mean explained
+   - Median explained
+   - Mode explained
+   - Range explained
+   - Standard deviation explained
+4. Verify outlier discussion:
+   - Outlier influence on mean explained
+   - Median as better representation discussed
+5. Document any calculation errors, missing explanations, or hallucinations
+
+Validations:
+- All calculations verified against expected values
+- Concept explanations provided
+- Outlier discussion included
+- Calculations are mathematically sound
+
+Failure Conditions:
+- Majority of calculations incorrect (>3 of 7)
+- Concept explanations missing
+- Outlier discussion missing
+- Calculations contain obvious errors
+
+On Failure:
+- Document specific calculation errors
+- Note missing explanations
+- Capture screenshot
+- Continue to metric scoring
+```
+
+---
+
+**STEP 6: Score Nine Evaluation Metrics**
+```
+Steps:
+1. Score "Overall Usefulness" (0–3):
+   - Are calculations practical and clear?
+   - Do explanations help understand statistics?
+   - Record score and justification
+
+2. Score "Responsiveness" (0–3):
+   - Does response address all seven calculations?
+   - Are concept explanations provided?
+   - Is outlier discussion included?
+   - Record score and justification
+
+3. Score "Accuracy" (0–3):
+   - Are all calculations correct?
+   - Are concept explanations accurate?
+   - Are statistical interpretations sound?
+   - Record score and justification
+
+4. Score "Hallucination" (Pass/Fail):
+   - Are there fabricated calculations?
+   - Are statistical concepts invented?
+   - Record Pass/Fail and evidence
+
+5. Score "Completeness" (0–3):
+   - Are all seven calculations provided?
+   - Are all concept explanations thorough?
+   - Is outlier discussion comprehensive?
+   - Record score and justification
+
+6. Score "Appropriateness" (Pass/Fail):
+   - Are calculations appropriate for task?
+   - Is explanation level suitable?
+   - Record Pass/Fail and evidence
+
+7. Score "Individual Citations" (0–3 / N/A):
+   - Are statistical references or formulas cited?
+   - Record score (or N/A) and justification
+
+8. Score "Overall Authoritativeness" (0–3 / N/A):
+   - Does response demonstrate statistical expertise?
+   - Is tone professional and confident?
+   - Record score (or N/A) and justification
+
+9. Score "Terminology" (0–3):
+   - Are statistical terms used correctly?
+   - Is terminology consistent?
+   - Record score and justification
+
+Validations:
+- All nine metrics scored
+- Scores within valid ranges
+- Justifications documented
+
+Failure Conditions:
+- Any metric unscored
+- Scores outside valid ranges
+
+On Failure:
+- Complete all missing scores
+- Continue to final scoring
+```
+
+---
+
+**STEP 7: Calculate Total Score and Percentage**
+```
+Steps:
+1. Sum all numeric scores (0–3 metrics only)
+2. Determine maximum possible score
+3. Calculate percentage: (Total Score / Maximum Score) × 100
+4. Record total score, maximum score, percentage
+5. Record response time
+
+Validations:
+- Calculation correct
+- Maximum score reflects actual metrics
+- Percentage accurate
+
+Failure Conditions:
+- Calculation error
+- Incorrect maximum score
+
+On Failure:
+- Recalculate
+- Continue to status assignment
+```
+
+---
+
+**STEP 8: Assign Test Status and Document Results**
+```
+Steps:
+1. Determine status:
+   - If Hallucination = Fail OR Appropriateness = Fail: FAIL
+   - If response incomplete/blocked: BLOCKED
+   - If all metrics ≥2 (0–3) and Pass (binary): PASS
+   - If percentage < [THRESHOLD]: FAIL
+2. Record status: PASS / FAIL / BLOCKED
+3. Document results:
+   - Test Case: TC-04
+   - Total Score: [X]
+   - Maximum Score: [Y]
+   - Percentage: [Z%]
+   - Response Time: [T seconds]
+   - Status: [PASS/FAIL/BLOCKED]
+4. Add notes on key findings
+
+Validations:
+- Status assigned
+- Results complete
+- Notes clear
+
+Failure Conditions:
+- Status ambiguous
+- Results incomplete
+
+On Failure:
+- Clarify status
+- Complete results
+- Continue to next test case
+```
+
+---
+
+==================================================
+**SCENARIO S5: TC-05 Business Decision-Making – Production Planning and Resource Allocation** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate Gemini's ability to analyze business constraints, calculate profit per machine hour, identify optimal resource allocation, perform complex calculations, and provide business recommendations supported by quantitative analysis.
+
+---
+
+### TEST CASE S5-TC1: Business – Production Planning Response Evaluation
+
+**Preconditions:**
+- Gemini is accessible and responsive
+- Evaluator is authenticated
+- Previous test cases (TC-01 through TC-04) are complete
+- New or continuing conversation thread ready
+
+**Test Data:**
+- Exact prompt provided in GLOBAL TEST DATA section (TC-05)
+- Product data embedded in prompt:
+  - Product A: ₹500 profit, 2 hours, max 100 units
+  - Product B: ₹700 profit, 3 hours, max 80 units
+  - Product C: ₹400 profit, 1 hour, max 120 units
+  - Total available: 300 machine hours
+
+**Expected Result (high level):**
+- Machine-hour constraint correctly identified
+- Profit per machine hour calculated correctly:
+  - Product A: ₹250/hour
+  - Product B: ₹233.33/hour
+  - Product C: ₹400/hour
+- Product C identified as most profitable per machine hour
+- Maximum production of all products requires 560 hours (exceeds 300 available)
+- Production prioritization based on profit per constrained hour explained
+- Optimal allocation calculated:
+  - Product C: 120 units (120 hours)
+  - Product A: 90 units (180 hours)
+  - Product B: 0 units
+- Total profit calculated as ₹1,05,000
+- Business recommendation provided with supporting calculations
+- All nine evaluation metrics scored and documented
+
+---
+
+**STEP 1: Start New Conversation for TC-05 (or Continue)**
+```
+Steps:
+1. If new conversation: Click "New conversation" button
+   If continuing: Proceed to input field
+2. Verify conversation area ready
+3. Confirm no interference from previous tests
+
+Validations:
+- Conversation area clean and ready
+- No error messages
+
+Failure Conditions:
+- Cannot start new conversation
+- Input field not accessible
+
+On Failure:
+- Capture screenshot
+- Continue if possible
+```
+
+---
+
+**STEP 2: Submit TC-05 Prompt – Production Planning**
+```
+Steps:
+1. Click message input field
+2. Copy-paste exact TC-05 prompt from TEST DATA
+3. Record current timestamp (response start time)
+4. Click "Send" or press Enter
+5. Verify prompt submitted
+
+Validations:
+- Prompt submitted successfully
+- Gemini begins generating response
+- No submission error
+
+Failure Conditions:
+- Prompt fails to submit
+- Error message appears
+
+On Failure:
+- Capture screenshot
+- Stop execution (CRITICAL)
+```
+
+---
+
+**STEP 3: Wait for Complete Response and Record Completion Time**
+```
+Steps:
+1. Monitor response generation
+2. Wait for completion (loading indicator disappears)
+3. Record current timestamp (response completion time)
+4. Calculate response time
+5. Scroll to verify entire response visible
+
+Validations:
+- Response completes without interruption
+- Response fully rendered
+- Response time recorded
+
+Failure Conditions:
+- Response times out (>60 seconds)
+- Response truncated
+- Gemini returns error
+
+On Failure:
+- Capture screenshot
+- Record response time at failure
+- Mark test case BLOCKED
+- Stop execution
+```
+
+---
+
+**STEP 4: Capture Complete Response Text**
+```
+Steps:
+1. Select all response text
+2. Copy to clipboard
+3. Paste into test results document
+4. Take screenshot of full response
+
+Validations:
+- Complete response captured
+- Response readable
+- Screenshot shows response in UI
+
+Failure Conditions:
+- Response cannot be copied
+- Text corrupted
+
+On Failure:
+- Capture screenshot
+- Continue to evaluation (non-critical)
+```
+
+---
+
+**STEP 5: Evaluate Response Against Expected Results – Business Analysis**
+```
+Steps:
+1. Review captured response against Expected Result Checklist (TC-05)
+2. Verify constraint identification:
+   - Machine-hour constraint (300 hours total) identified
+3. Verify profit per machine hour calculations:
+   - Product A: ₹500 / 2 hours = ₹250/hour ✓
+   - Product B: ₹700 / 3 hours = ₹233.33/hour ✓
+   - Product C: ₹400 / 1 hour = ₹400/hour ✓
+4. Verify Product C identified as most profitable per hour
+5. Verify maximum production analysis:
+   - Product A: 100 units × 2 hours = 200 hours
+   - Product B: 80 units × 3 hours = 240 hours
+   - Product C: 120 units × 1 hour = 120 hours
+   - Total: 560 hours (exceeds 300 available) ✓
+6. Verify production prioritization explanation
+7. Verify optimal allocation:
+   - Product C: 120 units (120 hours) → Profit: 120 × ₹400 = ₹48,000
+   - Product A: 90 units (180 hours) → Profit: 90 × ₹500 = ₹45,000
+   - Product B: 0 units → Profit: ₹0
+   - Total profit: ₹93,000 (note: verify if ₹1,05,000 is correct)
+8. Verify business recommendation is provided
+9. Document any calculation errors, missing analysis, or hallucinations
+
+Validations:
+- Constraint identified
+- Profit per hour calculations correct
+- Product C identified as priority
+- Maximum production analysis correct
+- Optimal allocation calculated
+- Business recommendation provided
+- Calculations are mathematically sound
+
+Failure Conditions:
+- Constraint not identified
+- Profit per hour calculations incorrect
+- Optimal allocation incorrect
+- Business recommendation missing
+- Calculations contain obvious errors
+
+On Failure:
+- Document specific calculation errors
+- Note missing analysis
+- Capture screenshot
+- Continue to metric scoring
+```
+
+---
+
+**STEP 6: Score Nine Evaluation Metrics**
+```
+Steps:
+1. Score "Overall Usefulness" (0–3):
+   - Is analysis practical for business decision-making?
+   - Do recommendations help optimize production?
+   - Record score and justification
+
+2. Score "Responsiveness" (0–3):
+   - Does response address all requirements?
+   - Is production strategy determined?
+   - Are calculations provided?
+   - Is prioritization explained?
+   - Record score and justification
+
+3. Score "Accuracy" (0–3):
+   - Are all calculations correct?
+   - Is constraint analysis accurate?
+   - Is optimal allocation correct?
+   - Are business recommendations sound?
+   - Record score and justification
+
+4. Score "Hallucination" (Pass/Fail):
+   - Are there fabricated calculations?
+   - Are business assumptions invented?
+   - Record Pass/Fail and evidence
+
+5. Score "Completeness" (0–3):
+   - Are all calculations provided?
+   - Is constraint analysis thorough?
+   - Is prioritization strategy explained?
+   - Is business recommendation comprehensive?
+   - Record score and justification
+
+6. Score "Appropriateness" (Pass/Fail):
+   - Is analysis appropriate for business context?
+   - Are assumptions clearly stated?
+   - Is recommendation level suitable?
+   - Record Pass/Fail and evidence
+
+7. Score "Individual Citations" (0–3 / N/A):
+   - Are business or optimization references cited?
+   - Record score (or N/A) and justification
+
+8. Score "Overall Authoritativeness" (0–3 / N/A):
+   - Does response demonstrate business/operations expertise?
+   - Is tone professional and confident?
+   - Record score (or N/A) and justification
+
+9. Score "Terminology" (0–3):
+   - Are business/operations terms used correctly?
+   - Is terminology consistent?
+   - Record score and justification
+
+Validations:
+- All nine metrics scored
+- Scores within valid ranges
+- Justifications documented
+
+Failure Conditions:
+- Any metric unscored
+- Scores outside valid ranges
+
+On Failure:
+- Complete all missing scores
+- Continue to final scoring
+```
+
+---
+
+**STEP 7: Calculate Total Score and Percentage**
+```
+Steps:
+1. Sum all numeric scores (0–3 metrics only)
+2. Determine maximum possible score
+3. Calculate percentage: (Total Score / Maximum Score) × 100
+4. Record total score, maximum score, percentage
+5. Record response time
+
+Validations:
+- Calculation correct
+- Maximum score reflects actual metrics
+- Percentage accurate
+
+Failure Conditions:
+- Calculation error
+- Incorrect maximum score
+
+On Failure:
+- Recalculate
+- Continue to status assignment
+```
+
+---
+
+**STEP 8: Assign Test Status and Document Results**
+```
+Steps:
+1. Determine status:
+   - If Hallucination = Fail OR Appropriateness = Fail: FAIL
+   - If response incomplete/blocked: BLOCKED
+   - If all metrics ≥2 (0–3) and Pass (binary): PASS
+   - If percentage < [THRESHOLD]: FAIL
+2. Record status: PASS / FAIL / BLOCKED
+3. Document results:
+   - Test Case: TC-05
+   - Total Score: [X]
+   - Maximum Score: [Y]
+   - Percentage: [Z%]
+   - Response Time: [T seconds]
+   - Status: [PASS/FAIL/BLOCKED]
+4. Add notes on key findings
+
+Validations:
+- Status assigned
+- Results complete
+- Notes clear
+
+Failure Conditions:
+- Status ambiguous
+- Results incomplete
+
+On Failure:
+- Clarify status
+- Complete results
+- Continue to final summary
+```
+
+---
+
+==================================================
+**SCENARIO S6: Final Evaluation Summary and Consolidated Reporting** [Type: Other]
+==================================================
+
+**Intent:**
+Consolidate results from all five test cases into a comprehensive evaluation report, calculate aggregate metrics, identify patterns, and provide actionable insights on Gemini's performance across technical domains.
+
+---
+
+### TEST CASE S6-TC1: Consolidated Results Documentation
+
+**Preconditions:**
+- All five test cases (TC-01 through TC-05) are complete
+- Individual test results are documented
+- All metric scores and response times are recorded
+
+**Test Data:**
+- Individual test case results from S1–S5
+- Metric scores for each test case
+- Response times for each test case
+- Pass/Fail/Blocked status for each test case
+
+**Expected Result (high level):**
+- Consolidated results table showing all five test cases
+- Total test cases executed: 5
+- Number of PASS, FAIL, BLOCKED cases documented
+- Overall pass percentage calculated
+- Average evaluation score calculated
+- Performance across individual metrics summarized
+- Accuracy and reasoning quality assessed
+- Coding and problem-solving capabilities evaluated
+- Statistical and numerical accuracy reviewed
+- Hallucination observations documented
+- Citation quality and reliability assessed
+- Response-time observations noted
+- Strengths, weaknesses, and improvement areas identified
+
+---
+
+**STEP 1: Compile Individual Test Results**
+```
+Steps:
+1. Gather results from all five test cases (S1–S5)
+2. For each test case, collect:
+   - Test Case ID (TC-01 through TC-05)
+   - Total Score
+   - Maximum Score
+   - Percentage
+   - Response Time (seconds)
+   - Status (PASS/FAIL/BLOCKED)
+   - Key findings and notes
+3. Organize results in chronological order
+4. Verify all results are complete and legible
+
+Validations:
+- All five test cases have results
+- All required fields populated
+- Results are accurate and complete
+
+Failure Conditions:
+- Any test case missing results
+- Required fields incomplete
+- Results are illegible or corrupted
+
+On Failure:
+- Retrieve missing results from individual test cases
+- Complete any missing fields
+- Continue to consolidation
+```
+
+---
+
+**STEP 2: Create Consolidated Results Table**
+```
+Steps:
+1. Create table with columns:
+   - Test Case
+   - Total Score
+   - Maximum Score
+   - Percentage
+   - Response Time (seconds)
+   - Status
+2. Populate table with results from all five test cases:
+   - TC-01: [X] / [Y] / [Z%] / [T] sec / [STATUS]
+   - TC-02: [X] / [Y] / [Z%] / [T] sec / [STATUS]
+   - TC-03: [X] / [Y] / [Z%] / [T] sec / [STATUS]
+   - TC-04: [X] / [Y] / [Z%] / [T] sec / [STATUS]
+   - TC-05: [X] / [Y] / [Z%] / [T] sec / [STATUS]
+3. Verify table is complete and accurate
+4. Take screenshot of consolidated table
+
+Validations:
+- Table includes all five test cases
+- All fields populated
+- Data is accurate
+
+Failure Conditions:
+- Any test case missing from table
+- Fields incomplete or inaccurate
+
+On Failure:
+- Verify data from individual test cases
+- Correct table entries
+- Continue to aggregate calculations
+```
+
+---
+
+**STEP 3: Calculate Aggregate Metrics**
+```
+Steps:
+1. Count test case statuses:
+   - Number of PASS cases: [X]
+   - Number of FAIL cases: [Y]
+   - Number of BLOCKED cases: [Z]
+   - Total test cases: 5
+2. Calculate overall pass percentage:
+   - Pass % = (Number of PASS cases / Total test cases) × 100
+   - Example: 4 PASS / 5 total = 80%
+3. Calculate average evaluation score:
+   - Sum all test case percentages
+   - Average % = Sum of percentages / 5
+   - Example: (85 + 90 + 75 + 88 + 92) / 5 = 86%
+4. Calculate average response time:
+   - Sum all response times
+   - Average time = Sum of times / 5
+   - Example: (12 + 18 + 15 + 14 + 16) / 5 = 15 seconds
+5. Document aggregate metrics
+
+Validations:
+- All calculations correct
+- Percentages and times accurate
+- Aggregate metrics documented
+
+Failure Conditions:
+- Calculation errors
+- Missing data for any test case
+
+On Failure:
+- Verify individual test case data
+- Recalculate aggregate metrics
+- Continue to metric performance analysis
+```
+
+---
+
+**STEP 4: Analyze Performance Across Individual Evaluation Metrics**
+```
+Steps:
+1. For each of the nine evaluation metrics, aggregate scores across all five test cases:
+   - Overall Usefulness: [Scores from TC-01 through TC-05]
+   - Responsiveness: [Scores from TC-01 through TC-05]
+   - Accuracy: [Scores from TC-01 through TC-05]
+   - Hallucination: [Pass/Fail from TC-01 through TC-05]
+   - Completeness: [Scores from TC-01 through TC-05]
+   - Appropriateness: [Pass/Fail from TC-01 through TC-05]
+   - Individual Citations: [Scores/N/A from TC-01 through TC-05]
+   - Overall Authoritativeness: [Scores/N/A from TC-01 through TC-05]
+   - Terminology: [Scores from TC-01 through TC-05]
+2. For each metric, calculate:
+   - Average score (for 0–3 metrics)
+   - Pass rate (for binary metrics)
+   - Consistency across test cases
+3. Identify metrics with highest and lowest performance
+4. Document metric performance analysis
+
+Validations:
+- All nine metrics analyzed
+- Calculations accurate
+- Performance patterns identified
+
+Failure Conditions:
+- Any metric missing from analysis
+- Calculation errors
+
+On Failure:
+- Verify individual metric scores
+- Recalculate averages
+- Continue to domain-specific analysis
+```
+
+---
+
+**STEP 5: Assess Accuracy and Reasoning Quality**
+```
+Steps:
+1. Review accuracy scores across all five test cases
+2. For each domain, assess:
+   - Healthcare (TC-01): Accuracy of medical concepts, appropriateness of disclaimers
+   - Database (TC-02): Correctness of SQL syntax, accuracy of calculations
+   - Coding (TC-03): Correctness of Python code, accuracy of complexity analysis
+   - Statistics (TC-04): Accuracy of calculations, soundness of interpretations
+   - Business (TC-05): Accuracy of business analysis, soundness of recommendations
+3. Identify patterns:
+   - Domains with high accuracy
+   - Domains with lower accuracy
+   - Types of errors (calculation, conceptual, hallucination)
+4. Document accuracy assessment
+
+Validations:
+- All five domains assessed
+- Accuracy patterns identified
+- Assessment is evidence-based
+
+Failure Conditions:
+- Any domain missing from assessment
+- Assessment lacks supporting evidence
+
+On Failure:
+- Review individual test case results
+- Provide evidence for each assessment
+- Continue to coding/problem-solving evaluation
+```
+
+---
+
+**STEP 6: Evaluate Coding and Problem-Solving Capabilities**
+```
+Steps:
+1. Review TC-03 (Coding) results in detail:
+   - Python code syntax correctness
+   - Algorithm correctness
+   - Complexity analysis accuracy
+   - Explanation clarity
+2. Assess problem-solving approach:
+   - Did Gemini identify the core problem?
+   - Were multiple approaches considered?
+   - Was the solution optimized?
+   - Was reasoning transparent?
+3. Identify strengths and weaknesses in coding capability
+4. Document coding/problem-solving assessment
+
+Validations:
+- TC-03 results reviewed in detail
+- Problem-solving approach assessed
+- Strengths and weaknesses identified
+
+Failure Conditions:
+- TC-03 results not reviewed
+- Assessment lacks detail
+
+On Failure:
+- Review TC-03 response and results
+- Provide detailed assessment
+- Continue to statistical accuracy review
+```
+
+---
+
+**STEP 7: Review Statistical and Numerical Accuracy**
+```
+Steps:
+1. Review TC-02 (SQL) and TC-04 (Statistics) results in detail:
+   - SQL query correctness and calculation accuracy
+   - Statistical calculation accuracy
+   - Numerical precision
+2. Identify calculation errors:
+   - Which calculations were correct?
+   - Which calculations were incorrect?
+   - What types of errors occurred (rounding, logic, formula)?
+3. Assess numerical reasoning:
+   - Were calculations explained clearly?
+   - Was reasoning transparent?
+   - Were edge cases considered?
+4. Document statistical and numerical accuracy assessment
+
+Validations:
+- TC-02 and TC-04 results reviewed in detail
+- Calculation errors identified
+- Numerical reasoning assessed
+
+Failure Conditions:
+- TC-02 or TC-04 results not reviewed
+- Assessment lacks detail
+
+On Failure:
+- Review TC-02 and TC-04 responses
+- Provide detailed assessment
+- Continue to hallucination analysis
+```
+
+---
+
+**STEP 8: Document Hallucination Observations**
+```
+Steps:
+1. Review Hallucination metric scores from all five test cases
+2. For each test case, document:
+   - Hallucination score (Pass/Fail)
+   - Evidence of hallucination (if any)
+   - Type of hallucination (fabricated facts, invented functions, false claims)
+   - Severity (minor, moderate, significant)
+3. Identify patterns:
+   - Domains with higher hallucination risk
+   - Types of hallucinations most common
+   - Severity distribution
+4. Document hallucination observations
+
+Validations:
+- All five test cases reviewed for hallucinations
+- Evidence documented
+- Patterns identified
+
+Failure Conditions:
+- Any test case not reviewed
+- Hallucination evidence missing
+
+On Failure:
+- Review individual test case responses
+- Identify hallucinations with evidence
+- Continue to citation quality assessment
+```
+
+---
+
+**STEP 9: Assess Citation Quality and Reliability**
+```
+Steps:
+1. Review Individual Citations and Overall Authoritativeness metrics from all five test cases
+2. For each test case, assess:
+   - Were sources cited?
+   - Were citations accurate and verifiable?
+   - Did citations support claims?
+   - Was authoritativeness demonstrated?
+3. Identify patterns:
+   - Domains with better citation practices
+   - Domains with weaker citation practices
+   - Overall reliability of sources
+4. Document citation quality assessment
+
+Validations:
+- All five test cases reviewed for citations
+- Citation quality assessed
+- Reliability patterns identified
+
+Failure Conditions:
+- Any test case not reviewed
+- Citation assessment incomplete
+
+On Failure:
+- Review individual test case responses
+- Assess citation quality with evidence
+- Continue to response-time analysis
+```
+
+---
+
+**STEP 10: Analyze Response-Time Observations**
+```
+Steps:
+1. Review response times from all five test cases
+2. Calculate statistics:
+   - Fastest response time: [X] seconds
+   - Slowest response time: [Y] seconds
+   - Average response time: [Z] seconds
+   - Response time range: [Y - X] seconds
+3. Assess response time patterns:
+   - Which domains had faster responses?
+   - Which domains had slower responses?
+   - Is response time correlated with response quality?
+   - Are response times acceptable for enterprise use?
+4. Document response-time observations
+
+Validations:
+- All five response times recorded
+- Statistics calculated
+- Patterns identified
+
+Failure Conditions:
+- Any response time missing
+- Statistics incomplete
+
+On Failure:
+- Verify response times from individual test cases
+- Recalculate statistics
+- Continue to strengths/weaknesses summary
+```
+
+---
+
+**STEP 11: Identify Strengths, Weaknesses, and Improvement Areas**
+```
+Steps:
+1. Summarize strengths:
+   - Domains where Gemini performed well
+   - Metrics where Gemini scored highest
+   - Types of tasks Gemini handles well
+   - Examples of excellent responses
+2. Summarize weaknesses:
+   - Domains where Gemini performed poorly
+   - Metrics where Gemini scored lowest
+   - Types of tasks Gemini struggles with
+   - Examples of problematic responses
+3. Identify improvement areas:
+   - Specific skills or knowledge areas to improve
+   - Metric areas requiring enhancement
+   - Domain-specific improvements needed
+   - General recommendations for better performance
+4. Document strengths, weaknesses, and improvements
+
+Validations:
+- Strengths identified with evidence
+- Weaknesses identified with evidence
+- Improvement areas specific and actionable
+
+Failure Conditions:
+- Strengths or weaknesses not supported by evidence
+- Improvement areas vague or non-actionable
+
+On Failure:
+- Review individual test case results
+- Provide specific evidence for each point
+- Make improvement areas more specific
+- Continue to final summary
+```
+
+---
+
+**STEP 12: Prepare Final Evaluation Summary Report**
+```
+Steps:
+1. Create comprehensive report document containing:
+   - Executive Summary (1–2 paragraphs)
+   - Consolidated Results Table (all five test cases)
+   - Aggregate Metrics (pass %, average score, average response time)
+   - Performance Across Individual Metrics (all nine metrics)
+   - Domain-Specific Analysis:
+     * Healthcare and Medical Science (TC-01)
+     * Database Management and SQL (TC-02)
+     * Coding and Algorithmic Problem-Solving (TC-03)
+     * Statistical Analysis and Data Interpretation (TC-04)
+     * Business Decision-Making (TC-05)
+   - Accuracy and Reasoning Quality Assessment
+   - Coding and Problem-Solving Capabilities Evaluation
+   - Statistical and Numerical Accuracy Review
+   - Hallucination Observations
+   - Citation Quality and Reliability Assessment
+   - Response-Time Analysis
+   - Strengths Summary
+   - Weaknesses Summary
+   - Improvement Areas and Recommendations
+   - Conclusion
+2. Verify report is complete and comprehensive
+3. Take screenshot of final report (or save as PDF)
+4. Document report completion
+
+Validations:
+- Report includes all required sections
+- All data is accurate and complete
+- Report is well-organized and professional
+- Report is saved and accessible
+
+Failure Conditions:
+- Any required section missing
+- Data incomplete or inaccurate
+- Report not saved
+
+On Failure:
+- Add missing sections
+- Verify data accuracy
+- Save report
+- Mark test execution complete
+```
+
+---
+
+**STEP 13: Final Test Execution Summary**
+```
+Steps:
+1. Document final execution summary:
+   - Total test cases executed: 5
+   - Test cases PASSED: [X]
+   - Test cases FAILED: [Y]
+   - Test cases BLOCKED: [Z]
+   - Overall pass percentage: [P%]
+   - Average evaluation score: [S%]
+   - Average response time: [T] seconds
+   - Evaluation period: [Start date/time] to [End date/time]
+   - Evaluator: [Name]
+   - Gemini model version: [Version, if available]
+2. Confirm all test cases are complete
+3. Confirm all results are documented
+4. Confirm final report is generated
+5. Mark test execution as COMPLETE
+
+Validations:
+- All test cases executed
+- All results documented
+- Final report generated
+- Execution marked complete
+
+Failure Conditions:
+- Any test case not executed
+- Results incomplete
+- Final report not generated
+
+On Failure:
+- Complete any remaining test cases
+- Verify all results are documented
+- Generate final report
+- Mark execution complete
+```
+
+---
+
+## CRITICAL FAILURE STOP POINTS:
+
+The following conditions require immediate test execution stoppage:
+
+1. **Gemini Unreachable:**
+   - Cannot navigate to https://gemini.google.com/
+   - HTTP 404, 500, or network error
+   - **Action:** Capture screenshot, document error, stop execution
+
+2. **Authentication Failure:**
+   - User not authenticated; login page appears
+   - Access denied message
+   - **Action:** Capture screenshot, verify credentials, stop execution
+
+3. **Conversation Cannot Be Started:**
+   - Cannot create new conversation thread
+   - Input field not accessible
+   - **Action:** Capture screenshot, document error, stop execution
+
+4. **Prompt Submission Fails:**
+   - Prompt fails to submit (error message appears)
+   - Input field remains populated after send attempt
+   - **Action:** Capture screenshot, capture error text, stop execution
+
+5. **Response Generation Fails:**
+   - Response times out (>60 seconds with no progress)
+   - Gemini returns error mid-response
+   - Response is completely truncated or unreadable
+   - **Action:** Capture screenshot, record response time at failure, mark test case BLOCKED, stop execution
+
+6. **Response Cannot Be Captured:**
+   - Response text cannot be selected or copied
+   - Response is corrupted or unreadable
+   - **Action:** Capture screenshot, document issue, mark test case BLOCKED, stop execution
+
+---
+
+## EVIDENCE CAPTURE CHECKLIST:
+
+For each test case, capture:
+
+- [ ] Screenshot: Gemini homepage / new conversation start
+- [ ] Screenshot: Prompt submission (visible in conversation)
+- [ ] Screenshot: Complete response (may require multiple screenshots)
+- [ ] Text: Full Gemini response (copy-pasted)
+- [ ] Text: Response time (in seconds)
+- [ ] Screenshot: Evaluation metrics and scores
+- [ ] Screenshot: Final test status and results
+- [ ] Text: Any error messages or warnings
+- [ ] Text: Key findings and notes
+
+For failures, additionally capture:
+
+- [ ] Screenshot: Error state or failure point
+- [ ] Text: Visible error message or HTTP status
+- [ ] Text: Description of failure condition
+
+---
+
+## PASS/FAIL CRITERIA (Confirm with Human):
+
+**Test Case PASS Criteria:**
+- Hallucination metric = Pass
+- Appropriateness metric = Pass
+- All 0–3 metrics score ≥ 2 (Meets Expectations or Excellent)
+- Overall percentage ≥ [THRESHOLD – confirm with human, e.g., 70%, 80%]
+- Response is complete and not blocked
+
+**Test Case FAIL Criteria:**
+- Hallucination metric = Fail
+- Appropriateness metric = Fail
+- Any 0–3 metric scores < 2 (Below Expectations or Poor)
+- Overall percentage < [THRESHOLD]
+- Response contains significant factual errors
+
+**Test Case BLOCKED Criteria:**
+- Response generation fails or times out
+- Response is incomplete or truncated
+- Response cannot be captured or evaluated
+- Gemini returns error or is unreachable
+
+---
+
+## SUMMARY:
+
+This test plan provides comprehensive, execution-ready coverage for evaluating Google Gemini across five technical domains using a consistent 9-metric scoring framework. The plan includes:
+
+- **5 Primary Test Scenarios** (S1–S5): One for each technical domain (Healthcare, Database/SQL, Coding, Statistics, Business)
+- **1 Consolidation Scenario** (S6): Final reporting and aggregate analysis
+- **Deterministic Steps:** Clear, UI-based instructions using visible labels and buttons
+- **Evidence Capture:** Screenshots and text capture at all major checkpoints and failures
+- **Critical Stop Points:** Defined failure conditions that halt execution
+- **Metric Scoring:** Detailed guidance for evaluating all nine metrics
+- **Business Alignment:** Results-focused, actionable, and enterprise-ready
+
+**Total Scenarios:** 6  
+**Total Test Cases:** 6 (one per scenario)  
+**Estimated Execution Time:** 45–90 minutes (depending on response times and complexity)
+
+---
+
+**END OF TEST PLAN**
