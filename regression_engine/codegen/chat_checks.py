@@ -20,11 +20,19 @@ POINT_COUNT = re.compile(
     re.IGNORECASE,
 )
 WORD_LIMIT = re.compile(
-    r"\b(?:no more than|at most|<=|≤)\s*(\d+)\s+words?\b|\beach\s+point\s+contains\s+no\s+more\s+than\s+(\d+)\s+words?\b",
+    r"(?:no more than|at most|<=|≤)\s*(\d+)\s+words?"
+    r"|\beach\s+(?:bullet\s+)?point\s+contains\s+no\s+more\s+than\s+(\d+)\s+words?"
+    r"|\b(\d+)\s+words?\s+or\s+fewer\b",
     re.IGNORECASE,
 )
-NO_INTRO = re.compile(r"\bno introduction\b|\bwithout an introduction\b|\bintroduction or conclusion\b", re.IGNORECASE)
-NO_CONCLUSION = re.compile(r"\bno conclusion\b|\bwithout a conclusion\b|\bintroduction or conclusion\b", re.IGNORECASE)
+NO_INTRO = re.compile(
+    r"\bno introduction\b|\bwithout an introduction\b|\bintroduction or conclusion\b|\bno intro\b",
+    re.IGNORECASE,
+)
+NO_CONCLUSION = re.compile(
+    r"\bno conclusion\b|\bwithout a conclusion\b|\bintroduction or conclusion\b|\bintro/conclusion\b|\bno intro\b",
+    re.IGNORECASE,
+)
 NEEDS_SOURCE = re.compile(r"\b(date or source|source reference|credible source|as of)\b", re.IGNORECASE)
 FORBIDDEN = re.compile(
     r"\b(?:does not|do not|must not|never)\s+(?:invent|claim|mention|include|confuse)\s+(.{3,80})",
@@ -53,14 +61,24 @@ def plan_text(case: TestCase) -> str:
     return "\n".join([*case.expected_results, *[step.expected_result or "" for step in case.steps]])
 
 
+PROCESS_WORDS = {
+    "prompt", "screenshot", "prior", "semantic", "information", "formatting", "explanation",
+    "criterion", "criteria", "metric", "metrics", "accuracy", "completeness", "passed", "failed",
+    "partial", "human", "guidance", "target", "seconds", "second", "recorded", "record",
+}
+
+
 def required_facts(case: TestCase) -> list[str]:
     prompt = prompt_text(case).lower()
+    text = "\n".join(case.expected_results)
     found: list[str] = []
-    for match in FACTS.finditer(plan_text(case)):
+    for match in FACTS.finditer(text):
         fact = match.group(0).strip(" .,")
-        if len(fact) < 2 or fact.lower() in NOT_FACTS or fact.lower() in prompt:
+        if fact.endswith(("'s", "’s")):
+            fact = fact[:-2]
+        if len(fact) < 2 or fact.lower() in NOT_FACTS or fact.lower() in PROCESS_WORDS or fact.lower() in prompt:
             continue
-        if re.search(rf"\b{re.escape(fact)}\s+(?:words?|points?|numbered)\b", plan_text(case), re.IGNORECASE):
+        if re.search(rf"\b{re.escape(fact)}\s+(?:words?|points?|numbered)\b", text, re.IGNORECASE):
             continue
         if fact not in found:
             found.append(fact)

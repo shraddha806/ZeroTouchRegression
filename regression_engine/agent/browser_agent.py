@@ -71,7 +71,7 @@ logger = logging.getLogger(__name__)
 HARD_TIMEOUT_GRACE_S = 60
 MIN_STEP_BUDGET_S = 5
 CLEANUP_TIMEOUT_S = 30
-MAX_CELL_OUTPUT = 2000
+MAX_CELL_OUTPUT = 8000
 
 
 @dataclass

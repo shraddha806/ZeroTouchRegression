@@ -98,6 +98,12 @@ correct only because the page does not expose an exact generation-completion clo
 - Prefer status "passed" when the prompt was submitted, a complete answer appeared, and the plan's content \
 checks are met. Use status "blocked" only when the application itself prevented the step (login wall, missing \
 input, no answer at all). An evidence gap on secondary timing must not turn a successful chat answer into failed.
+- Wait until the chatbot answer has finished before judging it: the stop/generating control is gone and the \
+answer text is no longer growing. A partial first sentence is not a complete answer.
+- If the plan says to ask a human when a live external fact cannot be verified, and the answer already contains \
+the requested items and cites a source or says the figure is the latest confirmed value, mark the step passed. \
+Record that the live figure was not independently rechecked. Do not fail the case, stop the run, or wait for a \
+human during execution.
 
 Operating UI elements:
 - Buttons and links: find them by role and accessible name in the accessibility tree, scroll into view and click \

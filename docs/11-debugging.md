@@ -16,6 +16,7 @@
 | Why is a chatbot timing/quality clause not asserted in the script? | Expected: AI-judged clauses (timing, coherence, hallucination, instruction adherence) are recorded as `# AI-judged` / `# AI-verified` notes when the AI run already passed; scripts assert only scriptable UI/facts |
 | What did recovery conclude? | `output/reports/recovery_<rec>_<plan>.json`, `output/recovery/<rec>/<plan>/<case>/attempt_N/` (`analysis_prompt.md` is exactly what the LLM saw) |
 | Unexpected crash in a case | `output/pipeline/<run>/<plan>/<case>/error.log` |
+| What the AI agent did, printed while the run is going | the terminal: each step prints expected result, actual result, checks, agent code, agent output, page URL and the failure reason |
 | More engine logging | `ZTR_LOG_LEVEL=DEBUG` |
 | See the browser | `--headed` (or `ZTR_HEADLESS=false`) |
 

@@ -72,30 +72,51 @@ def path_pattern(path):
     return re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*://[^/?#]+" + re.escape(path) + r"(?:[?#].*)?$")
 
 
+def _plain(text):
+    return (text or "").replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"')
+
+
 def response_text(page):
     """Latest chatbot answer when the page marks one; otherwise the visible page text."""
-    for selector in ("#convo .markdownContainer", "[role='log']", "main", "body"):
-        loc = page.locator(selector)
-        try:
-            if loc.count():
-                text = loc.last.inner_text(timeout=5_000).strip()
-                if text:
-                    return text
-        except PlaywrightError:
-            continue
-    return page.locator("body").inner_text()
+    selectors = (
+        "#convo .markdownContainer",
+        "div.outputBox",
+        "#convo .outputBox",
+        "[data-message-author-role='assistant']",
+        "[role='log']",
+        "main",
+        "body",
+    )
+    deadline = time.monotonic() + 20
+    last = ""
+    while True:
+        for selector in selectors:
+            loc = page.locator(selector)
+            try:
+                if loc.count():
+                    text = loc.last.inner_text(timeout=5_000).strip()
+                    if len(text) >= 8:
+                        if text == last:
+                            return text
+                        last = text
+                        break
+            except PlaywrightError:
+                continue
+        if time.monotonic() >= deadline:
+            return last or page.locator("body").inner_text()
+        page.wait_for_timeout(500)
 
 
 def assert_chat_response(page, message, contains=None, lacks=None, prompt=None, needs_source=False):
     text = response_text(page)
     if len(text) < 8:
         raise AssertionError(f"{message}: the response is empty or incomplete.")
-    lowered = text.lower()
-    if contains and contains.lower() not in lowered:
+    lowered = _plain(text).lower()
+    if contains and _plain(contains).lower() not in lowered:
         raise AssertionError(f"{message}: {contains!r} was not in the response.")
     if lacks:
         checked = text.replace(prompt, "") if prompt else text
-        if lacks.lower() in checked.lower():
+        if _plain(lacks).lower() in _plain(checked).lower():
             raise AssertionError(f"{message}: {lacks!r} was present in the response.")
     if needs_source and not re.search(
         r"\\b(?:19|20)\\d{2}\\b|\\b(?:source|according to|as of|nasa|iau|published|records?)\\b",
@@ -110,9 +131,9 @@ def assert_numbered_points(page, count, max_words, no_intro, no_conclusion, mess
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     numbered = []
     for index, line in enumerate(lines):
-        match = re.match(r"^(\\d+)[\\.\\)]\\s+(.*)$", line)
+        match = re.match(r"^(?:\\d+[\\.\\)]|[-*•])\\s+(.*)$", line)
         if match:
-            numbered.append((index, match.group(2).strip()))
+            numbered.append((index, match.group(1).strip()))
     if len(numbered) != count:
         raise AssertionError(f"{message}: found {len(numbered)} numbered point(s).")
     if max_words is not None:

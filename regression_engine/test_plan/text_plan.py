@@ -32,11 +32,14 @@ from typing import Any
 
 from regression_engine.models import Severity, ValidationIssue
 
-CASE_HEADING = re.compile(r"^###\s+TEST CASE\s+([^\s:]+)\s*:\s*(.+?)\s*$", re.MULTILINE)
+CASE_HEADING = re.compile(
+    r"^(?:###\s+TEST CASE|\*\*TEST CASE)\s+([^\s:]+)\s*:\s*(.+?)(?:\*\*)?\s*$",
+    re.MULTILINE,
+)
 STEP_HEADING = re.compile(r"^\*\*STEP\s+(\d+)\s*:\s*(.+?)\*\*\s*$", re.MULTILINE)
 LABEL = re.compile(r"^\*\*([^*]+?):\*\*\s*$")
 SECTION = re.compile(r"^##\s+(?!#)(.+?)\s*$", re.MULTILINE)
-REPORT_STEP = re.compile(r"summary report|generate .*report", re.IGNORECASE)
+REPORT_STEP = re.compile(r"summary report|generate .*report|record test case result", re.IGNORECASE)
 ITEM = re.compile(r"^\s*(?:[-*]|\d+\.)\s+(.*\S)\s*$")
 
 

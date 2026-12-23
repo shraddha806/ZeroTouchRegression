@@ -19,7 +19,12 @@ OPENS_APP = re.compile(
     re.IGNORECASE,
 )
 NOT_A_PAGE_STATE = re.compile(
-    r"\b(fresh|cleared|previous test case|previous conversation|guest|no prior|logged in|login)\b",
+    r"\b(fresh|cleared|previous test case|previous conversation|guest|no prior|logged in|login|"
+    r"new conversation|new session|chat history)\b",
+    re.IGNORECASE,
+)
+FRESH_CHAT = re.compile(
+    r"\b(new conversation|fresh conversation|clear(?:ed)? (?:the )?chat|new session|chat history)\b",
     re.IGNORECASE,
 )
 PAGE_STATE = re.compile(
@@ -37,6 +42,12 @@ def opens_application(case: TestCase) -> bool:
     return bool(case.steps and OPENS_APP.search(case.steps[0].description))
 
 
+def starts_fresh_chat(case: TestCase) -> bool:
+    """A chatbot case that starts its own conversation does not replay the previous case."""
+    parts = [*case.preconditions, *(step.description for step in case.steps[:1])]
+    return bool(FRESH_CHAT.search("\n".join(parts)))
+
+
 def needs_page_state(case: TestCase) -> bool:
     for precondition in case.preconditions:
         if NOT_A_PAGE_STATE.search(precondition):
@@ -49,7 +60,7 @@ def needs_page_state(case: TestCase) -> bool:
 def setup_cases(plan: TestPlan, case: TestCase) -> list[TestCase]:
     """Earlier cases of the same scenario whose steps establish this case's page state."""
     key = scenario_key(case.id)
-    if key is None or opens_application(case) or not needs_page_state(case):
+    if key is None or opens_application(case) or starts_fresh_chat(case) or not needs_page_state(case):
         return []
     earlier = []
     for other in plan.test_cases:

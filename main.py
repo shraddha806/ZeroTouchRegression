@@ -236,16 +236,9 @@ def new_run_id() -> str:
 
 
 def print_step_update(case: TestCaseResult, step: StepResult) -> None:
-    label = f"[{step.status.value.upper():7}] {step.step_id}"
-    if step.status == Status.RUNNING:
-        print(f"  {label}  {step.description}", flush=True)
-        return
-    detail = f" ({step.duration_ms / 1000:.1f}s)" if step.duration_ms else ""
-    print(f"  {label}{detail}", flush=True)
-    if step.actual_result and step.status != Status.SKIPPED:
-        print(f"            actual: {step.actual_result}")
-    if step.error:
-        print(f"            reason: {step.error}")
+    from regression_engine.reporting.console import print_step_update as _print_step_update
+
+    _print_step_update(case, step)
 
 
 def print_generation(result: GenerationResult) -> None:
@@ -279,11 +272,9 @@ async def execute_cases(plans: list[TestPlan], settings, llm, run_id: str,
                     break
             assert result is not None
             results.append(result)
-            for check in result.expected_results:
-                mark = {True: "met", False: "NOT MET", None: "unverified"}[check.met]
-                print(f"  expected [{mark}] {check.expected}: {check.actual}")
-            if result.error:
-                print(f"  error: {result.error}")
+            from regression_engine.reporting.console import print_ai_result
+
+            print_ai_result(result)
             print(f"  => {result.status.value.upper()} in {result.duration_ms / 1000:.1f}s  ({result.artifacts_dir})")
             if result.locators_file:
                 print(f"  locators: {result.locators_file}")
@@ -659,6 +650,9 @@ COMMANDS = {
 
 def main(argv: list[str] | None = None) -> int:
     load_dotenv()
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] not in COMMANDS and argv[0] not in ("-h", "--help", "--version"):
         argv.insert(0, "run")  # python main.py --plan FILE  ==  python main.py run --plan FILE

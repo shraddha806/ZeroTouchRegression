@@ -32,6 +32,8 @@ def test_amazon_later_cases_replay_earlier_plan_steps(tmp_path):
 def test_deepai_cases_stay_independent(tmp_path):
     plan = reader(tmp_path).read(ROOT / "test_plans" / "DeepAI.txt")
     assert all(setup_cases(plan, case) == [] for case in plan.test_cases)
+    later = reader(tmp_path).read(ROOT / "test_plans" / "R-DeepAI-01.txt")
+    assert all(setup_cases(later, case) == [] for case in later.test_cases)
     before = case_fingerprint(plan, plan.get_test_case("S1-TC2"))
     assert len(before) == 16
 

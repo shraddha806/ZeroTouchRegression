@@ -1,0 +1,741 @@
+# Sauce Demo - E-Commerce Shopping Cart & Checkout Test Plan
+
+**OBJECTIVE:**
+Validate that customers can successfully browse products, manage shopping cart items (add/remove), and proceed through checkout with accurate pricing on the Sauce Demo e-commerce website.
+
+**BASE_URL:** https://sauce-demo.myshopify.com/
+**Email Address:** shraddhashhraddhs@gmail.com
+**Password:**12345
+---
+
+## ASSUMPTIONS & QUESTIONS FOR HUMAN:
+
+1. **Authentication:** Should we test with a specific user account (standard_user, problem_user, performance_glitch_user, etc.) or is standard_user sufficient?
+2. **Payment Processing:** Does checkout require actual payment submission, or do we validate the checkout page loads and order summary displays?
+3. **Inventory:** Are there specific products to test, or should we use any available product?
+4. **Cart Persistence:** Should we validate cart persists across page navigation or session refresh?
+
+---
+
+## GLOBAL PRECONDITIONS:
+
+- Browser: Chrome/Firefox/Safari (latest stable)
+- Network: Stable internet connection
+- Base URL is accessible and homepage loads within 5 seconds
+- No pre-existing cart state (clear browser cache/cookies before test execution)
+- Test user credentials available (if authentication required)
+
+---
+
+## TEST DATA:
+
+| Data Element | Value | Notes |
+|---|---|---|
+| Test User | standard_user | Default Sauce Demo user |
+| Test Password | secret_sauce | Default Sauce Demo password |
+| Product 1 | Sauce Labs Backpack | Mid-range price item |
+| Product 2 | Sauce Labs Bike Light | Lower-price item |
+| Expected Cart Behavior | Add/Remove/Persist | Validate state management |
+
+---
+
+## GLOBAL EVIDENCE CAPTURE:
+
+- **Screenshot at:** Homepage load, product detail page, cart page, checkout page, order confirmation
+- **On Failure:** Immediate screenshot + visible error/toast text capture
+- **Critical Failures:** Stop execution if homepage unreachable, login fails, or checkout submit fails when expected to succeed
+
+---
+
+## SCENARIOS:
+
+==================================================
+**SCENARIO S1: Complete Shopping Flow - Add Products to Cart and Proceed to Checkout** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate the core business flow: customer logs in, browses products, adds items to cart, verifies cart contents, and proceeds to checkout with correct pricing.
+
+---
+
+### TEST CASE S1-TC1: Login and Homepage Verification
+---
+
+**Preconditions:**
+- Browser is open and cache/cookies cleared
+- Base URL is accessible
+
+**Test Data:**
+- Username: standard_user
+- Password: secret_sauce
+
+**Expected Result (high level):**
+- User successfully authenticates
+- Homepage displays product inventory grid
+- Cart icon visible in header (shows 0 items initially)
+
+---
+
+**STEP 1: Navigate to Sauce Demo Homepage**
+```
+Steps:
+1. Open browser
+2. Navigate to https://www.saucedemo.com/
+3. Wait for page to load (max 5 seconds)
+
+Validations:
+- Page title contains "Swag Labs" or similar
+- Login form is visible with Username and Password fields
+- "Login" button is present and clickable
+
+Failure Conditions:
+- Page does not load within 5 seconds
+- Login form not visible
+- Base URL returns 404 or 5xx error
+
+On Failure:
+- Capture screenshot of page state
+- Capture browser console errors
+- Stop execution (critical)
+```
+
+---
+
+**STEP 2: Authenticate with Valid Credentials**
+```
+Steps:
+1. Click on Username field
+2. Enter "standard_user"
+3. Click on Password field
+4. Enter "secret_sauce"
+5. Click "Login" button
+6. Wait for page redirect (max 3 seconds)
+
+Validations:
+- Login button changes state or shows loading indicator
+- User is redirected to inventory/products page
+- No error toast or validation message appears
+- Cart icon visible in top-right header
+
+Failure Conditions:
+- Login fails with error message
+- User remains on login page
+- Error toast appears (e.g., "Username and password do not match")
+
+On Failure:
+- Capture screenshot
+- Capture visible error text
+- Stop execution (critical)
+```
+
+---
+
+**STEP 3: Verify Homepage Product Grid**
+```
+Steps:
+1. Observe the products page after successful login
+2. Verify product cards are displayed in grid layout
+3. Confirm each product card shows: product image, name, price, "Add to cart" button
+
+Validations:
+- At least 6 products visible (Sauce Demo standard inventory)
+- Each product has a visible price (e.g., "$9.99")
+- "Add to cart" button is present on each product card
+- Cart icon in header shows "0" or is empty
+
+Failure Conditions:
+- No products displayed
+- Product cards missing price or "Add to cart" button
+- Page layout broken or unresponsive
+
+On Failure:
+- Capture screenshot of products page
+- Stop execution (critical)
+```
+
+---
+
+### TEST CASE S1-TC2: Browse and Select Product Details
+---
+
+**Preconditions:**
+- User is logged in and on inventory page
+- At least one product is visible
+
+**Test Data:**
+- Product to select: "Sauce Labs Backpack"
+
+**Expected Result (high level):**
+- Product detail page loads with full information
+- Price, description, and quantity controls visible
+- "Add to cart" button available on detail page
+
+---
+
+**STEP 4: Click on Product to View Details**
+```
+Steps:
+1. Locate product card for "Sauce Labs Backpack"
+2. Click on product name or image (not the "Add to cart" button)
+3. Wait for product detail page to load (max 3 seconds)
+
+Validations:
+- Product detail page loads
+- Product name displayed prominently
+- Product price visible (e.g., "$29.99")
+- Product description/details visible
+- "Add to cart" button present on detail page
+- "Back to products" or similar navigation link visible
+
+Failure Conditions:
+- Product detail page does not load
+- Product information incomplete or missing
+- "Add to cart" button not visible
+
+On Failure:
+- Capture screenshot of detail page
+- Stop execution (critical)
+```
+
+---
+
+### TEST CASE S1-TC3: Add Product to Cart
+---
+
+**Preconditions:**
+- User is on product detail page for "Sauce Labs Backpack"
+- "Add to cart" button is visible
+
+**Test Data:**
+- Product: Sauce Labs Backpack
+- Quantity: 1 (default)
+
+**Expected Result (high level):**
+- Product is added to cart
+- "Add to cart" button changes to "Remove from cart" (or similar state change)
+- Cart icon in header updates to show "1" item
+- Success toast or confirmation message appears
+
+---
+
+**STEP 5: Add Product to Cart**
+```
+Steps:
+1. Click "Add to cart" button on product detail page
+2. Wait for action to complete (max 2 seconds)
+3. Observe button state change and cart icon update
+
+Validations:
+- Button text changes from "Add to cart" to "Remove from cart"
+- Cart icon in header now displays "1" (or item count)
+- Success toast message appears (e.g., "Product added to cart")
+- No error message displayed
+
+Failure Conditions:
+- Button state does not change
+- Cart count does not update
+- Error toast appears
+
+On Failure:
+- Capture screenshot
+- Capture visible toast/error text
+- Stop execution (critical)
+```
+
+---
+
+**STEP 6: Navigate Back to Inventory and Add Second Product**
+```
+Steps:
+1. Click "Back to products" link or inventory navigation
+2. Wait for inventory page to load (max 3 seconds)
+3. Locate "Sauce Labs Bike Light" product card
+4. Click "Add to cart" button on the product card (not the product name)
+5. Wait for action to complete (max 2 seconds)
+
+Validations:
+- Inventory page loads successfully
+- "Sauce Labs Bike Light" product card is visible
+- "Add to cart" button on this product changes to "Remove from cart"
+- Cart icon in header now displays "2" items
+- Success toast appears
+
+Failure Conditions:
+- Inventory page does not load
+- Product card not found
+- Cart count does not increment to 2
+- Error message appears
+
+On Failure:
+- Capture screenshot
+- Capture visible error text
+```
+
+---
+
+### TEST CASE S1-TC4: Verify Cart Contents and Pricing
+---
+
+**Preconditions:**
+- Two products added to cart (Backpack + Bike Light)
+- Cart icon shows "2" items
+
+**Test Data:**
+- Expected items: Sauce Labs Backpack ($29.99) + Sauce Labs Bike Light ($9.99)
+- Expected subtotal: $39.98 (before tax/shipping)
+
+**Expected Result (high level):**
+- Cart page displays both products
+- Quantities and prices are correct
+- Subtotal calculation is accurate
+- "Proceed to Checkout" button visible
+
+---
+
+**STEP 7: Open Shopping Cart**
+```
+Steps:
+1. Click on cart icon in header
+2. Wait for cart page to load (max 3 seconds)
+
+Validations:
+- Cart page loads successfully
+- Page title or heading indicates "Your Cart" or "Shopping Cart"
+- Both products are listed in cart
+- Each product shows: name, price, quantity, remove button
+- Subtotal or total price is displayed
+
+Failure Conditions:
+- Cart page does not load
+- Products not visible in cart
+- Cart appears empty when items were added
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+```
+
+---
+
+**STEP 8: Verify Cart Item Details and Pricing**
+```
+Steps:
+1. Observe cart items on cart page
+2. Verify "Sauce Labs Backpack" is listed with price $29.99
+3. Verify "Sauce Labs Bike Light" is listed with price $9.99
+4. Verify quantity for each item is "1"
+5. Observe subtotal or total price displayed
+
+Validations:
+- Backpack price: $29.99
+- Bike Light price: $9.99
+- Both quantities: 1 each
+- Subtotal displayed: $39.98 (or similar, depending on tax/shipping display)
+- "Proceed to Checkout" button visible and clickable
+- "Continue Shopping" button visible (optional)
+
+Failure Conditions:
+- Product prices incorrect
+- Quantities incorrect
+- Subtotal calculation wrong
+- Checkout button not visible
+
+On Failure:
+- Capture screenshot
+- Capture visible pricing details
+```
+
+---
+
+### TEST CASE S1-TC5: Proceed to Checkout
+---
+
+**Preconditions:**
+- Cart page is open with 2 items
+- Subtotal is verified as correct ($39.98)
+
+**Test Data:**
+- N/A
+
+**Expected Result (high level):**
+- Checkout page loads
+- Checkout form displays (shipping info, payment info, or order summary)
+- Order summary shows correct items and total
+
+---
+
+**STEP 9: Click Proceed to Checkout**
+```
+Steps:
+1. Click "Proceed to Checkout" button on cart page
+2. Wait for checkout page to load (max 3 seconds)
+
+Validations:
+- Checkout page loads successfully
+- Page title or heading indicates "Checkout" or "Order Summary"
+- Order summary visible with both products listed
+- Total price displayed
+- Checkout form fields visible (e.g., First Name, Last Name, Postal Code, or similar)
+
+Failure Conditions:
+- Checkout page does not load
+- Order summary missing or incomplete
+- Checkout form not visible
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+```
+
+---
+
+**STEP 10: Verify Checkout Order Summary**
+```
+Steps:
+1. Observe order summary section on checkout page
+2. Verify both products are listed with correct prices
+3. Verify total price is displayed correctly
+
+Validations:
+- "Sauce Labs Backpack" listed: $29.99
+- "Sauce Labs Bike Light" listed: $9.99
+- Total or subtotal: $39.98 (or with tax if applicable)
+- No unexpected charges or discrepancies
+
+Failure Conditions:
+- Products missing from summary
+- Prices incorrect
+- Total calculation wrong
+
+On Failure:
+- Capture screenshot
+- Capture visible pricing details
+```
+
+---
+
+==================================================
+**SCENARIO S2: Remove Product from Cart** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that customers can remove items from the cart and that the cart updates correctly (item removed, count decremented, total recalculated).
+
+---
+
+### TEST CASE S2-TC1: Remove Item from Cart and Verify Update
+---
+
+**Preconditions:**
+- User is logged in
+- Cart contains 2 items (Backpack $29.99 + Bike Light $9.99)
+- Cart page is open
+
+**Test Data:**
+- Item to remove: Sauce Labs Backpack
+- Expected cart after removal: 1 item (Bike Light $9.99)
+
+**Expected Result (high level):**
+- Remove button is clickable on cart item
+- Item is removed from cart
+- Cart count decrements to 1
+- Subtotal recalculates to $9.99
+- Success message or state change confirms removal
+
+---
+
+**STEP 1: Locate and Click Remove Button on Backpack**
+```
+Steps:
+1. On cart page, locate "Sauce Labs Backpack" product row
+2. Locate "Remove" button associated with this item
+3. Click "Remove" button
+4. Wait for cart to update (max 2 seconds)
+
+Validations:
+- Remove button is visible and clickable
+- Backpack product row disappears from cart
+- Cart icon in header updates from "2" to "1"
+- Success toast or confirmation message appears (optional)
+- No error message displayed
+
+Failure Conditions:
+- Remove button not found or not clickable
+- Item not removed from cart
+- Cart count does not decrement
+- Error message appears
+
+On Failure:
+- Capture screenshot
+- Capture visible error text
+```
+
+---
+
+**STEP 2: Verify Cart Contents After Removal**
+```
+Steps:
+1. Observe remaining items in cart
+2. Verify only "Sauce Labs Bike Light" is present
+3. Verify price is $9.99
+4. Verify subtotal is updated to $9.99
+
+Validations:
+- Only 1 product in cart (Bike Light)
+- Backpack is completely removed
+- Price: $9.99
+- Subtotal: $9.99
+- Cart icon shows "1" item
+
+Failure Conditions:
+- Backpack still visible in cart
+- Subtotal not recalculated
+- Cart count incorrect
+
+On Failure:
+- Capture screenshot
+```
+
+---
+
+==================================================
+**SCENARIO S3: Cart Persistence Across Navigation** [Type: Edge]
+==================================================
+
+**Intent:**
+Validate that cart contents persist when user navigates away from cart and returns (e.g., back to inventory, then back to cart).
+
+---
+
+### TEST CASE S3-TC1: Navigate Away and Return to Cart
+---
+
+**Preconditions:**
+- User is logged in
+- Cart contains 1 item (Bike Light $9.99)
+- Cart page is currently open
+
+**Test Data:**
+- Item in cart: Sauce Labs Bike Light ($9.99)
+
+**Expected Result (high level):**
+- User navigates back to inventory
+- User returns to cart
+- Cart still contains the same item with same price
+- No data loss or cart reset
+
+---
+
+**STEP 1: Navigate Back to Inventory**
+```
+Steps:
+1. Click "Continue Shopping" button or inventory link on cart page
+2. Wait for inventory page to load (max 3 seconds)
+
+Validations:
+- Inventory page loads successfully
+- Product grid is visible
+- Cart icon still shows "1" item (cart not cleared)
+
+Failure Conditions:
+- Inventory page does not load
+- Cart count reset to 0
+- Navigation link not found
+
+On Failure:
+- Capture screenshot
+```
+
+---
+
+**STEP 2: Return to Cart and Verify Contents**
+```
+Steps:
+1. Click cart icon in header
+2. Wait for cart page to load (max 3 seconds)
+3. Observe cart contents
+
+Validations:
+- Cart page loads
+- "Sauce Labs Bike Light" is still present
+- Price is still $9.99
+- Quantity is still 1
+- Cart icon shows "1" item
+
+Failure Conditions:
+- Cart is empty
+- Item missing
+- Price or quantity changed
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+```
+
+---
+
+==================================================
+**SCENARIO S4: Checkout with Incomplete Information** [Type: Negative]
+==================================================
+
+**Intent:**
+Validate that checkout form enforces required field validation and prevents submission with missing information.
+
+---
+
+### TEST CASE S4-TC1: Attempt Checkout Without Filling Required Fields
+---
+
+**Preconditions:**
+- User is on checkout page
+- Checkout form is visible with required fields (First Name, Last Name, Postal Code, etc.)
+- Cart contains items
+
+**Test Data:**
+- Leave all fields empty (or partially filled)
+
+**Expected Result (high level):**
+- Required field validation messages appear
+- Checkout submit button is disabled or submission fails
+- User remains on checkout page
+- Error message indicates which fields are required
+
+---
+
+**STEP 1: Attempt to Submit Checkout Form Without Data**
+```
+Steps:
+1. On checkout page, observe all form fields (First Name, Last Name, Postal Code, etc.)
+2. Leave all fields empty
+3. Click "Continue" or "Complete Purchase" button (or equivalent submit button)
+4. Wait for validation response (max 2 seconds)
+
+Validations:
+- Form submission is blocked or fails
+- Validation error message appears (e.g., "First Name is required")
+- User remains on checkout page
+- Cart items still visible
+- No order is created
+
+Failure Conditions:
+- Form submits with empty fields
+- No validation message appears
+- User is redirected away from checkout
+- Order is created with incomplete data
+
+On Failure:
+- Capture screenshot
+- Capture visible validation error text
+- Stop execution (critical)
+```
+
+---
+
+**STEP 2: Fill Required Fields and Verify Submit Succeeds**
+```
+Steps:
+1. Fill "First Name" field with "John"
+2. Fill "Last Name" field with "Doe"
+3. Fill "Postal Code" field with "12345"
+4. Click "Continue" or submit button
+5. Wait for page response (max 3 seconds)
+
+Validations:
+- Form submits successfully
+- No validation error messages appear
+- User is redirected to order confirmation or success page
+- Success message or order number displayed
+
+Failure Conditions:
+- Form does not submit
+- Validation error appears
+- User remains on checkout page
+
+On Failure:
+- Capture screenshot
+- Capture visible error text
+```
+
+---
+
+==================================================
+**SCENARIO S5: Empty Cart Checkout Attempt** [Type: Edge]
+==================================================
+
+**Intent:**
+Validate that system prevents checkout when cart is empty and provides appropriate user feedback.
+
+---
+
+### TEST CASE S5-TC1: Attempt Checkout with Empty Cart
+---
+
+**Preconditions:**
+- User is logged in
+- Cart is empty (no items added, or all items removed)
+
+**Test Data:**
+- N/A
+
+**Expected Result (high level):**
+- Checkout button is disabled or not visible when cart is empty
+- If user navigates to checkout URL directly, appropriate message appears
+- User is prevented from completing checkout with empty cart
+
+---
+
+**STEP 1: Verify Checkout Button State with Empty Cart**
+```
+Steps:
+1. Ensure cart is empty (remove all items if necessary)
+2. Navigate to cart page
+3. Observe checkout button state
+
+Validations:
+- "Proceed to Checkout" button is disabled (grayed out) or not visible
+- Message appears indicating "Cart is empty" or similar
+- No checkout form is displayed
+
+Failure Conditions:
+- Checkout button is enabled with empty cart
+- User can proceed to checkout form
+- No warning message displayed
+
+On Failure:
+- Capture screenshot
+```
+
+---
+
+**STEP 2: Attempt Direct Navigation to Checkout (if applicable)**
+```
+Steps:
+1. If checkout has a direct URL, attempt to navigate to it with empty cart
+2. Observe page response
+
+Validations:
+- User is redirected to cart page or inventory
+- Error message appears (e.g., "Your cart is empty")
+- Checkout form does not load
+
+Failure Conditions:
+- Checkout page loads with empty cart
+- User can submit order with no items
+
+On Failure:
+- Capture screenshot
+```
+
+---
+
+## EXECUTION NOTES:
+
+- **Total Scenarios:** 5 (core flow + cart management + edge cases + negative validation)
+- **Total Test Cases:** 9
+- **Estimated Execution Time:** 20–30 minutes (manual); 5–10 minutes (automated)
+- **Critical Failures:** Stop on login failure, homepage unreachable, checkout submit failure, or cart data loss
+- **Evidence:** Screenshot at every major checkpoint and on all failures; capture visible toast/error text
+
+---
+
+**END OF TEST PLAN**

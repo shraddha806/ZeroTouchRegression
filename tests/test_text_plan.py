@@ -15,6 +15,15 @@ def plan(tmp_path):
     return TestPlanReader(Settings(ZTR_OUTPUT_DIR=str(tmp_path)), env={}).read(FIXTURE)
 
 
+def test_bold_test_case_headings_are_read(tmp_path):
+    plan = TestPlanReader(Settings(ZTR_OUTPUT_DIR=str(tmp_path)), env={}).read(
+        Path(__file__).resolve().parents[1] / "test_plans" / "R-DeepAI-03.txt"
+    )
+    assert [case.id for case in plan.test_cases] == ["S1-TC1", "S2-TC1", "S3-TC1", "S4-TC1"]
+    assert plan.test_cases[0].steps[0].id == "S1"
+    assert all(step.description.splitlines()[0] != "Record Test Case Result" for case in plan.test_cases for step in case.steps)
+
+
 def test_plan_fields(plan):
     assert plan.plan_id == "AI-Chatbot-Eval-001"
     assert plan.suite.name == "AI Chatbot Evaluation Test Plan – DeepAI Chat"

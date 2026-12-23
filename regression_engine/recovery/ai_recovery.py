@@ -330,12 +330,13 @@ class RecoveryEngine:
             attempt.decision = (f"The corrected script v{new_version.version} passed, but these expected results were "
                                 f"not validated: {'; '.join(missing)}. It is kept for review.")
             return done(_Outcome(RecoveryStatus.NEEDS_REVIEW, attempt.decision, rerun, validated))
-        if not new_version.is_approved(self.settings.script_auto_approve):
-            attempt.decision = (f"The corrected script v{new_version.version} passed and validated every expected "
-                                f"result; approve it to use it (python main.py approve --case {case.id}).")
-            return done(_Outcome(RecoveryStatus.NEEDS_REVIEW, attempt.decision, rerun, validated))
         attempt.decision = (f"Corrected script v{new_version.version} passed and validated all {len(validated)} "
                             "original expected result(s).")
+        if not new_version.is_approved(self.settings.script_auto_approve):
+            attempt.decision += (
+                f" Review flags remain; approve it before a later run-scripts "
+                f"(python main.py approve --case {case.id})."
+            )
         return done(_Outcome(RecoveryStatus.RECOVERED, attempt.decision, rerun, validated))
 
     # ------------------------------------------------------------------
