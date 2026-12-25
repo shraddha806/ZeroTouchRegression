@@ -5,7 +5,8 @@ from pathlib import Path
 import pytest
 
 from regression_engine.config import Settings
-from regression_engine.test_plan import TestPlanReader, TestPlanReadError, TestPlanValidator
+from regression_engine.test_plan import TestPlanReader, TestPlanReadError, TestPlanValidator, build_agent_task
+from regression_engine.test_plan.text_plan import parse_text_plan
 
 FIXTURE = Path(__file__).parent / "fixtures" / "deepai_text_plan.txt"
 
@@ -65,6 +66,69 @@ def test_report_only_step_is_not_executed_but_reported(plan):
     messages = [i.message for i in result.warnings]
     assert any("open question" in m for m in messages)
     assert any("only compiles the report" in m for m in messages)
+
+
+def test_fenced_step_body_keeps_actions_and_validations():
+    raw, _ = parse_text_plan(
+        "# Sauce\n\n**BASE_URL:** https://sauce-demo.myshopify.com/\n\n"
+        "### TEST CASE S1-TC1: Login\n\n"
+        "**Test Data:**\n- Email Address: shopper@example.com\n\n"
+        "**STEP 2: Authenticate with Valid Credentials**\n"
+        "```\n"
+        "Steps:\n"
+        "1. Click the Log In link\n"
+        "2. Enter \"shopper@example.com\"\n"
+        "Validations:\n"
+        "- Account page is shown\n"
+        "Failure Conditions:\n"
+        "- Login fails\n"
+        "On Failure:\n"
+        "- Capture screenshot\n"
+        "```\n",
+        "sauce",
+    )
+    case = raw["test_cases"][0]
+    step = case["steps"][0]
+    assert case["test_data_notes"] == ["Email Address: shopper@example.com"]
+    assert step["description"].splitlines()[0] == "Authenticate with Valid Credentials"
+    assert '2. Enter "shopper@example.com"' in step["description"]
+    assert step["expected_result"] == "Account page is shown"
+    assert step["failure_conditions"] == ["Login fails"]
+    assert step["on_failure"] == ["Capture screenshot"]
+
+
+def test_sauce_plan_steps_reach_the_agent(tmp_path):
+    plan = TestPlanReader(Settings(ZTR_OUTPUT_DIR=str(tmp_path)), env={}).read(
+        Path(__file__).resolve().parents[1] / "test_plans" / "Sauce.txt"
+    )
+    case = plan.get_test_case("S1-TC1")
+    login = case.steps[1]
+    assert "sauce-demo.myshopify.com" in case.steps[0].description
+    assert "Sign In" in login.description
+    assert "standard_user" not in login.description
+    assert login.expected_result
+    task = build_agent_task(plan, case)
+    assert "Sign In" in task.steps[1].instruction
+    assert any("Email Address" in note for note in task.test_data_notes)
+
+
+def test_plain_book_plan_headings_are_read(tmp_path):
+    plan = TestPlanReader(Settings(ZTR_OUTPUT_DIR=str(tmp_path)), env={}).read(
+        Path(__file__).resolve().parents[1] / "test_plans" / "Book.txt"
+    )
+    assert plan.application_url == "https://books.toscrape.com/"
+    assert [case.id for case in plan.test_cases] == ["S1-TC1", "S2-TC1", "S3-TC1"]
+    case = plan.get_test_case("S1-TC1")
+    assert case.name == "Home Page Loads with Book List and Category Menu"
+    assert [step.id for step in case.steps] == ["S1", "S2", "S3"]
+    assert "Navigate to the home page URL." in case.steps[0].description
+    assert case.steps[0].expected_result
+    assert "Travel" in case.steps[2].description
+    assert case.preconditions
+    assert case.expected_results
+    assert "Browser is open and JavaScript is enabled." in plan.preconditions
+    result = TestPlanValidator().validate(plan)
+    assert result.is_valid
 
 
 def test_unsupported_text_layout(tmp_path):

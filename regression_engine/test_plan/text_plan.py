@@ -11,14 +11,16 @@ Recognized layout (as exported by Zero Touch):
     BASE_URL: https://...               -> application URL (also **BASE_URL:**)
     ## GLOBAL PRECONDITIONS  (bullets)  -> preconditions
     ## ASSUMPTIONS & QUESTIONS FOR HUMAN -> metadata.open_questions (reported as warnings)
-    ### TEST CASE <id>: <name>
-        **Preconditions:** (bullets)
+    ### TEST CASE <id>: <name>          (also **TEST CASE ...** or plain TEST CASE ...)
+        **Preconditions:** (bullets)      (plain `Preconditions:` is also read)
         **Test Data:** (bullets)          -> metadata.test_data_notes
         **Expected Result (high level):** (bullets) -> test case expected results
-        **STEP <n>: <title>**
+        **STEP <n>: <title>**            (plain `STEP <n>: <title>` is also read)
             **Steps:** (numbered list)    -> step description (title + the list, verbatim)
             **Validations:** (bullets)    -> step expected result
             **Failure Conditions:** / **On Failure:** -> step metadata
+        The same step sections may sit inside a fenced code block, with or
+        without the bold markers (`Steps:` as well as `**Steps:**`).
     | **Test Plan ID** | <id> |         -> plan id
 
 A STEP that only compiles the execution report ("... Summary Report") is not a
@@ -33,12 +35,26 @@ from typing import Any
 from regression_engine.models import Severity, ValidationIssue
 
 CASE_HEADING = re.compile(
-    r"^(?:###\s+TEST CASE|\*\*TEST CASE)\s+([^\s:]+)\s*:\s*(.+?)(?:\*\*)?\s*$",
+    r"^(?:#{1,3}\s+)?(?:\*\*)?TEST CASE\s+([^\s:]+)\s*:\s*(.+?)(?:\*\*)?\s*$",
     re.MULTILINE,
 )
-STEP_HEADING = re.compile(r"^\*\*STEP\s+(\d+)\s*:\s*(.+?)\*\*\s*$", re.MULTILINE)
+STEP_HEADING = re.compile(r"^(?:\*\*)?STEP\s+(\d+)\s*:\s*(.+?)(?:\*\*)?\s*$", re.MULTILINE)
 LABEL = re.compile(r"^\*\*([^*]+?):\*\*\s*$")
+PLAIN_LABEL = re.compile(
+    r"^(Preconditions|Test Data|Expected Result(?:\s*\([^)]*\))?|Steps|Validations|"
+    r"Failure Conditions|On Failure)\s*:\s*$",
+    re.IGNORECASE,
+)
+FENCE = re.compile(r"```[^\n]*\n(.*?)```", re.DOTALL)
 SECTION = re.compile(r"^##\s+(?!#)(.+?)\s*$", re.MULTILINE)
+LABEL_NAMES = {
+    "preconditions": "Preconditions",
+    "test data": "Test Data",
+    "steps": "Steps",
+    "validations": "Validations",
+    "failure conditions": "Failure Conditions",
+    "on failure": "On Failure",
+}
 REPORT_STEP = re.compile(r"summary report|generate .*report|record test case result", re.IGNORECASE)
 ITEM = re.compile(r"^\s*(?:[-*]|\d+\.)\s+(.*\S)\s*$")
 
@@ -55,7 +71,7 @@ def parse_text_plan(text: str, source_name: str) -> tuple[dict[str, Any], list[V
     text = text.replace("\r\n", "\n")
     cases = list(CASE_HEADING.finditer(text))
     if not cases:
-        raise TextPlanError("No '### TEST CASE <id>: <name>' sections found; this text layout is not supported.")
+        raise TextPlanError("No 'TEST CASE <id>: <name>' sections found; this text layout is not supported.")
     warnings: list[ValidationIssue] = []
 
     title = re.search(r"^#\s+(.+?)\s*$", text, re.MULTILINE)
@@ -122,7 +138,7 @@ def _case(case_id: str, name: str, body: str) -> tuple[dict[str, Any], list[dict
     for index, match in enumerate(steps_at):
         end = steps_at[index + 1].start() if index + 1 < len(steps_at) else len(body)
         number, title = match.group(1), match.group(2).strip()
-        parts = _labels(body[match.end():end])
+        parts = _labels(_step_source(body[match.end():end]))
         if REPORT_STEP.search(title):
             excluded.append({"number": number, "title": title, "steps": parts.get("Steps", [])})
             continue
@@ -138,14 +154,22 @@ def _case(case_id: str, name: str, body: str) -> tuple[dict[str, Any], list[dict
     return case, excluded
 
 
+def _step_source(block: str) -> str:
+    """Prefer the fenced step body when the plan wraps Steps/Validations in a code block."""
+    chunks = [chunk.strip("\n") for chunk in FENCE.findall(block) if chunk.strip()]
+    return "\n".join(chunks) if chunks else block
+
+
 def _labels(block: str) -> dict[str, list[str]]:
-    """`**Label:**` followed by list items -> {label: [items]} (nested items stay with their parent)."""
+    """`**Label:**` or a plain step label, followed by list items -> {label: [items]}."""
     found: dict[str, list[str]] = {}
     current: list[str] | None = None
     for line in block.splitlines():
-        label = LABEL.match(line.strip())
+        stripped = line.strip()
+        label = LABEL.match(stripped) or PLAIN_LABEL.match(stripped)
         if label:
-            current = found.setdefault(label.group(1).strip(), [])
+            name = label.group(1).strip()
+            current = found.setdefault(LABEL_NAMES.get(name.lower(), name), [])
             continue
         if current is None or line.strip() in ("", "---"):
             continue
@@ -159,7 +183,7 @@ def _labels(block: str) -> dict[str, list[str]]:
 
 def _sections(text: str) -> dict[str, str]:
     heads = list(SECTION.finditer(text))
-    return {m.group(1).strip().upper(): text[m.end():heads[i + 1].start() if i + 1 < len(heads) else len(text)]
+    return {m.group(1).strip().upper().rstrip(":").strip(): text[m.end():heads[i + 1].start() if i + 1 < len(heads) else len(text)]
             for i, m in enumerate(heads)}
 
 

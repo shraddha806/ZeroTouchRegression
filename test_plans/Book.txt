@@ -1,0 +1,408 @@
+# Book Demo - Browse and View Books
+OBJECTIVE:
+Validate that visitors can browse books by category and view book details (title, price, availability, rating) without authentication, and navigate between paginated results.
+
+BASE_URL: https://books.toscrape.com/
+
+USER STORY (verbatim):
+"""
+User story: browse and view a book
+As a visitor, I want to browse books by category and open a book's page, so that I can check its price and availability.
+Acceptance criteria
+Home page:
+ Given I open 
+ , then I see a list of books and a category menu, without logging in.
+Category:
+ When I click "Travel" in the menu, then the page heading says "Travel" and the books for that category are listed.
+Book details:
+ When I click a book's title, then I see its title, price, stock availability and star rating.
+Pagination:
+ Given I'm on the home page, when I click "next", then page 2 of the books appears.
+"""
+
+SUMMARY: Book Demo
+
+---
+
+## ASSUMPTIONS & QUESTIONS FOR HUMAN:
+
+1. **Home page URL**: The story references "Given I open" but does not specify the URL. Please provide the exact home page URL or public-facing entry point.
+2. **Category menu location**: Is the category menu a sidebar, dropdown, or horizontal navigation? Please clarify the UI structure.
+3. **Book record object**: Are books stored as a custom Salesforce object (e.g., `Book__c`) or a standard object? If unable to find it, ask the human for input.
+4. **Pagination control**: Is pagination a "Next" button, page number links, or infinite scroll? Please confirm the exact UI control.
+5. **Stock availability field**: What is the exact field label for stock/availability (e.g., "Stock", "Availability", "In Stock")? If unable to find it, ask the human for input.
+6. **Star rating display**: Is the star rating a visual component or text field? Please clarify the display format.
+7. **Public access**: Is this a public Lightning Experience page, a Community page, or a custom Visualforce/LWC component? If unable to find it, ask the human for input.
+
+---
+
+## GLOBAL PRECONDITIONS:
+
+- Browser is open and JavaScript is enabled.
+- No user is logged in (public/unauthenticated access).
+- Book records exist in the system with populated title, price, availability, and rating fields.
+- At least one book exists in the "Travel" category.
+- At least 2 pages of books exist (to test pagination).
+- The home page and category filtering are functional and accessible without authentication.
+
+---
+
+## TEST DATA:
+
+| Data Element | Value | Notes |
+|---|---|---|
+| Home Page | [URL to be provided by human] | Public entry point |
+| Category Name | Travel | As specified in acceptance criteria |
+| Expected Book Fields | Title, Price, Stock Availability, Star Rating | Required on book detail page |
+| Pagination Control | "Next" button | As specified in acceptance criteria |
+| Page 2 Indicator | Page 2 of books appears | Validation of pagination |
+
+---
+
+## GLOBAL EVIDENCE CAPTURE:
+
+- Capture screenshot at each major checkpoint (home page load, category filter applied, book detail page opened, pagination triggered).
+- Capture screenshot on every test failure.
+- Capture visible toast messages, validation errors, and inline error text where applicable.
+- Capture page heading text to validate category filter application.
+- Capture book detail fields to validate all required information is displayed.
+
+---
+
+## SCENARIOS:
+
+==================================================
+SCENARIO S1: Home Page Load and Browse Books with Category Menu [Type: Positive]
+==================================================
+Intent:
+- Validate that the home page loads without authentication and displays a list of books with a category menu visible.
+- Confirm the page is accessible to unauthenticated visitors and all core UI elements are present.
+
+TEST CASES:
+------------------------------------------
+TEST CASE S1-TC1: Home Page Loads with Book List and Category Menu
+------------------------------------------
+Preconditions:
+- Browser is open.
+- No user is logged in.
+- Book records exist in the system.
+
+Test Data:
+- Home page URL: [To be provided by human]
+
+Expected Result (high level):
+- Home page loads successfully without authentication.
+- A list of books is visible with at least 3 books displayed.
+- A category menu is visible and contains "Travel" category.
+- No login is required to access the page.
+
+--------------------------------------------------
+STEP 1: Navigate to Home Page
+--------------------------------------------------
+Steps:
+1. Open browser.
+2. Navigate to the home page URL.
+3. Wait for page to fully load (all book records rendered, no loading spinners visible).
+
+Validations:
+- Page title or heading is visible.
+- HTTP status is 200 (no 403/401 errors).
+- Book list is rendered with at least 3 books visible.
+- Category menu is visible on the page.
+- No authentication prompt or login form is displayed.
+
+Failure Conditions:
+- Page returns 403 Forbidden or 401 Unauthorized.
+- Page does not load within 10 seconds.
+- Book list is empty or not rendered.
+- Category menu is not visible.
+- Login form or authentication prompt appears.
+
+On Failure:
+- Capture screenshot of page.
+- Capture browser console errors (F12 > Console tab).
+- Capture HTTP response status.
+- **Stop execution** (critical failure: cannot reach required page).
+
+--------------------------------------------------
+STEP 2: Verify Book List Content and Formatting
+--------------------------------------------------
+Steps:
+1. Inspect the book list container.
+2. Verify each book entry displays at minimum: title and one additional field (price or availability).
+3. Confirm book titles are clickable links.
+
+Validations:
+- At least 3 books are visible in the list.
+- Each book entry contains a clickable title link.
+- Book entries are formatted consistently and readable.
+- Book list is not empty or broken.
+
+Failure Conditions:
+- Fewer than 3 books are visible.
+- Book titles are not clickable.
+- Book list formatting is broken or unreadable.
+- Book entries display incomplete or malformed data.
+
+On Failure:
+- Capture screenshot of book list.
+- Capture visible error or validation text.
+
+--------------------------------------------------
+STEP 3: Verify Category Menu Visibility and Content
+--------------------------------------------------
+Steps:
+1. Locate the category menu on the page (sidebar, dropdown, or horizontal navigation).
+2. Verify "Travel" category is listed in the menu.
+3. Confirm category menu items are clickable.
+
+Validations:
+- Category menu is visible and accessible.
+- "Travel" category is present in the menu.
+- Category menu items are clickable and not disabled.
+- Menu structure is clear and readable.
+
+Failure Conditions:
+- Category menu is not visible.
+- "Travel" category is not in the menu.
+- Category menu items are not clickable or are disabled.
+- Menu structure is broken or unclear.
+
+On Failure:
+- Capture screenshot of category menu area.
+- Capture visible error text.
+
+---
+
+==================================================
+SCENARIO S2: Filter by Travel Category and View Book Details [Type: Positive]
+==================================================
+Intent:
+- Validate that clicking the "Travel" category filters the book list and clicking a book title opens the detail page with all required fields (title, price, availability, rating).
+- Confirm category filtering and book detail page functionality work end-to-end.
+
+TEST CASES:
+------------------------------------------
+TEST CASE S2-TC1: Apply Travel Filter and Open Book Detail Page
+------------------------------------------
+Preconditions:
+- Home page is loaded.
+- Book list and category menu are visible.
+- At least one book exists in the "Travel" category.
+
+Test Data:
+- Category: Travel
+- Required book detail fields: Title, Price, Stock Availability, Star Rating
+
+Expected Result (high level):
+- Page heading changes to "Travel" after category click.
+- Book list updates to show only Travel category books.
+- Clicking a book title opens the detail page with all required fields populated.
+
+--------------------------------------------------
+STEP 1: Click Travel Category and Verify Filter Applied
+--------------------------------------------------
+Steps:
+1. Locate the "Travel" link/button in the category menu.
+2. Click on "Travel".
+3. Wait for page to update (typically 1-3 seconds, no loading spinners visible).
+
+Validations:
+- "Travel" category is highlighted or marked as active (if applicable).
+- Page heading updates to display "Travel".
+- Book list refreshes with filtered results.
+- At least one book is visible in the filtered list.
+
+Failure Conditions:
+- "Travel" category link is not clickable.
+- Page heading does not change to "Travel".
+- Book list does not update or remains empty.
+- Page throws an error or displays error message.
+
+On Failure:
+- Capture screenshot of page after click.
+- Capture page heading text.
+- Capture visible error or validation text.
+- Capture browser console errors.
+
+--------------------------------------------------
+STEP 2: Click Book Title and Open Detail Page
+--------------------------------------------------
+Steps:
+1. Locate the first book in the filtered Travel list.
+2. Click on the book's title link.
+3. Wait for the detail page to load (typically 2-5 seconds).
+
+Validations:
+- Book detail page URL is different from home page URL.
+- Page heading or title displays the book's title.
+- Page content is fully rendered and readable.
+- No error messages or broken elements are visible.
+
+Failure Conditions:
+- Book title link is not clickable.
+- Detail page does not load within 10 seconds.
+- Page returns an error (404, 500, etc.).
+- Page loads but content is blank or broken.
+
+On Failure:
+- Capture screenshot of detail page.
+- Capture page URL.
+- Capture visible error text or HTTP status.
+- Capture browser console errors.
+- **Stop execution** (critical failure: cannot open required detail page).
+
+--------------------------------------------------
+STEP 3: Verify All Required Book Detail Fields
+--------------------------------------------------
+Steps:
+1. Locate and read the book title field.
+2. Locate and read the price field.
+3. Locate and read the stock availability field.
+4. Locate and read the star rating field.
+
+Validations:
+- Book title field is visible and displays a non-empty value.
+- Price field is visible and displays a valid price value (e.g., $XX.XX or numeric).
+- Stock availability field is visible and displays a readable value (e.g., "In Stock", "Out of Stock", or quantity).
+- Star rating field is visible and displays a valid rating (e.g., 4.5/5 or star visual).
+- All fields are clearly labeled and readable.
+
+Failure Conditions:
+- Any required field (title, price, availability, rating) is not visible.
+- Any required field displays an empty or null value.
+- Any field value is malformed, unreadable, or invalid.
+- Field labels are missing or unclear.
+
+On Failure:
+- Capture screenshot of detail page.
+- Capture each field area individually.
+- Capture field values and labels.
+- **Stop execution** (critical failure: required fields missing or invalid).
+
+---
+
+==================================================
+SCENARIO S3: Pagination - Navigate Between Pages [Type: Positive]
+==================================================
+Intent:
+- Validate that pagination controls ("Next" and "Previous" buttons) function correctly and navigate between pages with different book lists.
+- Confirm page 2 displays different books than page 1 and pagination state is maintained.
+
+TEST CASES:
+------------------------------------------
+TEST CASE S3-TC1: Navigate to Page 2 and Verify New Books Load
+------------------------------------------
+Preconditions:
+- Home page is loaded.
+- Book list is visible.
+- At least 2 pages of books exist in the system.
+- "Next" pagination button is visible.
+
+Test Data:
+- Pagination control: "Next" button
+- Expected result: Page 2 displays different books than page 1
+
+Expected Result (high level):
+- "Next" button is clickable and enabled.
+- Page 2 loads with a new set of books different from page 1.
+- Pagination indicator (if present) shows page 2.
+- Page loads within acceptable time (2-5 seconds).
+
+--------------------------------------------------
+STEP 1: Verify Next Button Visibility and State
+--------------------------------------------------
+Steps:
+1. Scroll to the bottom of the book list (if necessary).
+2. Locate the "Next" button or pagination control.
+3. Verify the button is visible and enabled (not grayed out).
+
+Validations:
+- "Next" button is visible on the page.
+- Button is enabled and not disabled.
+- Button is clickable and has proper styling.
+- Button label clearly indicates "Next" or similar navigation intent.
+
+Failure Conditions:
+- "Next" button is not visible.
+- Button is disabled or grayed out.
+- Button is not clickable or has broken styling.
+- Button label is unclear or missing.
+
+On Failure:
+- Capture screenshot of pagination area.
+- Capture visible error text.
+
+--------------------------------------------------
+STEP 2: Click Next Button and Load Page 2
+--------------------------------------------------
+Steps:
+1. Click the "Next" button.
+2. Wait for page 2 to load (typically 2-5 seconds, no loading spinners visible).
+
+Validations:
+- Page updates with new book list.
+- Page heading or pagination indicator shows page 2 (if applicable).
+- New books are rendered and visible.
+- Page URL or state reflects page 2 navigation.
+
+Failure Conditions:
+- Page does not update.
+- Same books from page 1 are still displayed.
+- Page throws an error or displays error message.
+- Page loading takes longer than 10 seconds.
+
+On Failure:
+- Capture screenshot of page after click.
+- Capture visible error text or HTTP status.
+- Capture browser console errors.
+
+--------------------------------------------------
+STEP 3: Verify Page 2 Content and Return to Page 1
+--------------------------------------------------
+Steps:
+1. Inspect the book list on page 2.
+2. Verify at least one book is displayed.
+3. Note book titles on page 2 for comparison with page 1.
+4. Scroll to pagination controls and locate "Previous" button.
+5. Click "Previous" button to return to page 1.
+6. Wait for page 1 to load.
+
+Validations:
+- At least one book is visible on page 2.
+- Books on page 2 are different from page 1 (titles differ).
+- Book list is properly formatted and readable.
+- "Previous" button is visible and clickable.
+- Page 1 reloads with original book list after clicking "Previous".
+- Original books from page 1 are restored.
+
+Failure Conditions:
+- No books are displayed on page 2.
+- Same books from page 1 are displayed on page 2.
+- Book list is broken or unreadable.
+- "Previous" button is not visible or not clickable.
+- Page 1 does not reload or shows incorrect books after "Previous" click.
+
+On Failure:
+- Capture screenshot of page 2 book list.
+- Capture book titles for comparison.
+- Capture screenshot after "Previous" click.
+- Capture page 1 book list for verification.
+
+---
+
+## EXECUTION NOTES:
+
+1. **Test Execution Order**: Execute scenarios in order (S1 → S2 → S3) to build on preconditions.
+2. **Critical Failures**: Stop execution immediately if:
+   - Home page cannot be accessed (S1 failure).
+   - Book detail page cannot be opened (S2 failure).
+   - Required fields are missing on detail page (S2 failure).
+3. **Screenshot Capture**: Capture screenshots at every validation checkpoint and on every failure.
+4. **Error Logging**: Capture visible error messages, toast notifications, and browser console errors.
+5. **Data Validation**: Verify all required fields (title, price, availability, rating) are populated and displayed correctly.
+6. **Browser Compatibility**: Execute on Chrome, Firefox, Safari, and Edge (if applicable per enterprise standards).
+
+---
+
+**END OF TEST PLAN**

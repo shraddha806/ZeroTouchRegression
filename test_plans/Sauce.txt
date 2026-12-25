@@ -1,7 +1,7 @@
 # Sauce Demo - E-Commerce Shopping Cart & Checkout Test Plan
 
 **OBJECTIVE:**
-Validate that customers can successfully browse products, manage shopping cart items (add/remove), and proceed through checkout with accurate pricing on the Sauce Demo e-commerce website.
+Validate that a customer can log in, browse products, manage the shopping cart, and open checkout on the Sauce Demo Shopify store.
 
 **BASE_URL:** https://sauce-demo.myshopify.com/
 **Email Address:** shraddhashhraddhs@gmail.com
@@ -10,10 +10,10 @@ Validate that customers can successfully browse products, manage shopping cart i
 
 ## ASSUMPTIONS & QUESTIONS FOR HUMAN:
 
-1. **Authentication:** Should we test with a specific user account (standard_user, problem_user, performance_glitch_user, etc.) or is standard_user sufficient?
-2. **Payment Processing:** Does checkout require actual payment submission, or do we validate the checkout page loads and order summary displays?
-3. **Inventory:** Are there specific products to test, or should we use any available product?
-4. **Cart Persistence:** Should we validate cart persists across page navigation or session refresh?
+1. **Authentication:** Use the email address and password written in this plan.
+2. **Payment Processing:** Checkout is opened and the order summary is checked. Do not submit payment or place an order.
+3. **Inventory:** Use Grey jacket (£55.00) and Noir jacket (£60.00). Do not use sold-out products.
+4. **Cart Persistence:** Validate that the cart still contains the same item after leaving the cart and returning.
 
 ---
 
@@ -22,8 +22,8 @@ Validate that customers can successfully browse products, manage shopping cart i
 - Browser: Chrome/Firefox/Safari (latest stable)
 - Network: Stable internet connection
 - Base URL is accessible and homepage loads within 5 seconds
-- No pre-existing cart state (clear browser cache/cookies before test execution)
-- Test user credentials available (if authentication required)
+- No pre-existing cart state (fresh browser session)
+- Test user credentials are the email address and password in this plan
 
 ---
 
@@ -31,19 +31,19 @@ Validate that customers can successfully browse products, manage shopping cart i
 
 | Data Element | Value | Notes |
 |---|---|---|
-| Test User | standard_user | Default Sauce Demo user |
-| Test Password | secret_sauce | Default Sauce Demo password |
-| Product 1 | Sauce Labs Backpack | Mid-range price item |
-| Product 2 | Sauce Labs Bike Light | Lower-price item |
+| Test User | shraddhashhraddhs@gmail.com | Sauce Demo Shopify customer email |
+| Test Password | 12345 | Sauce Demo Shopify customer password |
+| Product 1 | Grey jacket | £55.00 |
+| Product 2 | Noir jacket | £60.00 |
 | Expected Cart Behavior | Add/Remove/Persist | Validate state management |
 
 ---
 
 ## GLOBAL EVIDENCE CAPTURE:
 
-- **Screenshot at:** Homepage load, product detail page, cart page, checkout page, order confirmation
-- **On Failure:** Immediate screenshot + visible error/toast text capture
-- **Critical Failures:** Stop execution if homepage unreachable, login fails, or checkout submit fails when expected to succeed
+- **Screenshot at:** Homepage load, login, product detail page, cart page, checkout page
+- **On Failure:** Immediate screenshot + visible error text capture
+- **Critical Failures:** Stop execution if homepage unreachable, login fails, or checkout cannot be opened when expected to open
 
 ---
 
@@ -54,7 +54,7 @@ Validate that customers can successfully browse products, manage shopping cart i
 ==================================================
 
 **Intent:**
-Validate the core business flow: customer logs in, browses products, adds items to cart, verifies cart contents, and proceeds to checkout with correct pricing.
+Validate the core business flow: customer logs in, browses products, adds items to cart, verifies cart contents, and opens checkout with the correct total.
 
 ---
 
@@ -62,17 +62,17 @@ Validate the core business flow: customer logs in, browses products, adds items 
 ---
 
 **Preconditions:**
-- Browser is open and cache/cookies cleared
+- Browser is open and the session is fresh
 - Base URL is accessible
 
 **Test Data:**
-- Username: standard_user
-- Password: secret_sauce
+- Email Address: shraddhashhraddhs@gmail.com
+- Password: 12345
 
 **Expected Result (high level):**
 - User successfully authenticates
-- Homepage displays product inventory grid
-- Cart icon visible in header (shows 0 items initially)
+- Homepage displays products
+- Cart link is visible in the header and shows 0 items before anything is added
 
 ---
 
@@ -80,17 +80,18 @@ Validate the core business flow: customer logs in, browses products, adds items 
 ```
 Steps:
 1. Open browser
-2. Navigate to https://www.saucedemo.com/
+2. Navigate to https://sauce-demo.myshopify.com/
 3. Wait for page to load (max 5 seconds)
 
 Validations:
-- Page title contains "Swag Labs" or similar
-- Login form is visible with Username and Password fields
-- "Login" button is present and clickable
+- Page title contains "Sauce Demo"
+- Homepage shows the Sauce Demo store and product links, including Grey jacket
+- "Log In" link is present
+- "My Cart" link is present
 
 Failure Conditions:
 - Page does not load within 5 seconds
-- Login form not visible
+- Homepage products are not visible
 - Base URL returns 404 or 5xx error
 
 On Failure:
@@ -104,23 +105,25 @@ On Failure:
 **STEP 2: Authenticate with Valid Credentials**
 ```
 Steps:
-1. Click on Username field
-2. Enter "standard_user"
-3. Click on Password field
-4. Enter "secret_sauce"
-5. Click "Login" button
-6. Wait for page redirect (max 3 seconds)
+1. Click the "Log In" link
+2. Wait for the Customer Login page
+3. Click the Email Address field
+4. Enter "shraddhashhraddhs@gmail.com"
+5. Click the Password field
+6. Enter "12345"
+7. Click the "Sign In" button
+8. Wait for the account page (max 5 seconds)
 
 Validations:
-- Login button changes state or shows loading indicator
-- User is redirected to inventory/products page
-- No error toast or validation message appears
-- Cart icon visible in top-right header
+- Customer Login page shows Email Address and Password fields and a Sign In button
+- After Sign In, the user is no longer on the login form
+- The page shows Account or Logout
+- No login error message appears
 
 Failure Conditions:
-- Login fails with error message
-- User remains on login page
-- Error toast appears (e.g., "Username and password do not match")
+- Login fails with an error message
+- User remains on the login page
+- Email Address or Password field is missing
 
 On Failure:
 - Capture screenshot
@@ -133,20 +136,20 @@ On Failure:
 **STEP 3: Verify Homepage Product Grid**
 ```
 Steps:
-1. Observe the products page after successful login
-2. Verify product cards are displayed in grid layout
-3. Confirm each product card shows: product image, name, price, "Add to cart" button
+1. Navigate to https://sauce-demo.myshopify.com/
+2. Observe the homepage products
+3. Confirm Grey jacket and Noir jacket are shown with prices
 
 Validations:
-- At least 6 products visible (Sauce Demo standard inventory)
-- Each product has a visible price (e.g., "$9.99")
-- "Add to cart" button is present on each product card
-- Cart icon in header shows "0" or is empty
+- Grey jacket is visible with price £55.00
+- Noir jacket is visible with price £60.00
+- Each of those products can be opened
+- My Cart link is visible in the header
 
 Failure Conditions:
 - No products displayed
-- Product cards missing price or "Add to cart" button
-- Page layout broken or unresponsive
+- Grey jacket or Noir jacket is missing
+- Price is missing
 
 On Failure:
 - Capture screenshot of products page
@@ -159,38 +162,37 @@ On Failure:
 ---
 
 **Preconditions:**
-- User is logged in and on inventory page
-- At least one product is visible
+- User is logged in
+- Homepage or catalog products are reachable
 
 **Test Data:**
-- Product to select: "Sauce Labs Backpack"
+- Product to select: Grey jacket
 
 **Expected Result (high level):**
 - Product detail page loads with full information
-- Price, description, and quantity controls visible
-- "Add to cart" button available on detail page
+- Price and Add to Cart button are visible
 
 ---
 
 **STEP 4: Click on Product to View Details**
 ```
 Steps:
-1. Locate product card for "Sauce Labs Backpack"
-2. Click on product name or image (not the "Add to cart" button)
-3. Wait for product detail page to load (max 3 seconds)
+1. Navigate to https://sauce-demo.myshopify.com/
+2. Locate the product link for "Grey jacket"
+3. Click the Grey jacket product name or image
+4. Wait for the product detail page to load (max 3 seconds)
 
 Validations:
 - Product detail page loads
-- Product name displayed prominently
-- Product price visible (e.g., "$29.99")
-- Product description/details visible
-- "Add to cart" button present on detail page
-- "Back to products" or similar navigation link visible
+- Product name "Grey jacket" is displayed
+- Product price £55.00 is visible
+- Product description is visible
+- "Add to Cart" button is present
 
 Failure Conditions:
 - Product detail page does not load
-- Product information incomplete or missing
-- "Add to cart" button not visible
+- Product information is incomplete
+- Add to Cart button is not visible
 
 On Failure:
 - Capture screenshot of detail page
@@ -203,67 +205,62 @@ On Failure:
 ---
 
 **Preconditions:**
-- User is on product detail page for "Sauce Labs Backpack"
-- "Add to cart" button is visible
+- User is logged in
+- Grey jacket product detail page can be opened
 
 **Test Data:**
-- Product: Sauce Labs Backpack
-- Quantity: 1 (default)
+- Product: Grey jacket
+- Second product: Noir jacket
 
 **Expected Result (high level):**
-- Product is added to cart
-- "Add to cart" button changes to "Remove from cart" (or similar state change)
-- Cart icon in header updates to show "1" item
-- Success toast or confirmation message appears
+- Grey jacket is added to the cart
+- My Cart count updates to 1
+- Noir jacket is then added and My Cart count updates to 2
 
 ---
 
 **STEP 5: Add Product to Cart**
 ```
 Steps:
-1. Click "Add to cart" button on product detail page
-2. Wait for action to complete (max 2 seconds)
-3. Observe button state change and cart icon update
+1. Navigate to https://sauce-demo.myshopify.com/products/grey-jacket
+2. Click the "Add to Cart" button
+3. Wait for the cart count to update (max 3 seconds)
 
 Validations:
-- Button text changes from "Add to cart" to "Remove from cart"
-- Cart icon in header now displays "1" (or item count)
-- Success toast message appears (e.g., "Product added to cart")
-- No error message displayed
+- Add to Cart can be clicked
+- My Cart count changes to 1
+- No error message is displayed
 
 Failure Conditions:
-- Button state does not change
-- Cart count does not update
-- Error toast appears
+- Add to Cart button is missing or disabled before the click
+- Cart count does not update to 1
+- Error message appears
 
 On Failure:
 - Capture screenshot
-- Capture visible toast/error text
+- Capture visible error text
 - Stop execution (critical)
 ```
 
 ---
 
-**STEP 6: Navigate Back to Inventory and Add Second Product**
+**STEP 6: Add Second Product**
 ```
 Steps:
-1. Click "Back to products" link or inventory navigation
-2. Wait for inventory page to load (max 3 seconds)
-3. Locate "Sauce Labs Bike Light" product card
-4. Click "Add to cart" button on the product card (not the product name)
-5. Wait for action to complete (max 2 seconds)
+1. Navigate to https://sauce-demo.myshopify.com/collections/all
+2. Open the "Noir jacket" product
+3. Click "Add to Cart"
+4. Wait for the cart count to update (max 3 seconds)
 
 Validations:
-- Inventory page loads successfully
-- "Sauce Labs Bike Light" product card is visible
-- "Add to cart" button on this product changes to "Remove from cart"
-- Cart icon in header now displays "2" items
-- Success toast appears
+- Noir jacket product page loads and shows £60.00
+- Add to Cart is clicked
+- My Cart count changes to 2
+- No error message appears
 
 Failure Conditions:
-- Inventory page does not load
-- Product card not found
-- Cart count does not increment to 2
+- Noir jacket product page does not load
+- Cart count does not become 2
 - Error message appears
 
 On Failure:
@@ -277,37 +274,37 @@ On Failure:
 ---
 
 **Preconditions:**
-- Two products added to cart (Backpack + Bike Light)
-- Cart icon shows "2" items
+- User is logged in
+- Grey jacket and Noir jacket have been added to the cart
 
 **Test Data:**
-- Expected items: Sauce Labs Backpack ($29.99) + Sauce Labs Bike Light ($9.99)
-- Expected subtotal: $39.98 (before tax/shipping)
+- Expected items: Grey jacket (£55.00) + Noir jacket (£60.00)
+- Expected total: £115.00
 
 **Expected Result (high level):**
 - Cart page displays both products
 - Quantities and prices are correct
-- Subtotal calculation is accurate
-- "Proceed to Checkout" button visible
+- Total is £115.00
+- Check Out button is visible
 
 ---
 
 **STEP 7: Open Shopping Cart**
 ```
 Steps:
-1. Click on cart icon in header
-2. Wait for cart page to load (max 3 seconds)
+1. Add Grey jacket and Noir jacket if the cart does not already contain both
+2. Click the "My Cart" link
+3. Wait for the cart page to load (max 3 seconds)
 
 Validations:
-- Cart page loads successfully
-- Page title or heading indicates "Your Cart" or "Shopping Cart"
-- Both products are listed in cart
-- Each product shows: name, price, quantity, remove button
-- Subtotal or total price is displayed
+- Cart page loads
+- Heading "My Cart" is visible
+- Grey jacket and Noir jacket are listed
+- Check Out button is visible
 
 Failure Conditions:
 - Cart page does not load
-- Products not visible in cart
+- Products are not visible in the cart
 - Cart appears empty when items were added
 
 On Failure:
@@ -320,25 +317,25 @@ On Failure:
 **STEP 8: Verify Cart Item Details and Pricing**
 ```
 Steps:
-1. Observe cart items on cart page
-2. Verify "Sauce Labs Backpack" is listed with price $29.99
-3. Verify "Sauce Labs Bike Light" is listed with price $9.99
-4. Verify quantity for each item is "1"
-5. Observe subtotal or total price displayed
+1. Observe cart items on the cart page
+2. Verify Grey jacket is listed with price £55.00
+3. Verify Noir jacket is listed with price £60.00
+4. Verify quantity for each item is 1
+5. Observe the cart total
 
 Validations:
-- Backpack price: $29.99
-- Bike Light price: $9.99
+- Grey jacket price: £55.00
+- Noir jacket price: £60.00
 - Both quantities: 1 each
-- Subtotal displayed: $39.98 (or similar, depending on tax/shipping display)
-- "Proceed to Checkout" button visible and clickable
-- "Continue Shopping" button visible (optional)
+- Total displayed: £115.00
+- Check Out button is visible
+- Continue Shopping link is visible
 
 Failure Conditions:
 - Product prices incorrect
 - Quantities incorrect
-- Subtotal calculation wrong
-- Checkout button not visible
+- Total is not £115.00
+- Check Out button not visible
 
 On Failure:
 - Capture screenshot
@@ -351,36 +348,38 @@ On Failure:
 ---
 
 **Preconditions:**
-- Cart page is open with 2 items
-- Subtotal is verified as correct ($39.98)
+- User is logged in
+- Cart contains Grey jacket and Noir jacket
+- Cart total is £115.00
 
 **Test Data:**
-- N/A
+- Do not enter payment details
+- Do not place an order
 
 **Expected Result (high level):**
 - Checkout page loads
-- Checkout form displays (shipping info, payment info, or order summary)
-- Order summary shows correct items and total
+- Checkout shows delivery fields and the order summary
+- Order summary shows the cart total
 
 ---
 
-**STEP 9: Click Proceed to Checkout**
+**STEP 9: Click Check Out**
 ```
 Steps:
-1. Click "Proceed to Checkout" button on cart page
-2. Wait for checkout page to load (max 3 seconds)
+1. Open https://sauce-demo.myshopify.com/cart
+2. Add Grey jacket and Noir jacket when the cart does not already contain both
+3. Click the "Check Out" button
+4. Wait for the checkout page to load (max 8 seconds)
 
 Validations:
-- Checkout page loads successfully
-- Page title or heading indicates "Checkout" or "Order Summary"
-- Order summary visible with both products listed
-- Total price displayed
-- Checkout form fields visible (e.g., First Name, Last Name, Postal Code, or similar)
+- Checkout page loads
+- Page title or heading indicates checkout
+- Delivery fields are visible, including Last name, Address, City, and PIN code
+- Do not click Pay now
 
 Failure Conditions:
 - Checkout page does not load
-- Order summary missing or incomplete
-- Checkout form not visible
+- Delivery fields are not visible
 
 On Failure:
 - Capture screenshot
@@ -392,20 +391,20 @@ On Failure:
 **STEP 10: Verify Checkout Order Summary**
 ```
 Steps:
-1. Observe order summary section on checkout page
-2. Verify both products are listed with correct prices
-3. Verify total price is displayed correctly
+1. Observe the checkout order summary
+2. Expand the order summary if the product names are hidden
+3. Verify the total
 
 Validations:
-- "Sauce Labs Backpack" listed: $29.99
-- "Sauce Labs Bike Light" listed: $9.99
-- Total or subtotal: $39.98 (or with tax if applicable)
-- No unexpected charges or discrepancies
+- Order summary is visible
+- Total is £115.00 for the two cart items, unless shipping has been added after an address is entered
+- Grey jacket and Noir jacket are listed, or the summary shows 2 items and the matching total
+- No order is placed
 
 Failure Conditions:
-- Products missing from summary
-- Prices incorrect
-- Total calculation wrong
+- Order summary is missing
+- Total does not match the cart
+- An order is submitted
 
 On Failure:
 - Capture screenshot
@@ -419,7 +418,7 @@ On Failure:
 ==================================================
 
 **Intent:**
-Validate that customers can remove items from the cart and that the cart updates correctly (item removed, count decremented, total recalculated).
+Validate that a customer can remove an item from the cart and that the cart count and total update.
 
 ---
 
@@ -428,42 +427,39 @@ Validate that customers can remove items from the cart and that the cart updates
 
 **Preconditions:**
 - User is logged in
-- Cart contains 2 items (Backpack $29.99 + Bike Light $9.99)
-- Cart page is open
+- Cart contains Grey jacket and Noir jacket
 
 **Test Data:**
-- Item to remove: Sauce Labs Backpack
-- Expected cart after removal: 1 item (Bike Light $9.99)
+- Item to remove: Grey jacket
+- Expected cart after removal: Noir jacket £60.00
 
 **Expected Result (high level):**
-- Remove button is clickable on cart item
-- Item is removed from cart
-- Cart count decrements to 1
-- Subtotal recalculates to $9.99
-- Success message or state change confirms removal
+- Remove control is available on the cart item
+- Grey jacket is removed
+- Cart count becomes 1
+- Total becomes £60.00
 
 ---
 
-**STEP 1: Locate and Click Remove Button on Backpack**
+**STEP 1: Locate and Click Remove on Grey jacket**
 ```
 Steps:
-1. On cart page, locate "Sauce Labs Backpack" product row
-2. Locate "Remove" button associated with this item
-3. Click "Remove" button
-4. Wait for cart to update (max 2 seconds)
+1. Log in with the plan email and password if the session is not already logged in
+2. Add Grey jacket and Noir jacket if they are not already in the cart
+3. Open https://sauce-demo.myshopify.com/cart
+4. Click the Remove link for Grey jacket
+5. Wait for the cart to update (max 3 seconds)
 
 Validations:
-- Remove button is visible and clickable
-- Backpack product row disappears from cart
-- Cart icon in header updates from "2" to "1"
-- Success toast or confirmation message appears (optional)
-- No error message displayed
+- Remove link is visible
+- Grey jacket is no longer listed in the cart
+- My Cart count becomes 1
+- No error message is displayed
 
 Failure Conditions:
-- Remove button not found or not clickable
-- Item not removed from cart
-- Cart count does not decrement
-- Error message appears
+- Remove link is not found
+- Grey jacket is still in the cart
+- Cart count does not become 1
 
 On Failure:
 - Capture screenshot
@@ -475,22 +471,22 @@ On Failure:
 **STEP 2: Verify Cart Contents After Removal**
 ```
 Steps:
-1. Observe remaining items in cart
-2. Verify only "Sauce Labs Bike Light" is present
-3. Verify price is $9.99
-4. Verify subtotal is updated to $9.99
+1. Observe the remaining cart items
+2. Verify only Noir jacket is present
+3. Verify the price is £60.00
+4. Verify the total is £60.00
 
 Validations:
-- Only 1 product in cart (Bike Light)
-- Backpack is completely removed
-- Price: $9.99
-- Subtotal: $9.99
-- Cart icon shows "1" item
+- Only Noir jacket remains
+- Grey jacket is removed
+- Price: £60.00
+- Total: £60.00
+- My Cart shows 1 item
 
 Failure Conditions:
-- Backpack still visible in cart
-- Subtotal not recalculated
-- Cart count incorrect
+- Grey jacket is still visible
+- Total is not recalculated
+- Cart count is incorrect
 
 On Failure:
 - Capture screenshot
@@ -503,7 +499,7 @@ On Failure:
 ==================================================
 
 **Intent:**
-Validate that cart contents persist when user navigates away from cart and returns (e.g., back to inventory, then back to cart).
+Validate that cart contents persist when the user leaves the cart and returns.
 
 ---
 
@@ -512,35 +508,36 @@ Validate that cart contents persist when user navigates away from cart and retur
 
 **Preconditions:**
 - User is logged in
-- Cart contains 1 item (Bike Light $9.99)
-- Cart page is currently open
+- Cart contains Noir jacket
 
 **Test Data:**
-- Item in cart: Sauce Labs Bike Light ($9.99)
+- Item in cart: Noir jacket (£60.00)
 
 **Expected Result (high level):**
-- User navigates back to inventory
-- User returns to cart
-- Cart still contains the same item with same price
-- No data loss or cart reset
+- User leaves the cart
+- User returns to the cart
+- Cart still contains Noir jacket at £60.00
 
 ---
 
-**STEP 1: Navigate Back to Inventory**
+**STEP 1: Navigate Back to Catalog**
 ```
 Steps:
-1. Click "Continue Shopping" button or inventory link on cart page
-2. Wait for inventory page to load (max 3 seconds)
+1. Log in with the plan email and password
+2. Add Noir jacket to the cart when it is not already there
+3. Open https://sauce-demo.myshopify.com/cart
+4. Click "Continue Shopping"
+5. Wait for the catalog or store page to load (max 3 seconds)
 
 Validations:
-- Inventory page loads successfully
-- Product grid is visible
-- Cart icon still shows "1" item (cart not cleared)
+- The store page loads
+- Products are visible
+- My Cart still shows 1 item
 
 Failure Conditions:
-- Inventory page does not load
-- Cart count reset to 0
-- Navigation link not found
+- The store page does not load
+- Cart count resets to 0
+- Continue Shopping link is not found
 
 On Failure:
 - Capture screenshot
@@ -551,20 +548,20 @@ On Failure:
 **STEP 2: Return to Cart and Verify Contents**
 ```
 Steps:
-1. Click cart icon in header
-2. Wait for cart page to load (max 3 seconds)
+1. Click the My Cart link
+2. Wait for the cart page to load (max 3 seconds)
 3. Observe cart contents
 
 Validations:
 - Cart page loads
-- "Sauce Labs Bike Light" is still present
-- Price is still $9.99
+- Noir jacket is still present
+- Price is still £60.00
 - Quantity is still 1
-- Cart icon shows "1" item
+- My Cart shows 1 item
 
 Failure Conditions:
 - Cart is empty
-- Item missing
+- Item is missing
 - Price or quantity changed
 
 On Failure:
@@ -579,7 +576,7 @@ On Failure:
 ==================================================
 
 **Intent:**
-Validate that checkout form enforces required field validation and prevents submission with missing information.
+Validate that checkout does not place an order when required delivery information is missing.
 
 ---
 
@@ -587,41 +584,41 @@ Validate that checkout form enforces required field validation and prevents subm
 ---
 
 **Preconditions:**
-- User is on checkout page
-- Checkout form is visible with required fields (First Name, Last Name, Postal Code, etc.)
-- Cart contains items
+- User is logged in
+- Cart contains at least one item
+- Checkout page is open
 
 **Test Data:**
-- Leave all fields empty (or partially filled)
+- Leave required delivery fields empty
+- Do not enter card details
+- Do not place an order
 
 **Expected Result (high level):**
-- Required field validation messages appear
-- Checkout submit button is disabled or submission fails
-- User remains on checkout page
-- Error message indicates which fields are required
+- Required field validation appears, or Pay now does not complete the order
+- User remains on checkout
+- No order confirmation is shown
 
 ---
 
-**STEP 1: Attempt to Submit Checkout Form Without Data**
+**STEP 1: Attempt to Submit Checkout Without Delivery Details**
 ```
 Steps:
-1. On checkout page, observe all form fields (First Name, Last Name, Postal Code, etc.)
-2. Leave all fields empty
-3. Click "Continue" or "Complete Purchase" button (or equivalent submit button)
-4. Wait for validation response (max 2 seconds)
+1. Log in with the plan email and password
+2. Add Grey jacket to the cart when the cart is empty
+3. Open the cart and click Check Out
+4. Leave Last name, Address, City, and PIN code empty
+5. Click "Pay now"
+6. Wait for the validation response (max 3 seconds)
 
 Validations:
-- Form submission is blocked or fails
-- Validation error message appears (e.g., "First Name is required")
-- User remains on checkout page
-- Cart items still visible
-- No order is created
+- The order is not placed
+- A validation message appears, or checkout stays on the same page because required fields are empty
+- No order confirmation or thank-you page appears
+- Cart items are not submitted as a completed order
 
 Failure Conditions:
-- Form submits with empty fields
-- No validation message appears
-- User is redirected away from checkout
-- Order is created with incomplete data
+- Checkout completes with empty required fields
+- An order confirmation page appears
 
 On Failure:
 - Capture screenshot
@@ -631,25 +628,21 @@ On Failure:
 
 ---
 
-**STEP 2: Fill Required Fields and Verify Submit Succeeds**
+**STEP 2: Confirm Checkout Is Still Open**
 ```
 Steps:
-1. Fill "First Name" field with "John"
-2. Fill "Last Name" field with "Doe"
-3. Fill "Postal Code" field with "12345"
-4. Click "Continue" or submit button
-5. Wait for page response (max 3 seconds)
+1. Observe the page after the incomplete Pay now attempt
+2. Confirm the checkout form is still displayed
+3. Do not enter payment details and do not place an order
 
 Validations:
-- Form submits successfully
-- No validation error messages appear
-- User is redirected to order confirmation or success page
-- Success message or order number displayed
+- Checkout is still open
+- Delivery fields are still visible
+- No order number or order confirmation is displayed
 
 Failure Conditions:
-- Form does not submit
-- Validation error appears
-- User remains on checkout page
+- User is taken to an order confirmation page
+- Checkout disappears after an incomplete submission
 
 On Failure:
 - Capture screenshot
@@ -663,7 +656,7 @@ On Failure:
 ==================================================
 
 **Intent:**
-Validate that system prevents checkout when cart is empty and provides appropriate user feedback.
+Validate that an empty cart cannot be checked out.
 
 ---
 
@@ -672,34 +665,33 @@ Validate that system prevents checkout when cart is empty and provides appropria
 
 **Preconditions:**
 - User is logged in
-- Cart is empty (no items added, or all items removed)
+- Cart is empty
 
 **Test Data:**
 - N/A
 
 **Expected Result (high level):**
-- Checkout button is disabled or not visible when cart is empty
-- If user navigates to checkout URL directly, appropriate message appears
-- User is prevented from completing checkout with empty cart
+- Empty cart page says the cart is empty
+- Checkout cannot be completed with an empty cart
 
 ---
 
-**STEP 1: Verify Checkout Button State with Empty Cart**
+**STEP 1: Verify Empty Cart**
 ```
 Steps:
-1. Ensure cart is empty (remove all items if necessary)
-2. Navigate to cart page
-3. Observe checkout button state
+1. Log in with the plan email and password
+2. Open https://sauce-demo.myshopify.com/cart
+3. Remove every item that is still in the cart
+4. Observe the cart page
 
 Validations:
-- "Proceed to Checkout" button is disabled (grayed out) or not visible
-- Message appears indicating "Cart is empty" or similar
-- No checkout form is displayed
+- Cart page says the cart is currently empty
+- Continue Shopping is visible
+- Check Out is not available to complete an order
 
 Failure Conditions:
-- Checkout button is enabled with empty cart
-- User can proceed to checkout form
-- No warning message displayed
+- Cart still shows products after removal
+- Check Out is available and leads to a payable checkout for an empty cart
 
 On Failure:
 - Capture screenshot
@@ -707,20 +699,19 @@ On Failure:
 
 ---
 
-**STEP 2: Attempt Direct Navigation to Checkout (if applicable)**
+**STEP 2: Attempt Direct Navigation to Checkout**
 ```
 Steps:
-1. If checkout has a direct URL, attempt to navigate to it with empty cart
-2. Observe page response
+1. With the cart empty, navigate to https://sauce-demo.myshopify.com/checkout
+2. Observe the page
 
 Validations:
-- User is redirected to cart page or inventory
-- Error message appears (e.g., "Your cart is empty")
-- Checkout form does not load
+- The empty cart cannot be paid for
+- Either the cart page is shown, or checkout does not offer Pay now for an empty cart
 
 Failure Conditions:
-- Checkout page loads with empty cart
-- User can submit order with no items
+- Checkout loads with Pay now for an empty cart
+- An order can be submitted with no items
 
 On Failure:
 - Capture screenshot
@@ -730,11 +721,10 @@ On Failure:
 
 ## EXECUTION NOTES:
 
-- **Total Scenarios:** 5 (core flow + cart management + edge cases + negative validation)
+- **Total Scenarios:** 5
 - **Total Test Cases:** 9
-- **Estimated Execution Time:** 20–30 minutes (manual); 5–10 minutes (automated)
-- **Critical Failures:** Stop on login failure, homepage unreachable, checkout submit failure, or cart data loss
-- **Evidence:** Screenshot at every major checkpoint and on all failures; capture visible toast/error text
+- **Critical Failures:** Stop on login failure, homepage unreachable, or checkout opening failure
+- **Evidence:** Screenshot at every major checkpoint and on all failures
 
 ---
 

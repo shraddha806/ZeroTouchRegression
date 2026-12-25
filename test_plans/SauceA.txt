@@ -1,0 +1,375 @@
+# Guest Mode E-Commerce Product Browsing & Cart Addition Test Plan
+
+**OBJECTIVE:**
+Validate that customers can successfully browse products, view product details, and add items to their shopping cart in guest mode (without authentication) on the Sauce Demo Shopify Store.
+
+**BASE_URL:**https://sauce-demo.myshopify.com/
+
+---
+
+## ASSUMPTIONS & QUESTIONS FOR HUMAN
+
+1. **Cart Persistence:** Should the cart persist across browser sessions in guest mode, or is session-based storage acceptable?
+2. **Product Inventory:** Are there specific product SKUs or categories we should prioritize for testing, or should we test with any available products?
+
+---
+
+## GLOBAL PRECONDITIONS
+
+- Browser is in Incognito/Private mode (no cookies, cache, or login state)
+- Network connectivity is stable
+- Sauce Demo Shopify Store is accessible and not under maintenance
+- JavaScript is enabled in the browser
+- No VPN or proxy restrictions apply
+
+---
+
+## TEST DATA
+
+| Data Element | Value | Notes |
+|---|---|---|
+| Test URL | https://sauce-demo.myshopify.com/ | Public guest-accessible store |
+| Product Selection | Any available product from inventory | No specific SKU required |
+| Cart Action | Add to Cart button | Standard e-commerce interaction |
+| Guest Mode | Incognito/Private Browser Session | No authentication required |
+
+---
+
+## GLOBAL EVIDENCE CAPTURE
+
+- **Screenshot at:** Homepage load, product listing page, product detail page, cart page, add-to-cart confirmation
+- **Capture on every failure:** Full page screenshot + visible error/toast message text
+- **Critical failure points:** Homepage fails to load, products not displayed, add-to-cart action fails, cart does not reflect added item
+
+---
+
+## SCENARIOS
+
+==================================================
+**SCENARIO S1: Guest Mode Homepage Access & Product Discovery** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that the homepage loads successfully in guest mode without authentication, products are discoverable, and the foundational shopping experience is accessible.
+
+**TEST CASES:**
+
+------------------------------------------
+**TEST CASE S1-TC1: Open Website in Incognito Mode and Verify Homepage Load**
+------------------------------------------
+
+**Preconditions:**
+- Browser is closed or in a fresh state
+- Incognito/Private mode is available in the browser
+
+**Test Data:**
+- URL: https://sauce-demo.myshopify.com/
+
+**Expected Result (high level):**
+- Homepage loads successfully without login barrier
+- Product inventory is visible and interactive
+- No authentication is required
+
+---
+
+**STEP 1: Launch Browser in Incognito Mode and Navigate to Homepage**
+
+**Steps:**
+1. Open browser (Chrome, Firefox, Safari, or Edge)
+2. Activate Incognito/Private mode (Ctrl+Shift+N for Chrome; Ctrl+Shift+P for Firefox; Cmd+Shift+N for Safari)
+3. Verify incognito indicator is visible in browser UI
+4. Type or paste URL: https://sauce-demo.myshopify.com/ into address bar
+5. Press Enter
+6. Wait for page to fully load (network activity complete, DOM ready)
+
+**Validations:**
+- Incognito/Private mode is active (visual indicator present)
+- Page title displays "Swag Labs" or equivalent store name
+- HTTP status is 200 (successful load)
+- No 403/401 Unauthorized or login redirect occurs
+- Homepage is fully rendered (no blank/broken layout)
+
+**Failure Conditions:**
+- Page fails to load (timeout, 404, 500 error)
+- Login page is presented instead of homepage
+- Page is partially rendered or CSS/JS fails to load
+
+**On Failure:**
+- Capture full page screenshot
+- Capture browser console for errors
+- Capture network tab for failed requests
+- **STOP EXECUTION** (critical failure)
+
+---
+
+**STEP 2: Verify Product Listing is Visible and Accessible**
+
+**Steps:**
+1. Scroll down to view product inventory section
+2. Identify product cards/tiles displaying product names, images, prices
+3. Count visible products (minimum 1 product expected)
+4. Hover over a product card to verify interactivity
+
+**Validations:**
+- At least 1 product is visible on the page
+- Product cards display: product image, product name, price
+- No "No products available" or empty state message
+- Products are clickable (cursor changes to pointer on hover)
+- Cart icon is visible in page header with count badge (shows 0 for empty cart)
+
+**Failure Conditions:**
+- No products are displayed
+- Product cards are broken or missing critical information
+- Products are not interactive
+- Cart icon is missing or inaccessible
+
+**On Failure:**
+- Capture screenshot of product section
+- Capture visible error message if present
+- **STOP EXECUTION** (critical failure)
+
+---
+
+==================================================
+**SCENARIO S2: Product Detail Page Access and Add to Cart** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that customers can select a product, view complete product details, and successfully add a single product to their cart with confirmation.
+
+**TEST CASES:**
+
+------------------------------------------
+**TEST CASE S2-TC1: Select Product, View Details, and Add to Cart**
+------------------------------------------
+
+**Preconditions:**
+- Homepage has loaded successfully (S1-TC1 completed)
+- At least 1 product is visible in the inventory
+- Cart is empty (fresh guest session)
+
+**Test Data:**
+- Product: First available product in the listing
+- Quantity: Default quantity (typically 1)
+
+**Expected Result (high level):**
+- Product detail page loads with complete information
+- Add to Cart button is present and enabled
+- Product is added successfully with visual confirmation
+- Cart count updates to reflect new item
+
+---
+
+**STEP 1: Click on a Product to View Details**
+
+**Steps:**
+1. Identify the first product card in the listing
+2. Click on the product name, image, or card area
+3. Wait for product detail page to load
+
+**Validations:**
+- Page URL changes to product detail page (URL contains product ID or product name)
+- Product detail page renders without errors
+- Page title updates to reflect product name
+- Product information is complete: name, price, description, image, Add to Cart button
+
+**Failure Conditions:**
+- Click does not navigate to product detail page
+- Page fails to load or times out
+- 404 or error page is displayed
+- Add to Cart button is missing or disabled
+
+**On Failure:**
+- Capture screenshot of current page
+- Capture browser console errors
+- **STOP EXECUTION** (critical failure)
+
+---
+
+**STEP 2: Click Add to Cart Button**
+
+**Steps:**
+1. Locate the "Add to Cart" button on the product detail page
+2. Click the button
+3. Wait for action to complete (observe for loading state, if present)
+
+**Validations:**
+- Button click is registered (no lag or unresponsiveness)
+- Loading indicator appears (if applicable) and completes
+- No error message is displayed
+- Toast/confirmation message appears (e.g., "Item added to cart")
+
+**Failure Conditions:**
+- Button click does not register
+- Error message appears (e.g., "Failed to add item")
+- Page crashes or becomes unresponsive
+- Add to Cart button remains in loading state indefinitely
+
+**On Failure:**
+- Capture screenshot of page and error message
+- Capture visible toast/notification text
+- Capture browser console for errors
+- **STOP EXECUTION** (critical failure)
+
+---
+
+**STEP 3: Verify Cart Update and Navigate to Cart**
+
+**Steps:**
+1. Observe cart icon/badge in page header
+2. Verify cart badge count increments to 1
+3. Click on the cart icon to navigate to cart page
+4. Wait for cart page to load
+
+**Validations:**
+- Cart badge/count updates to show 1 item
+- Cart page loads successfully
+- Added product is listed in the cart with correct name, price, and quantity
+- Cart total reflects the added product price
+- Remove/Update quantity options are available
+
+**Failure Conditions:**
+- Cart count does not update
+- Cart page fails to load
+- Added product is not present in cart
+- Product information in cart is incorrect or incomplete
+- Cart total is incorrect
+
+**On Failure:**
+- Capture screenshot of cart page
+- Capture visible error message
+- **STOP EXECUTION** (critical failure)
+
+---
+
+==================================================
+**SCENARIO S3: Add Multiple Products to Cart and Verify Cart Accuracy** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that customers can add multiple different products to their cart and that the cart accurately reflects all items with correct totals and details.
+
+**TEST CASES:**
+
+------------------------------------------
+**TEST CASE S3-TC1: Add Two Different Products and Verify Cart Contents**
+------------------------------------------
+
+**Preconditions:**
+- Cart contains 1 product from S2 (or cart is empty for fresh start)
+- Homepage is accessible
+- At least 2 different products are available in inventory
+
+**Test Data:**
+- Product 1: First product in inventory (from S2)
+- Product 2: Second product in inventory (different from Product 1)
+
+**Expected Result (high level):**
+- Both products are added to cart successfully
+- Cart count reflects 2 items
+- Cart page displays both products with correct details and accurate total
+
+---
+
+**STEP 1: Return to Homepage and Select a Different Product**
+
+**Steps:**
+1. Click on store logo or "Home" link to return to homepage
+2. Wait for homepage to load
+3. Identify and click on a different product (not the one added in S2)
+4. Wait for product detail page to load
+
+**Validations:**
+- Homepage loads successfully
+- Product detail page for the second product loads
+- Product name and details are correct for the new product
+- Add to Cart button is visible and enabled
+
+**Failure Conditions:**
+- Navigation fails
+- Wrong product is displayed
+- Page fails to load
+
+**On Failure:**
+- Capture screenshot
+- **STOP EXECUTION** (critical failure)
+
+---
+
+**STEP 2: Add Second Product to Cart**
+
+**Steps:**
+1. Click the "Add to Cart" button for the second product
+2. Wait for action to complete
+3. Observe cart badge/count update
+
+**Validations:**
+- Add to Cart button click is successful
+- Cart badge increments to 2
+- Confirmation message appears
+- No error message is displayed
+
+**Failure Conditions:**
+- Add to Cart fails
+- Cart count does not increment
+- Error message appears
+
+**On Failure:**
+- Capture screenshot and error message
+- Capture visible toast/notification text
+- **STOP EXECUTION** (critical failure)
+
+---
+
+**STEP 3: Navigate to Cart and Verify Both Products**
+
+**Steps:**
+1. Click on cart icon to navigate to cart page
+2. Wait for cart page to load
+3. Verify both products are listed with correct details
+
+**Validations:**
+- Cart page displays 2 items
+- Both product names are visible and correct
+- Both product prices are displayed accurately
+- Cart total is the sum of both product prices (correct calculation)
+- Cart count badge shows 2
+- Each product has quantity and remove options
+
+**Failure Conditions:**
+- Only 1 product is in cart
+- Product information is incorrect
+- Cart total is incorrect or missing
+- Duplicate products appear instead of 2 different products
+
+**On Failure:**
+- Capture screenshot of cart page
+- Capture visible error message if present
+- **STOP EXECUTION** (critical failure)
+
+---
+
+---
+
+## EXECUTION SUMMARY
+
+| Scenario | Test Cases | Priority | Status |
+|---|---|---|---|
+| S1: Homepage Access & Product Discovery | 2 | Critical | Pending |
+| S2: Product Detail & Add to Cart | 3 | Critical | Pending |
+| S3: Multiple Products & Cart Accuracy | 3 | Critical | Pending |
+
+**Total Test Cases:** 8  
+**Estimated Execution Time:** 20–30 minutes (manual); 8–12 minutes (automated)
+
+---
+
+## NOTES FOR AUTOMATION
+
+- Use explicit waits for page load and element visibility (not hard sleeps)
+- Capture screenshots at all major checkpoints and on failure
+- Validate cart count via DOM inspection (cart badge element)
+- Use incognito/private mode in WebDriver configuration
+- Clear browser cache and cookies between test runs if needed
+- Validate toast messages via DOM inspection (look for `.toast`, `.notification`, or similar classes)
+- Verify cart total calculation by summing individual product prices

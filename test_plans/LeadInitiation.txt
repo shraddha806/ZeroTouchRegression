@@ -1,0 +1,1202 @@
+# Lead-to-Quote Conversion Flow – Complete Test Plan
+
+OBJECTIVE:
+Validate the end-to-end sales workflow: create a Lead, qualify and convert it to an Opportunity, progress the Opportunity to Qualification stage, create a Quote with the specified product (GenWatt Diesel 1000kW) at quantity 25, verify pricing accuracy, attach supporting documentation, and confirm Quote-Opportunity association.
+
+BASE_URL: https://orgfarm-0f958d6b99-dev-ed.develop.my.salesforce.com/
+Username: shraddha.m@bsc-us.co.in.devorg
+Password: Shraddha@123
+
+USER STORY (verbatim):
+"""
+Title:
+ Create and progress a Lead through Opportunity qualification and Quote creation
+As a
+ Sales Representative
+I want to
+ create and qualify a Lead, convert it into an Opportunity, and create a Quote containing the required product
+So that
+ I can provide the prospect with an accurate commercial proposal.
+Acceptance Criteria
+A Lead can be created with the required information.
+The Lead can be qualified and converted successfully.
+A Contact, Account, and Opportunity are created as applicable.
+The Opportunity can be moved to the 
+Qualification
+ stage.
+A Quote can be created from the Opportunity.
+GenWatt Diesel 1000kW
+ can be added to the Quote.
+Quantity can be set to 
+25
+.
+The Quote displays the correct product, quantity, price, and total.
+A supporting file can be attached to the Quote.
+The completed Quote remains associated with the correct Opportunity.
+"""
+
+---
+
+## ASSUMPTIONS & QUESTIONS FOR HUMAN
+
+1. **GenWatt Diesel 1000kW Product Record**: Does this product already exist in the Salesforce org? If not, should it be created as test data, or should we assume it exists?
+2. **Quote Line Item Pricing**: Is the unit price for GenWatt Diesel 1000kW predefined in the product catalog, or should we verify it manually?
+3. **File Attachment Type**: Are there specific file types or size limits for Quote attachments, or can any file type be used?
+4. **Opportunity Owner**: Should the converted Opportunity automatically inherit the Lead owner (Sales Rep), or is there a separate assignment rule?
+5. **Quote Status Workflow**: After Quote creation, should it remain in Draft status, or is there an expected approval/activation step?
+
+---
+
+## GLOBAL PRECONDITIONS
+
+- User is logged in as a Sales Representative with standard Salesforce Lightning access
+- User has Create, Read, Update permissions on Lead, Contact, Account, Opportunity, Quote, and Quote Line Item objects
+- GenWatt Diesel 1000kW product exists in the Product Catalog with a defined unit price
+- Leads, Opportunities, and Quotes tabs are accessible in the Lightning app
+- File attachment functionality is enabled on Quote records
+
+---
+
+## TEST DATA
+
+| Field | Value | Notes |
+|-------|-------|-------|
+| Lead First Name | TestFirst | Unique per test run |
+| Lead Last Name | TestLead_{timestamp} | Ensure uniqueness |
+| Lead Company | Test Company Inc | Required field |
+| Lead Email | testlead_{timestamp}@example.com | Valid email format |
+| Lead Phone | +1-555-0100 | Valid phone format |
+| Product Name | GenWatt Diesel 1000kW | Must exist in catalog |
+| Quote Quantity | 25 | As per acceptance criteria |
+| Attachment File | test_proposal.pdf | Any valid PDF file |
+
+---
+
+## GLOBAL EVIDENCE CAPTURE
+
+- **Screenshot at every major checkpoint**: Lead creation, Lead conversion, Opportunity creation, Opportunity stage change, Quote creation, Quote Line Item addition, file attachment, final Quote view
+- **Screenshot on every failure**: Any validation error, save failure, or unexpected behavior
+- **Capture visible text**: All toast messages, validation errors, inline field errors, and confirmation dialogs
+
+---
+
+## SCENARIOS
+
+==================================================
+SCENARIO S1: Complete Lead-to-Quote Conversion with Product and Attachment [Type: Positive]
+==================================================
+
+**Intent:**
+Validate the complete business workflow: create a Lead with required information, convert it to an Opportunity with associated Contact and Account, progress Opportunity to Qualification stage, create a Quote, add the specified product at the correct quantity, verify pricing, attach a supporting file, and confirm all associations remain intact.
+
+---
+
+### TEST CASE S1-TC1: Create Lead with Required Information
+
+**Preconditions:**
+- User is logged in as a Sales Representative
+- Leads tab is accessible in Lightning
+
+**Test Data:**
+- Lead First Name: TestFirst
+- Lead Last Name: TestLead_{timestamp}
+- Lead Company: Test Company Inc
+- Lead Email: testlead_{timestamp}@example.com
+- Lead Phone: +1-555-0100
+
+**Expected Result (high level):**
+Lead record is created successfully with all required fields populated and is visible in the Lead list view.
+
+---
+
+**STEP 1: Navigate to Leads Tab**
+
+Steps:
+1. In the Lightning app, click the **Leads** tab
+2. Verify the Leads list view loads
+
+Validations:
+- Leads tab is active and highlighted
+- List view displays existing leads (if any)
+
+Failure Conditions:
+- Leads tab does not load
+- Access denied error appears
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+
+---
+
+**STEP 2: Create New Lead**
+
+Steps:
+1. Click the **New** button
+2. Verify the Lead creation form opens
+
+Validations:
+- Lead form displays with required fields visible (First Name, Last Name, Company, Email, Phone)
+
+Failure Conditions:
+- New button is not clickable
+- Lead form does not open
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+
+---
+
+**STEP 3: Populate Lead Fields**
+
+Steps:
+1. In the **First Name** field, enter: TestFirst
+2. In the **Last Name** field, enter: TestLead_{timestamp}
+3. In the **Company** field, enter: Test Company Inc
+4. In the **Email** field, enter: testlead_{timestamp}@example.com
+5. In the **Phone** field, enter: +1-555-0100
+
+Validations:
+- All fields accept input without validation errors
+- Field values are visible and correctly entered
+
+Failure Conditions:
+- Any field rejects input
+- Validation error appears on a field
+
+On Failure:
+- Capture screenshot
+- Capture validation error text
+- Continue (non-critical)
+
+---
+
+**STEP 4: Save Lead**
+
+Steps:
+1. Click the **Save** button
+2. Wait for the form to close and the Lead detail page to load
+
+Validations:
+- Toast message displays: "Lead created" or similar success message
+- Lead detail page displays with the created Lead name in the header
+- All entered fields are visible and correctly saved
+
+Failure Conditions:
+- Save button is not clickable
+- Toast message indicates an error
+- Lead detail page does not load
+
+On Failure:
+- Capture screenshot
+- Capture toast message text
+- Stop execution (critical)
+
+---
+
+### TEST CASE S1-TC2: Qualify and Convert Lead to Opportunity
+
+**Preconditions:**
+- Lead from TC1 exists and is in Open status
+- Lead detail page is currently displayed
+
+**Test Data:**
+- Lead ID: {from TC1}
+- Opportunity Name: {auto-generated or user-defined}
+
+**Expected Result (high level):**
+Lead is converted to an Opportunity; Contact, Account, and Opportunity records are created; conversion completes without errors.
+
+---
+
+**STEP 1: Initiate Lead Conversion**
+
+Steps:
+1. On the Lead detail page, locate the **Convert** button (typically in the top action bar)
+2. Click the **Convert** button
+
+Validations:
+- Convert dialog or modal opens
+- Dialog displays fields for Opportunity Name, Account, Contact
+
+Failure Conditions:
+- Convert button is not visible or not clickable
+- Dialog does not open
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+
+---
+
+**STEP 2: Review and Confirm Conversion Details**
+
+Steps:
+1. Verify the **Opportunity Name** field is pre-populated (or enter a name if required)
+2. Verify the **Account** field is set to create a new account or select an existing one
+3. Verify the **Contact** field is set to create a new contact
+4. Click the **Convert** button in the dialog
+
+Validations:
+- All conversion fields are visible and editable
+- Conversion completes without validation errors
+- Toast message displays: "Lead converted" or similar success message
+
+Failure Conditions:
+- Required fields are missing or cannot be filled
+- Conversion fails with an error message
+- Toast message indicates failure
+
+On Failure:
+- Capture screenshot
+- Capture error/toast text
+- Stop execution (critical)
+
+---
+
+**STEP 3: Verify Opportunity Creation**
+
+Steps:
+1. Wait for the page to redirect to the new Opportunity detail page
+2. Verify the Opportunity name matches the converted Lead
+3. Verify the Account and Contact are linked to the Opportunity
+
+Validations:
+- Opportunity detail page displays
+- Opportunity name is visible in the header
+- Account field shows the created/linked Account
+- Contact field shows the created/linked Contact
+
+Failure Conditions:
+- Redirect does not occur
+- Opportunity fields are empty or incorrect
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+
+---
+
+### TEST CASE S1-TC3: Move Opportunity to Qualification Stage
+
+**Preconditions:**
+- Opportunity from TC2 exists and is currently in an initial stage (e.g., Prospecting)
+- Opportunity detail page is currently displayed
+
+**Test Data:**
+- Target Stage: Qualification
+
+**Expected Result (high level):**
+Opportunity stage is successfully updated to Qualification; stage change is reflected on the detail page and in the stage history.
+
+---
+
+**STEP 1: Locate Stage Field**
+
+Steps:
+1. On the Opportunity detail page, locate the **Stage** field (typically in the main record details or in a Stage picklist)
+2. Verify the current stage is visible
+
+Validations:
+- Stage field is visible and displays the current stage
+- Stage field is editable (not read-only)
+
+Failure Conditions:
+- Stage field is not visible
+- Stage field is read-only
+
+On Failure:
+- Capture screenshot
+- Continue (non-critical if stage can be changed via other means)
+
+---
+
+**STEP 2: Change Stage to Qualification**
+
+Steps:
+1. Click the **Stage** field
+2. From the dropdown, select **Qualification**
+3. Click outside the field or press Enter to confirm the change
+
+Validations:
+- Dropdown displays available stages including Qualification
+- Stage field updates to show Qualification
+- Toast message displays: "Opportunity updated" or similar success message
+
+Failure Conditions:
+- Dropdown does not open
+- Qualification stage is not available
+- Stage change fails
+
+On Failure:
+- Capture screenshot
+- Capture error/toast text
+- Stop execution (critical)
+
+---
+
+**STEP 3: Verify Stage Change Persisted**
+
+Steps:
+1. Refresh the Opportunity detail page (F5 or browser refresh)
+2. Verify the Stage field still displays Qualification
+
+Validations:
+- Stage field displays Qualification after refresh
+- No error messages appear
+
+Failure Conditions:
+- Stage reverts to previous value
+- Error message appears on refresh
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+
+---
+
+### TEST CASE S1-TC4: Create Quote from Opportunity
+
+**Preconditions:**
+- Opportunity from TC3 exists and is in Qualification stage
+- Opportunity detail page is currently displayed
+
+**Test Data:**
+- Quote Name: {auto-generated or user-defined}
+
+**Expected Result (high level):**
+Quote is created successfully and linked to the Opportunity; Quote detail page displays with the Opportunity reference.
+
+---
+
+**STEP 1: Initiate Quote Creation**
+
+Steps:
+1. On the Opportunity detail page, locate the **Quotes** section or related list
+2. Click the **New Quote** button (or **New** button within the Quotes section)
+
+Validations:
+- Quote creation form or dialog opens
+- Quote form displays fields for Quote Name, Opportunity, and other standard Quote fields
+
+Failure Conditions:
+- New Quote button is not visible or not clickable
+- Quote form does not open
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+
+---
+
+**STEP 2: Populate Quote Details**
+
+Steps:
+1. Verify the **Opportunity** field is pre-populated with the current Opportunity
+2. Verify the **Quote Name** field is visible and editable (auto-populate or enter a name)
+3. Click the **Save** button
+
+Validations:
+- Opportunity field is correctly pre-populated
+- Quote Name field accepts input
+- Save completes without validation errors
+- Toast message displays: "Quote created" or similar success message
+
+Failure Conditions:
+- Opportunity field is empty or incorrect
+- Save fails with an error message
+
+On Failure:
+- Capture screenshot
+- Capture error/toast text
+- Stop execution (critical)
+
+---
+
+**STEP 3: Verify Quote Creation and Opportunity Link**
+
+Steps:
+1. Wait for the Quote detail page to load
+2. Verify the Quote name is displayed in the header
+3. Verify the **Opportunity** field on the Quote shows the correct Opportunity name
+
+Validations:
+- Quote detail page displays
+- Quote name is visible in the header
+- Opportunity field displays the correct Opportunity
+
+Failure Conditions:
+- Quote detail page does not load
+- Opportunity field is empty or incorrect
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+
+---
+
+### TEST CASE S1-TC5: Add GenWatt Diesel 1000kW Product to Quote with Quantity 25
+
+**Preconditions:**
+- Quote from TC4 exists and is in Draft status
+- Quote detail page is currently displayed
+- GenWatt Diesel 1000kW product exists in the Product Catalog
+
+**Test Data:**
+- Product Name: GenWatt Diesel 1000kW
+- Quantity: 25
+
+**Expected Result (high level):**
+Quote Line Item is created with the specified product and quantity; product details and pricing are correctly populated.
+
+---
+
+**STEP 1: Locate Quote Line Items Section**
+
+Steps:
+1. On the Quote detail page, scroll to the **Quote Line Items** section
+2. Verify the section is visible and displays an option to add products
+
+Validations:
+- Quote Line Items section is visible
+- Add product button or link is present (e.g., "Add Product" or "New Quote Line Item")
+
+Failure Conditions:
+- Quote Line Items section is not visible
+- Add product button is not clickable
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+
+---
+
+**STEP 2: Add Product to Quote**
+
+Steps:
+1. Click the **Add Product** button (or equivalent)
+2. Verify a product selection dialog or form opens
+
+Validations:
+- Product selection interface opens (dialog, modal, or inline form)
+- Product search or selection field is visible
+
+Failure Conditions:
+- Product selection interface does not open
+- Product field is not accessible
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+
+---
+
+**STEP 3: Search and Select GenWatt Diesel 1000kW**
+
+Steps:
+1. In the product search/selection field, type: GenWatt Diesel 1000kW
+2. Wait for search results to display
+3. Click on **GenWatt Diesel 1000kW** in the results
+
+Validations:
+- Search results display the product
+- Product is selectable and highlighted
+- Product is added to the Quote Line Item form
+
+Failure Conditions:
+- Product does not appear in search results
+- Product cannot be selected
+
+On Failure:
+- Capture screenshot
+- If unable to find product, ask the human for input
+- Stop execution (critical)
+
+---
+
+**STEP 4: Set Quantity to 25**
+
+Steps:
+1. In the **Quantity** field of the Quote Line Item, enter: 25
+2. Verify the field accepts the input
+
+Validations:
+- Quantity field displays 25
+- No validation error appears
+- Unit price is visible (pre-populated from product catalog)
+
+Failure Conditions:
+- Quantity field rejects input
+- Validation error appears (e.g., "Quantity must be a number")
+
+On Failure:
+- Capture screenshot
+- Capture validation error text
+- Continue (non-critical if error is recoverable)
+
+---
+
+**STEP 5: Save Quote Line Item**
+
+Steps:
+1. Click the **Save** button (or equivalent to confirm the line item)
+2. Wait for the Quote Line Item to be added to the Quote
+
+Validations:
+- Toast message displays: "Quote Line Item created" or similar success message
+- Quote Line Items section now displays the added product with quantity 25
+- Unit price and total price are calculated and visible
+
+Failure Conditions:
+- Save fails with an error message
+- Quote Line Item does not appear in the list
+
+On Failure:
+- Capture screenshot
+- Capture error/toast text
+- Stop execution (critical)
+
+---
+
+### TEST CASE S1-TC6: Verify Quote Displays Correct Product, Quantity, Price, and Total
+
+**Preconditions:**
+- Quote Line Item from TC5 has been successfully added
+- Quote detail page is currently displayed
+
+**Test Data:**
+- Expected Product: GenWatt Diesel 1000kW
+- Expected Quantity: 25
+- Expected Unit Price: {from product catalog}
+- Expected Total: {Quantity × Unit Price}
+
+**Expected Result (high level):**
+Quote Line Item displays all correct values; total price is accurately calculated.
+
+---
+
+**STEP 1: Review Quote Line Item Details**
+
+Steps:
+1. On the Quote detail page, locate the Quote Line Item row for GenWatt Diesel 1000kW
+2. Verify the following columns/fields are visible and correct:
+   - Product Name: GenWatt Diesel 1000kW
+   - Quantity: 25
+   - Unit Price: {expected value from catalog}
+   - Total Price: {Quantity × Unit Price}
+
+Validations:
+- All fields display the correct values
+- Total price calculation is accurate (Quantity × Unit Price)
+- No display errors or truncation
+
+Failure Conditions:
+- Any field displays an incorrect value
+- Total price calculation is incorrect
+- Fields are missing or not visible
+
+On Failure:
+- Capture screenshot
+- Capture visible field values
+- Stop execution (critical)
+
+---
+
+**STEP 2: Verify Quote-Level Totals**
+
+Steps:
+1. Scroll to the bottom of the Quote detail page
+2. Locate the **Quote Total** or **Grand Total** field
+3. Verify the total reflects the sum of all line items
+
+Validations:
+- Quote Total field is visible
+- Quote Total equals the sum of all line item totals
+- Currency is correctly displayed
+
+Failure Conditions:
+- Quote Total is missing or incorrect
+- Currency is not displayed
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+
+---
+
+### TEST CASE S1-TC7: Attach Supporting File to Quote
+
+**Preconditions:**
+- Quote from TC6 exists and is displayed
+- Quote detail page is currently displayed
+
+**Test Data:**
+- Attachment File: test_proposal.pdf (or any valid file)
+
+**Expected Result (high level):**
+File is successfully attached to the Quote; attachment is visible in the Quote's attachments section.
+
+---
+
+**STEP 1: Locate Attachments Section**
+
+Steps:
+1. On the Quote detail page, scroll to the **Attachments** section (typically in the Files or Attachments related list)
+2. Verify the section is visible
+
+Validations:
+- Attachments section is visible
+- Attachments section displays an option to add files (e.g., "Upload Files" or "Add File")
+
+Failure Conditions:
+- Attachments section is not visible
+- Add file button is not accessible
+
+On Failure:
+- Capture screenshot
+- Continue (non-critical if attachments are optional)
+
+---
+
+**STEP 2: Upload File**
+
+Steps:
+1. Click the **Upload Files** button (or equivalent)
+2. In the file browser dialog, select test_proposal.pdf
+3. Wait for the file to upload
+
+Validations:
+- File browser dialog opens
+- File is selected and uploaded
+- Toast message displays: "File uploaded" or similar success message
+
+Failure Conditions:
+- File browser does not open
+- File upload fails with an error message
+
+On Failure:
+- Capture screenshot
+- Capture error/toast text
+- Continue (non-critical if file attachment is optional)
+
+---
+
+**STEP 3: Verify File Attachment**
+
+Steps:
+1. Verify the uploaded file appears in the Attachments section
+2. Verify the file name is displayed correctly
+
+Validations:
+- File is visible in the Attachments section
+- File name matches the uploaded file (test_proposal.pdf)
+- File is linked and downloadable
+
+Failure Conditions:
+- File does not appear in the Attachments section
+- File name is incorrect or truncated
+
+On Failure:
+- Capture screenshot
+- Continue (non-critical if file attachment is optional)
+
+---
+
+### TEST CASE S1-TC8: Verify Quote Remains Associated with Correct Opportunity
+
+**Preconditions:**
+- Quote from TC7 exists with all details and attachments
+- Quote detail page is currently displayed
+
+**Test Data:**
+- Expected Opportunity: {from TC3}
+
+**Expected Result (high level):**
+Quote's Opportunity field displays the correct Opportunity; association is maintained and verified.
+
+---
+
+**STEP 1: Verify Opportunity Link on Quote**
+
+Steps:
+1. On the Quote detail page, locate the **Opportunity** field
+2. Verify the field displays the correct Opportunity name (from TC3)
+3. Click on the Opportunity link to navigate to the Opportunity detail page
+
+Validations:
+- Opportunity field is visible and displays the correct Opportunity name
+- Opportunity link is clickable
+- Clicking the link navigates to the Opportunity detail page
+
+Failure Conditions:
+- Opportunity field is empty or displays an incorrect Opportunity
+- Opportunity link is not clickable
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+
+---
+
+**STEP 2: Verify Quote Link on Opportunity**
+
+Steps:
+1. On the Opportunity detail page, scroll to the **Quotes** related list
+2. Verify the Quote created in TC4 is listed in the Quotes section
+3. Click on the Quote name to navigate back to the Quote detail page
+
+Validations:
+- Quotes related list displays the created Quote
+- Quote name is visible and clickable
+- Clicking the Quote name navigates back to the Quote detail page
+
+Failure Conditions:
+- Quote does not appear in the Quotes related list
+- Quote link is not clickable
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+
+---
+
+**STEP 3: Final Verification**
+
+Steps:
+1. On the Quote detail page, verify all details are intact:
+   - Quote Name
+   - Opportunity link
+   - Quote Line Item (GenWatt Diesel 1000kW, Quantity 25)
+   - Attached file
+   - Quote Total
+
+Validations:
+- All Quote details are present and correct
+- No data loss or corruption is evident
+- Quote-Opportunity association is bidirectional and intact
+
+Failure Conditions:
+- Any detail is missing or incorrect
+- Association is broken
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+
+---
+
+==================================================
+SCENARIO S2: Lead Conversion with Existing Account [Type: Edge]
+==================================================
+
+**Intent:**
+Validate that a Lead can be converted and linked to an existing Account (instead of creating a new one), ensuring the Opportunity is correctly associated with the existing Account and Contact is created as expected.
+
+---
+
+### TEST CASE S2-TC1: Convert Lead to Opportunity with Existing Account
+
+**Preconditions:**
+- An existing Account record exists in the org (e.g., "Existing Corp Inc")
+- A new Lead exists with required information (First Name, Last Name, Company, Email, Phone)
+- Lead detail page is currently displayed
+
+**Test Data:**
+- Lead: TestLead2_{timestamp}
+- Existing Account: Existing Corp Inc (or any existing Account)
+
+**Expected Result (high level):**
+Lead is converted and linked to the existing Account; Opportunity and Contact are created and correctly associated.
+
+---
+
+**STEP 1: Initiate Lead Conversion**
+
+Steps:
+1. On the Lead detail page, click the **Convert** button
+
+Validations:
+- Convert dialog opens
+- Account field displays options to create new or select existing
+
+Failure Conditions:
+- Convert button is not clickable
+- Dialog does not open
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+
+---
+
+**STEP 2: Select Existing Account**
+
+Steps:
+1. In the **Account** field, click to open the account lookup
+2. Search for and select the existing Account (e.g., "Existing Corp Inc")
+3. Verify the Account is selected in the field
+
+Validations:
+- Account lookup opens
+- Existing Account appears in search results
+- Account is selectable and displays in the field
+
+Failure Conditions:
+- Account lookup does not open
+- Existing Account does not appear in results
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+
+---
+
+**STEP 3: Complete Conversion**
+
+Steps:
+1. Click the **Convert** button in the dialog
+2. Wait for the conversion to complete
+
+Validations:
+- Toast message displays: "Lead converted" or similar success message
+- Opportunity detail page loads
+- Opportunity is linked to the selected existing Account
+
+Failure Conditions:
+- Conversion fails with an error
+- Opportunity is not linked to the correct Account
+
+On Failure:
+- Capture screenshot
+- Capture error/toast text
+- Stop execution (critical)
+
+---
+
+**STEP 4: Verify Account and Contact Association**
+
+Steps:
+1. On the Opportunity detail page, verify the **Account** field displays the existing Account name
+2. Verify the **Contact** field displays a newly created Contact
+
+Validations:
+- Account field shows the existing Account
+- Contact field shows a new Contact (created during conversion)
+- Both associations are correct
+
+Failure Conditions:
+- Account or Contact fields are empty or incorrect
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+
+---
+
+==================================================
+SCENARIO S3: Quote Creation Without Line Items (Validation) [Type: Edge]
+==================================================
+
+**Intent:**
+Validate that a Quote can be created from an Opportunity but remains incomplete until a Quote Line Item is added; verify that Quote totals are zero or empty when no line items exist.
+
+---
+
+### TEST CASE S3-TC1: Create Quote and Verify Empty State
+
+**Preconditions:**
+- Opportunity in Qualification stage exists
+- Opportunity detail page is currently displayed
+
+**Test Data:**
+- Quote Name: EmptyQuote_{timestamp}
+
+**Expected Result (high level):**
+Quote is created successfully; Quote Line Items section is empty; Quote Total displays zero or is empty.
+
+---
+
+**STEP 1: Create Quote**
+
+Steps:
+1. On the Opportunity detail page, click **New Quote**
+2. Enter Quote Name: EmptyQuote_{timestamp}
+3. Click **Save**
+
+Validations:
+- Quote is created and detail page loads
+- Quote Name is displayed in the header
+- Opportunity field is correctly populated
+
+Failure Conditions:
+- Quote creation fails
+- Quote detail page does not load
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+
+---
+
+**STEP 2: Verify Empty Quote Line Items**
+
+Steps:
+1. On the Quote detail page, scroll to the **Quote Line Items** section
+2. Verify the section is empty (no line items listed)
+3. Verify the **Quote Total** field displays zero or is empty
+
+Validations:
+- Quote Line Items section is visible but empty
+- Quote Total displays 0.00 or is blank
+- Add Product button is available
+
+Failure Conditions:
+- Quote Line Items section displays unexpected data
+- Quote Total displays an incorrect value
+
+On Failure:
+- Capture screenshot
+- Continue (non-critical)
+
+---
+
+==================================================
+SCENARIO S4: Duplicate Quote Line Item Prevention (Validation) [Type: Edge]
+==================================================
+
+**Intent:**
+Validate that adding the same product to a Quote multiple times either creates separate line items or updates the existing line item's quantity, depending on org configuration; verify no data corruption occurs.
+
+---
+
+### TEST CASE S4-TC1: Add Same Product Twice and Verify Behavior
+
+**Preconditions:**
+- Quote with one GenWatt Diesel 1000kW line item (Quantity 25) exists
+- Quote detail page is currently displayed
+
+**Test Data:**
+- Product: GenWatt Diesel 1000kW
+- Additional Quantity: 10
+
+**Expected Result (high level):**
+Adding the same product again either creates a second line item or updates the existing line item's quantity (behavior depends on org configuration); Quote Total is correctly recalculated.
+
+---
+
+**STEP 1: Add Same Product Again**
+
+Steps:
+1. Click **Add Product**
+2. Search for and select GenWatt Diesel 1000kW
+3. Enter Quantity: 10
+4. Click **Save**
+
+Validations:
+- Product selection and quantity entry complete without errors
+- Line item is added or updated
+
+Failure Conditions:
+- Product selection fails
+- Save fails with an error
+
+On Failure:
+- Capture screenshot
+- Capture error/toast text
+- Continue (non-critical)
+
+---
+
+**STEP 2: Verify Quote Line Items and Total**
+
+Steps:
+1. Verify the Quote Line Items section displays the product(s)
+2. If two line items exist, verify both are listed with correct quantities (25 and 10)
+3. If one line item exists, verify the quantity is updated to 35 (25 + 10)
+4. Verify the Quote Total is correctly recalculated
+
+Validations:
+- Quote Line Items display correctly (either as separate items or merged)
+- Quantities are accurate
+- Quote Total reflects the correct sum
+
+Failure Conditions:
+- Line items are missing or incorrect
+- Quote Total is miscalculated
+
+On Failure:
+- Capture screenshot
+- Continue (non-critical)
+
+---
+
+==================================================
+SCENARIO S5: Quote Line Item Deletion and Total Recalculation [Type: Edge]
+==================================================
+
+**Intent:**
+Validate that removing a Quote Line Item from a Quote correctly updates the Quote Total and maintains Quote integrity.
+
+---
+
+### TEST CASE S5-TC1: Delete Quote Line Item and Verify Total Update
+
+**Preconditions:**
+- Quote with one or more Quote Line Items exists
+- Quote detail page is currently displayed
+
+**Test Data:**
+- Quote Line Item to delete: GenWatt Diesel 1000kW (or any line item)
+
+**Expected Result (high level):**
+Quote Line Item is deleted; Quote Total is recalculated and reflects the removal.
+
+---
+
+**STEP 1: Locate and Delete Quote Line Item**
+
+Steps:
+1. On the Quote detail page, locate the Quote Line Item row for GenWatt Diesel 1000kW
+2. Click the **Delete** button or action menu for the line item
+3. Confirm the deletion in the confirmation dialog
+
+Validations:
+- Delete button or action menu is visible and clickable
+- Confirmation dialog appears
+- Deletion completes without errors
+
+Failure Conditions:
+- Delete button is not visible or not clickable
+- Confirmation dialog does not appear
+- Deletion fails with an error
+
+On Failure:
+- Capture screenshot
+- Capture error/toast text
+- Continue (non-critical)
+
+---
+
+**STEP 2: Verify Quote Total Update**
+
+Steps:
+1. Verify the Quote Line Item is removed from the list
+2. Verify the **Quote Total** is recalculated and reflects the removal
+
+Validations:
+- Quote Line Item is no longer visible in the list
+- Quote Total is updated to reflect the remaining line items (or zero if all deleted)
+- No orphaned data remains
+
+Failure Conditions:
+- Quote Line Item is still visible
+- Quote Total is not updated
+
+On Failure:
+- Capture screenshot
+- Continue (non-critical)
+
+---
+
+==================================================
+SCENARIO S6: Quote with Multiple Products [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that a Quote can contain multiple different products; verify that pricing and totals are correctly calculated for a multi-product Quote.
+
+---
+
+### TEST CASE S6-TC1: Add Multiple Products to Quote and Verify Totals
+
+**Preconditions:**
+- Quote exists and is in Draft status
+- At least two different products exist in the Product Catalog (GenWatt Diesel 1000kW and another product)
+- Quote detail page is currently displayed
+
+**Test Data:**
+- Product 1: GenWatt Diesel 1000kW, Quantity: 25
+- Product 2: {Another product}, Quantity: {appropriate quantity}
+
+**Expected Result (high level):**
+Both products are added to the Quote; Quote displays all line items with correct pricing; Quote Total is the sum of all line item totals.
+
+---
+
+**STEP 1: Add First Product (GenWatt Diesel 1000kW)**
+
+Steps:
+1. Click **Add Product**
+2. Search for and select GenWatt Diesel 1000kW
+3. Enter Quantity: 25
+4. Click **Save**
+
+Validations:
+- Product is added to the Quote
+- Quantity is set to 25
+- Unit price and line total are calculated
+
+Failure Conditions:
+- Product selection or save fails
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+
+---
+
+**STEP 2: Add Second Product**
+
+Steps:
+1. Click **Add Product**
+2. Search for and select the second product
+3. Enter an appropriate Quantity
+4. Click **Save**
+
+Validations:
+- Second product is added to the Quote
+- Quantity is correctly entered
+- Unit price and line total are calculated
+
+Failure Conditions:
+- Product selection or save fails
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+
+---
+
+**STEP 3: Verify Multi-Product Quote Totals**
+
+Steps:
+1. Verify both products are listed in the Quote Line Items section
+2. Verify each line item displays the correct product name, quantity, unit price, and line total
+3. Verify the **Quote Total** equals the sum of all line item totals
+
+Validations:
+- All line items are visible and correct
+- Quote Total is accurately calculated as the sum of line totals
+
+Failure Conditions:
+- Any line item is missing or incorrect
+- Quote Total is miscalculated
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+
+---
+
+## EXECUTION NOTES
+
+- **Test Execution Order**: Execute scenarios in order: S1 (main flow), S2 (account variation), S3 (empty quote), S4 (duplicate prevention), S5 (deletion), S6 (multi-product)
+- **Data Cleanup**: After each scenario, consider archiving or deleting test records to avoid data clutter
+- **Timestamp Usage**: Use unique timestamps in test data (e.g., `{timestamp}`) to ensure record uniqueness across test runs
+- **Critical Failures**: Stop execution immediately on any critical failure (marked as such in the test cases)
+- **Evidence**: Maintain a screenshot log and error log for all test runs; include timestamps and test case IDs
+
+---
+
+**END OF TEST PLAN**

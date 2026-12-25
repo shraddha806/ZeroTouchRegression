@@ -36,6 +36,7 @@ class AgentTask(BaseModel):
     test_case_name: str
     start_url: str
     preconditions: list[str] = Field(default_factory=list)
+    test_data_notes: list[str] = Field(default_factory=list)
     expected_results: list[str] = Field(default_factory=list)
     steps: list[AgentStepInstruction] = Field(default_factory=list)
     setup_steps: list[AgentStepInstruction] = Field(
@@ -56,6 +57,9 @@ class AgentTask(BaseModel):
         if self.preconditions:
             lines += ["", "Preconditions (assume these already hold unless a step says otherwise):"]
             lines += [f"- {p}" for p in self.preconditions]
+        if self.test_data_notes:
+            lines += ["", "Test data from the plan. Use these values; do not invent others:"]
+            lines += [f"- {note}" for note in self.test_data_notes]
         if self.setup_steps:
             lines += ["", "Precondition setup from earlier test cases of this plan. Perform these first:"]
             for step in self.setup_steps:
@@ -76,6 +80,15 @@ class AgentTask(BaseModel):
             "the step ID and the reason. Do not work around application errors.",
         ]
         return "\n".join(lines)
+
+
+def _notes(case: TestCase) -> list[str]:
+    notes = case.metadata.get("test_data_notes")
+    if isinstance(notes, list):
+        return [str(note) for note in notes if str(note).strip()]
+    if isinstance(notes, str) and notes.strip():
+        return [notes.strip()]
+    return []
 
 
 def _meta_lines(value: object) -> list[str]:
@@ -170,6 +183,7 @@ def build_agent_task(plan: TestPlan, case: TestCase) -> AgentTask:
         test_case_name=case.name or case.id,
         start_url=base_url,
         preconditions=[*plan.preconditions, *case.preconditions],
+        test_data_notes=[_render(note, data) or note for note in _notes(case)],
         expected_results=[_render(r, data) for r in case.expected_results],
         steps=steps,
         setup_steps=setup,

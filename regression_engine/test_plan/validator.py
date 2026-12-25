@@ -97,6 +97,12 @@ class TestPlanValidator:
         for step in case.steps:
             step_path = f"{path}.steps[{step.id}]"
             self._check_step_wording(step.description, step_path)
+            if step.expected_result is None and "\n" not in (step.description or ""):
+                self._add(
+                    Severity.WARNING,
+                    f"{step_path}.description",
+                    "Step has no action list and no expected result; the agent will only see the step title.",
+                )
             if step.action in ACTIONS_NEEDING_VALUE and not step.value:
                 self._add(Severity.ERROR, f"{step_path}.value", f"'{step.action.value}' step has no value.")
             if step.action in ACTIONS_NEEDING_TARGET and not step.target:

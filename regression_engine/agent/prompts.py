@@ -143,6 +143,9 @@ def outline(task: AgentTask) -> str:
     if task.preconditions:
         lines.append("Preconditions (already satisfied unless a step says otherwise):")
         lines += [f"- {p}" for p in task.preconditions]
+    if task.test_data_notes:
+        lines.append("Test data from the plan. Use these values; do not invent others:")
+        lines += [f"- {note}" for note in task.test_data_notes]
     if task.setup_steps:
         lines.append("Precondition setup, taken from earlier test cases of this plan. Perform these before the case steps:")
         for step in task.setup_steps:
@@ -166,9 +169,20 @@ def system_extension(task: AgentTask, investigation: str | None = None) -> str:
     return text
 
 
-def step_task(step: AgentStepInstruction, total_steps: int, setup: bool = False) -> str:
+def step_task(
+    step: AgentStepInstruction,
+    total_steps: int,
+    setup: bool = False,
+    test_data: list[str] | None = None,
+) -> str:
     expected = step.expected_result or "none stated: confirm the action took effect"
     extra = ""
+    if test_data:
+        extra += (
+            "Test data from the plan. Use these values when the step needs them; do not invent others:\n"
+            + "\n".join(f"- {item}" for item in test_data)
+            + "\n"
+        )
     if step.failure_conditions:
         extra += "Failure conditions from the plan:\n" + "\n".join(f"- {item}" for item in step.failure_conditions) + "\n"
     if step.on_failure:

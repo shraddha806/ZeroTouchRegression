@@ -34,7 +34,7 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin
 
 os.environ.setdefault("ANONYMIZED_TELEMETRY", "false")
 
@@ -275,7 +275,15 @@ class _CaseExecution:
                 status, error = await self._navigate_step(instruction, step, timeout)
             else:
                 step.executed_by = ExecutedBy.AGENT
-                outcome = await self._run_agent(step_task(instruction, len(self.task.steps), setup=setup), timeout)
+                outcome = await self._run_agent(
+                    step_task(
+                        instruction,
+                        len(self.task.steps),
+                        setup=setup,
+                        test_data=self.task.test_data_notes,
+                    ),
+                    timeout,
+                )
                 status, error = self._apply_outcome(step, outcome, instruction.expected_result)
                 if status == Status.PASSED:
                     status, error = await self._engine_checks(instruction, step)
@@ -441,8 +449,24 @@ class _CaseExecution:
         return self.settings.continue_on_failure
 
     def _allowed_domains(self) -> list[str]:
-        host = urlparse(self.task.start_url).netloc
-        return [d for d in [host, *self.settings.allowed_domains] if d]
+        hosts: list[str] = []
+        texts = [
+            self.task.start_url,
+            *[step.instruction for step in self.task.setup_steps],
+            *[step.instruction for step in self.task.steps],
+            *[step.expected_result or "" for step in self.task.setup_steps],
+            *[step.expected_result or "" for step in self.task.steps],
+        ]
+        for text in texts:
+            for host in re.findall(r"https?://([^/\s\"']+)", text or "", flags=re.IGNORECASE):
+                host = host.lower().rstrip(".")
+                for candidate in (host, host[4:] if host.startswith("www.") else f"www.{host}"):
+                    if candidate and candidate not in hosts:
+                        hosts.append(candidate)
+        for domain in self.settings.allowed_domains:
+            if domain not in hosts:
+                hosts.append(domain)
+        return hosts
 
     async def _run_agent(self, task_text: str, timeout: float) -> AgentOutcome:
         if self.agent_unusable:
