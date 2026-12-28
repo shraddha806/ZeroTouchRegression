@@ -132,6 +132,203 @@ def test_events_group_into_interactions():
     assert actions[2][1]["submits_form"] is True and groups[2].last.ref == "r2"
 
 
+def test_lightning_combobox_uses_the_field_name_not_the_displayed_value():
+    from regression_engine.codegen.steps import locator_expression
+    from regression_engine.models import CapturedElement
+
+    xpath = make_candidate(
+        LocatorStrategy.XPATH, {"selector": "//button[normalize-space(.)='--None--']"}, match_count=3,
+    )
+    element = CapturedElement(
+        ref="E38",
+        descriptor=descriptor(
+            tag="button", role="combobox", accessible_name="Type", text="--None--", label="*Type",
+        ),
+        locators=[xpath],
+        recommended=xpath,
+    )
+
+    expression = locator_expression(element)
+
+    assert "get_by_role(\"combobox\", name='Type', exact=True)" in expression
+    assert "--None--" not in expression
+    compile(expression, "<locator>", "eval")
+
+
+def test_product_search_keeps_its_placeholder_locator():
+    from regression_engine.codegen.steps import locator_expression
+    from regression_engine.models import CapturedElement
+
+    placeholder = make_candidate(
+        LocatorStrategy.PLACEHOLDER, {"text": "Search Products...", "exact": True}, match_count=1,
+    )
+    element = CapturedElement(
+        ref="E62",
+        descriptor=descriptor(
+            tag="input", type="text", role="combobox",
+            accessible_name="Search Products GenWatt Diesel 1000kW",
+            placeholder="Search Products...",
+        ),
+        locators=[placeholder],
+        recommended=placeholder,
+    )
+
+    expression = locator_expression(element)
+
+    assert "Search Products..." in expression
+    assert "GenWatt" not in expression
+
+
+def test_related_list_actions_use_the_accessible_name():
+    from regression_engine.codegen.steps import locator_expression
+    from regression_engine.models import CapturedElement
+
+    css = make_candidate(
+        LocatorStrategy.CSS, {"selector": "a.slds-button.slds-button_icon-small"}, match_count=8,
+    )
+    element = CapturedElement(
+        ref="E54",
+        descriptor=descriptor(
+            tag="a", role="button", accessible_name="Show actions for Quotes", text="Show actions for Quotes",
+        ),
+        locators=[css],
+        recommended=css,
+    )
+
+    expression = locator_expression(element)
+
+    assert expression == "page.get_by_role('button', name='Show actions for Quotes', exact=True)"
+
+
+def test_line_item_save_is_not_the_record_edit_save_button():
+    from regression_engine.codegen.steps import locator_expression
+    from regression_engine.models import CapturedElement
+
+    role = make_candidate(LocatorStrategy.ROLE, {"role": "button", "name": "Save", "exact": True}, match_count=1)
+    element = CapturedElement(
+        ref="E69",
+        descriptor=descriptor(tag="button", role="button", accessible_name="Save", text="Save"),
+        locators=[role],
+        recommended=role,
+    )
+
+    expression = locator_expression(element)
+
+    assert expression == 'page.get_by_role("button", name="Save", exact=True)'
+    assert "SaveEdit" not in expression
+
+
+def test_record_edit_save_keeps_the_save_edit_button():
+    from regression_engine.codegen.steps import locator_expression
+    from regression_engine.models import CapturedElement
+
+    element = CapturedElement(
+        ref="E53",
+        descriptor=descriptor(tag="button", role="button", accessible_name="Save", text="Save", name="SaveEdit"),
+        locators=[],
+        recommended=None,
+    )
+
+    assert locator_expression(element) == 'page.locator("button[name=\'SaveEdit\']")'
+
+
+def test_add_products_uses_the_button_role():
+    from regression_engine.codegen.steps import locator_expression
+    from regression_engine.models import CapturedElement
+
+    xpath = make_candidate(
+        LocatorStrategy.XPATH, {"selector": "//a[normalize-space(.)='Add Products']"}, match_count=1,
+    )
+    element = CapturedElement(
+        ref="E63",
+        descriptor=descriptor(
+            tag="a", role="button", accessible_name="Add Products", text="Add Products",
+            href="javascript:void(0);",
+        ),
+        locators=[xpath],
+        recommended=xpath,
+    )
+
+    assert locator_expression(element) == 'page.get_by_role("button", name="Add Products", exact=True)'
+
+
+def test_quantity_edit_does_not_depend_on_the_captured_item_label():
+    from regression_engine.codegen.steps import locator_expression
+    from regression_engine.models import CapturedElement
+
+    role = make_candidate(
+        LocatorStrategy.ROLE, {"role": "button", "name": "Edit Quantity: Item null", "exact": True}, match_count=1,
+    )
+    element = CapturedElement(
+        ref="E67",
+        descriptor=descriptor(
+            tag="button", role="button", accessible_name="Edit Quantity: Item null",
+            text="Edit Quantity: Item null",
+        ),
+        locators=[role],
+        recommended=role,
+    )
+
+    expression = locator_expression(element)
+
+    assert expression == 'page.get_by_role("button", name=re.compile(r"^Edit Quantity"))'
+
+
+def test_style_only_fallback_is_not_unioned_with_a_unique_button():
+    from regression_engine.codegen.steps import locator_expression
+    from regression_engine.models import CapturedElement
+
+    role = make_candidate(LocatorStrategy.ROLE, {"role": "button", "name": "Convert", "exact": True}, match_count=1)
+    css = make_candidate(LocatorStrategy.CSS, {"selector": "button.slds-button.slds-button_brand"}, match_count=1)
+    xpath = make_candidate(LocatorStrategy.XPATH, {"selector": "//button[normalize-space(.)='Convert']"}, match_count=1)
+    element = CapturedElement(
+        ref="E26",
+        descriptor=descriptor(tag="button", role="button", accessible_name="Convert", text="Convert",
+                              classes=["slds-button", "slds-button_brand"]),
+        locators=[role, css, xpath],
+        recommended=role,
+    )
+
+    expression = locator_expression(element)
+
+    assert expression == (
+        'page.get_by_role("button", name="Convert", exact=True)'
+        '.or_(page.locator("xpath=//button[normalize-space(.)=\'Convert\']"))'
+    )
+    assert "slds-button_brand" not in expression
+
+
+def test_missing_locators_are_rebuilt_from_the_descriptor():
+    from regression_engine.locators.identifier import with_fallback_locators
+    from regression_engine.models import CapturedElement
+
+    element = CapturedElement(
+        ref="E17",
+        descriptor=descriptor(tag="lightning-base-combobox-item", role="option", accessible_name="Immediate",
+                              css_path="lightning-base-combobox-item", xpath="/lightning-base-combobox-item"),
+        locators=[],
+        recommended=None,
+        needs_review=True,
+    )
+    recovered = with_fallback_locators(element)
+    assert recovered.recommended is not None
+    assert recovered.recommended.playwright_python == 'page.get_by_role("option", name="Immediate", exact=True)'
+
+
+def test_store_does_not_reuse_a_recycled_option_with_a_new_name(tmp_path):
+    store = LocatorStore(tmp_path / "locators.json", LocatorMap(run_id="r", plan_id="p", test_case_id="c",
+                                                                 test_case_name="n"), Redactor({}))
+    yes = make_candidate(LocatorStrategy.ROLE, {"role": "option", "name": "Yes", "exact": True}, match_count=1)
+    phone = make_candidate(LocatorStrategy.ROLE, {"role": "option", "name": "Phone", "exact": True}, match_count=1)
+    first = store.register("node-1", "http://app/lead", descriptor(tag="div", role="option", accessible_name="Yes"),
+                           [yes], yes, False, "S4")
+    second = store.register("node-1", "http://app/lead", descriptor(tag="div", role="option", accessible_name="Phone"),
+                            [phone], phone, False, "S4")
+    assert first != second
+    assert store.map.elements[first].descriptor.accessible_name == "Yes"
+    assert store.map.elements[second].descriptor.accessible_name == "Phone"
+
+
 def test_store_reuses_references_for_the_same_element(tmp_path):
     store = LocatorStore(tmp_path / "locators.json", LocatorMap(run_id="r", plan_id="p", test_case_id="c",
                                                                  test_case_name="n"), Redactor({}))

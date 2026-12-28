@@ -166,6 +166,9 @@ class ScriptRunner:
         })
         if app_url:
             env["ZTR_APP_URL"] = app_url
+        profile = (self.settings.script_runs_dir / self.run_id / "browser-profile").resolve()
+        profile.mkdir(parents=True, exist_ok=True)
+        env["ZTR_BROWSER_PROFILE"] = str(profile)
         command = pytest_command(script.path.resolve(), ini, junit)
         process = run_isolated(command, env, artifacts, log_file, self.settings.script_timeout_s)
 

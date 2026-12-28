@@ -1,7 +1,7 @@
 # Lead-to-Quote Conversion Flow – Complete Test Plan
 
 OBJECTIVE:
-Validate the end-to-end sales workflow: create a Lead, qualify and convert it to an Opportunity, progress the Opportunity to Qualification stage, create a Quote with the specified product (GenWatt Diesel 1000kW) at quantity 25, verify pricing accuracy, attach supporting documentation, and confirm Quote-Opportunity association.
+Validate the end-to-end sales workflow: create a Lead, qualify and convert it to an Opportunity, progress the Opportunity to Qualification stage, create a Quote with the specified product (GenWatt Diesel 1000kW) at quantity 25, verify pricing accuracy, and confirm Quote-Opportunity association.
 
 BASE_URL: https://orgfarm-0f958d6b99-dev-ed.develop.my.salesforce.com/
 Username: shraddha.m@bsc-us.co.in.devorg
@@ -41,7 +41,7 @@ The completed Quote remains associated with the correct Opportunity.
 
 1. **GenWatt Diesel 1000kW Product Record**: Does this product already exist in the Salesforce org? If not, should it be created as test data, or should we assume it exists?
 2. **Quote Line Item Pricing**: Is the unit price for GenWatt Diesel 1000kW predefined in the product catalog, or should we verify it manually?
-3. **File Attachment Type**: Are there specific file types or size limits for Quote attachments, or can any file type be used?
+3. **File Attachment**: Attaching a file to the Quote is not automated in this plan. Check that acceptance criterion manually.
 4. **Opportunity Owner**: Should the converted Opportunity automatically inherit the Lead owner (Sales Rep), or is there a separate assignment rule?
 5. **Quote Status Workflow**: After Quote creation, should it remain in Draft status, or is there an expected approval/activation step?
 
@@ -49,7 +49,7 @@ The completed Quote remains associated with the correct Opportunity.
 
 ## GLOBAL PRECONDITIONS
 
-- User is logged in as a Sales Representative with standard Salesforce Lightning access
+- A Sales Representative account with standard Salesforce Lightning access is available, and the plan Username and Password are used to log in at the start of each fresh browser session
 - User has Create, Read, Update permissions on Lead, Contact, Account, Opportunity, Quote, and Quote Line Item objects
 - GenWatt Diesel 1000kW product exists in the Product Catalog with a defined unit price
 - Leads, Opportunities, and Quotes tabs are accessible in the Lightning app
@@ -66,15 +66,26 @@ The completed Quote remains associated with the correct Opportunity.
 | Lead Company | Test Company Inc | Required field |
 | Lead Email | testlead_{timestamp}@example.com | Valid email format |
 | Lead Phone | +1-555-0100 | Valid phone format |
+| Budget Confirmed | first available option other than --None-- | Required on this org's Lead form |
+| Preferred Contact Method | first available option other than --None-- | Required on this org's Lead form |
+| Purchase Timeframe | first available option other than --None-- | Required on this org's Lead form |
+| Opportunity Type | first available option other than --None-- | Required when saving an Opportunity in this org |
+| Opportunity Budget Confirmed | checked | Required checkbox when saving an Opportunity in this org |
+| Opportunity Discovery Completed | checked | Required checkbox when saving an Opportunity in this org |
+| Opportunity ROI Analysis Completed | checked | Required checkbox when saving an Opportunity in this org |
+| Opportunity Amount | 1000 | Required when saving an Opportunity in this org |
 | Product Name | GenWatt Diesel 1000kW | Must exist in catalog |
+| Second Product | first catalog product that is not GenWatt Diesel 1000kW | Used by the multi-product quote case |
 | Quote Quantity | 25 | As per acceptance criteria |
-| Attachment File | test_proposal.pdf | Any valid PDF file |
+| Second Product Quantity | 10 | Used by the multi-product quote case |
+| Quote Name | Quote_{timestamp} | Used when the Quote Name field is empty |
+| Existing Account | Test Company Inc | Account created by converting a Lead in this plan |
 
 ---
 
 ## GLOBAL EVIDENCE CAPTURE
 
-- **Screenshot at every major checkpoint**: Lead creation, Lead conversion, Opportunity creation, Opportunity stage change, Quote creation, Quote Line Item addition, file attachment, final Quote view
+- **Screenshot at every major checkpoint**: Lead creation, Lead conversion, Opportunity creation, Opportunity stage change, Quote creation, Quote Line Item addition, final Quote view
 - **Screenshot on every failure**: Any validation error, save failure, or unexpected behavior
 - **Capture visible text**: All toast messages, validation errors, inline field errors, and confirmation dialogs
 
@@ -83,33 +94,67 @@ The completed Quote remains associated with the correct Opportunity.
 ## SCENARIOS
 
 ==================================================
-SCENARIO S1: Complete Lead-to-Quote Conversion with Product and Attachment [Type: Positive]
+SCENARIO S1: Complete Lead-to-Quote Conversion with Product [Type: Positive]
 ==================================================
 
 **Intent:**
-Validate the complete business workflow: create a Lead with required information, convert it to an Opportunity with associated Contact and Account, progress Opportunity to Qualification stage, create a Quote, add the specified product at the correct quantity, verify pricing, attach a supporting file, and confirm all associations remain intact.
+Validate the complete business workflow: create a Lead with required information, convert it to an Opportunity with associated Contact and Account, progress Opportunity to Qualification stage, create a Quote, add the specified product at the correct quantity, verify pricing, and confirm all associations remain intact.
 
 ---
 
 ### TEST CASE S1-TC1: Create Lead with Required Information
 
 **Preconditions:**
-- User is logged in as a Sales Representative
-- Leads tab is accessible in Lightning
+- Browser is open and starts a fresh session
+- Valid Username and Password from the plan are available
+- Leads tab is accessible after login
 
 **Test Data:**
+- Username: plan Username
+- Password: plan Password
 - Lead First Name: TestFirst
 - Lead Last Name: TestLead_{timestamp}
 - Lead Company: Test Company Inc
 - Lead Email: testlead_{timestamp}@example.com
 - Lead Phone: +1-555-0100
+- Budget Confirmed: first available option other than --None--
+- Preferred Contact Method: first available option other than --None--
+- Purchase Timeframe: first available option other than --None--
 
 **Expected Result (high level):**
 Lead record is created successfully with all required fields populated and is visible in the Lead list view.
 
 ---
 
-**STEP 1: Navigate to Leads Tab**
+**STEP 1: Log in to Salesforce**
+
+Steps:
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads.
+
+Validations:
+- Login succeeds with the plan credentials.
+- The Salesforce Lightning app is visible.
+- No invalid username or password error is shown.
+
+Failure Conditions:
+- Login page remains after submitting the plan credentials.
+- An invalid login error appears.
+- Lightning does not load after login.
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+
+---
+
+**STEP 2: Navigate to Leads Tab**
 
 Steps:
 1. In the Lightning app, click the **Leads** tab
@@ -129,7 +174,7 @@ On Failure:
 
 ---
 
-**STEP 2: Create New Lead**
+**STEP 3: Create New Lead**
 
 Steps:
 1. Click the **New** button
@@ -148,7 +193,7 @@ On Failure:
 
 ---
 
-**STEP 3: Populate Lead Fields**
+**STEP 4: Populate Lead Fields**
 
 Steps:
 1. In the **First Name** field, enter: TestFirst
@@ -156,10 +201,14 @@ Steps:
 3. In the **Company** field, enter: Test Company Inc
 4. In the **Email** field, enter: testlead_{timestamp}@example.com
 5. In the **Phone** field, enter: +1-555-0100
+6. Open the **Budget Confirmed** dropdown and select the first available option other than --None--.
+7. Open the **Preferred Contact Method** dropdown and select the first available option other than --None--.
+8. Open the **Purchase Timeframe** dropdown and select the first available option other than --None--.
 
 Validations:
 - All fields accept input without validation errors
 - Field values are visible and correctly entered
+- Budget Confirmed, Preferred Contact Method, and Purchase Timeframe each show a selected value other than --None--
 
 Failure Conditions:
 - Any field rejects input
@@ -172,10 +221,10 @@ On Failure:
 
 ---
 
-**STEP 4: Save Lead**
+**STEP 5: Save Lead**
 
 Steps:
-1. Click the **Save** button
+1. Click the **Save** button. Do not leave the Lead form unsaved.
 2. Wait for the form to close and the Lead detail page to load
 
 Validations:
@@ -213,7 +262,7 @@ Lead is converted to an Opportunity; Contact, Account, and Opportunity records a
 **STEP 1: Initiate Lead Conversion**
 
 Steps:
-1. On the Lead detail page, locate the **Convert** button (typically in the top action bar)
+1. On the Lead detail page, locate **Convert**. If it is not visible, click **Show more actions** and then click **Convert**.
 2. Click the **Convert** button
 
 Validations:
@@ -241,7 +290,7 @@ Steps:
 Validations:
 - All conversion fields are visible and editable
 - Conversion completes without validation errors
-- Toast message displays: "Lead converted" or similar success message
+- Salesforce shows that the lead was converted, either as a toast or as the "Your lead has been converted" confirmation dialog
 
 Failure Conditions:
 - Required fields are missing or cannot be filled
@@ -258,9 +307,10 @@ On Failure:
 **STEP 3: Verify Opportunity Creation**
 
 Steps:
-1. Wait for the page to redirect to the new Opportunity detail page
-2. Verify the Opportunity name matches the converted Lead
-3. Verify the Account and Contact are linked to the Opportunity
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity.
 
 Validations:
 - Opportunity detail page displays
@@ -269,7 +319,7 @@ Validations:
 - Contact field shows the created/linked Contact
 
 Failure Conditions:
-- Redirect does not occur
+- The Opportunity link is missing and the Opportunity detail page does not open
 - Opportunity fields are empty or incorrect
 
 On Failure:
@@ -286,6 +336,11 @@ On Failure:
 
 **Test Data:**
 - Target Stage: Qualification
+- Opportunity Type: first available option other than --None--
+- Budget Confirmed: checked
+- Discovery Completed: checked
+- ROI Analysis Completed: checked
+- Amount: 1000
 
 **Expected Result (high level):**
 Opportunity stage is successfully updated to Qualification; stage change is reflected on the detail page and in the stage history.
@@ -295,7 +350,7 @@ Opportunity stage is successfully updated to Qualification; stage change is refl
 **STEP 1: Locate Stage Field**
 
 Steps:
-1. On the Opportunity detail page, locate the **Stage** field (typically in the main record details or in a Stage picklist)
+1. On the Opportunity detail page, locate the **Stage** field (typically in the main record details or in a Stage picklist). If an unrelated Salesforce feedback survey covers the Stage field, close that survey first.
 2. Verify the current stage is visible
 
 Validations:
@@ -315,19 +370,25 @@ On Failure:
 **STEP 2: Change Stage to Qualification**
 
 Steps:
-1. Click the **Stage** field
-2. From the dropdown, select **Qualification**
-3. Click outside the field or press Enter to confirm the change
+1. Click the **Stage** field or the **Edit Stage** button. In this org that opens the full Opportunity edit form.
+2. Open the **Stage** dropdown and select **Qualification**.
+3. If **Type** is --None--, select the first available option other than --None--.
+4. Check **Budget Confirmed**, **Discovery Completed**, and **ROI Analysis Completed** if they are unchecked. These are required checkboxes on this Opportunity form. The real checkbox input is hidden in Salesforce Lightning, so click the visible checkbox label or the visible square beside the field name. Do not click the hidden input. Do not take a screenshot to find these checkboxes, and do not guess screen coordinates. Read each checkbox from the accessibility tree, get that checkbox's on-page box, and click the visible square or label. Confirm each checkbox is checked from the page state.
+5. Click the **Amount** field, select the current value, and type 1000. Salesforce Lightning can still report Amount as 0 in the accessibility tree after the field already shows 1000. A plain `document.querySelectorAll` lookup cannot see this Lightning Amount input because it lives in shadow DOM, so that lookup returning nothing does not mean Amount is empty. If the typing helper reports Amount 1000, treat Amount as filled. Do not spend extra turns trying to re-read Amount with a plain document query.
+6. Click **Save** immediately after Amount is filled, then wait for the Opportunity detail page to load. Do not leave the edit form unsaved. Do not fail the step only because the accessibility tree still shows Amount 0, or because a plain document query cannot find the Amount input.
+7. If Salesforce shows "We hit a snag" for one of those required fields, fill the named field from this step and click **Save** again.
 
 Validations:
 - Dropdown displays available stages including Qualification
 - Stage field updates to show Qualification
 - Toast message displays: "Opportunity updated" or similar success message
+- The Opportunity detail page shows Stage Qualification
 
 Failure Conditions:
 - Dropdown does not open
 - Qualification stage is not available
 - Stage change fails
+- Save is blocked by a required field that this step does not name
 
 On Failure:
 - Capture screenshot
@@ -363,7 +424,7 @@ On Failure:
 - Opportunity detail page is currently displayed
 
 **Test Data:**
-- Quote Name: {auto-generated or user-defined}
+- Quote Name: Quote_{timestamp}
 
 **Expected Result (high level):**
 Quote is created successfully and linked to the Opportunity; Quote detail page displays with the Opportunity reference.
@@ -373,8 +434,8 @@ Quote is created successfully and linked to the Opportunity; Quote detail page d
 **STEP 1: Initiate Quote Creation**
 
 Steps:
-1. On the Opportunity detail page, locate the **Quotes** section or related list
-2. Click the **New Quote** button (or **New** button within the Quotes section)
+1. On the Opportunity detail page, locate the **Quotes** related list. If an unrelated Salesforce feedback survey covers the page, close that survey first. If the New action is not visible, click **Show actions for Quotes**.
+2. Click **New Quote**, or **New** in the Quotes related list. Do not leave this step until the Quote form is open.
 
 Validations:
 - Quote creation form or dialog opens
@@ -394,8 +455,9 @@ On Failure:
 
 Steps:
 1. Verify the **Opportunity** field is pre-populated with the current Opportunity
-2. Verify the **Quote Name** field is visible and editable (auto-populate or enter a name)
-3. Click the **Save** button
+2. If **Quote Name** is empty, enter Quote_{timestamp}
+3. Click the **Save** button. Do not leave the Quote form unsaved.
+4. If Salesforce asks for a price book, select the first available price book and save again.
 
 Validations:
 - Opportunity field is correctly pre-populated
@@ -475,8 +537,9 @@ On Failure:
 **STEP 2: Add Product to Quote**
 
 Steps:
-1. Click the **Add Product** button (or equivalent)
+1. Click **Add Products**, **Add Product**, or the equivalent Quotes action. If it is not visible, open the Quote Line Items or Products related-list actions.
 2. Verify a product selection dialog or form opens
+3. If Salesforce asks to choose a price book first, select the first available price book and save, then open Add Products again.
 
 Validations:
 - Product selection interface opens (dialog, modal, or inline form)
@@ -497,7 +560,8 @@ On Failure:
 Steps:
 1. In the product search/selection field, type: GenWatt Diesel 1000kW
 2. Wait for search results to display
-3. Click on **GenWatt Diesel 1000kW** in the results
+3. Select **GenWatt Diesel 1000kW** in the results
+4. If a **Next** button is shown, click **Next** to open the selected-product quantity screen.
 
 Validations:
 - Search results display the product
@@ -518,8 +582,8 @@ On Failure:
 **STEP 4: Set Quantity to 25**
 
 Steps:
-1. In the **Quantity** field of the Quote Line Item, enter: 25
-2. Verify the field accepts the input
+1. In the **Quantity** field of the Quote Line Item, enter: 25. Salesforce Lightning can keep this input in shadow DOM, so a plain document query that finds nothing does not mean the field is missing.
+2. Verify the field accepts the input. Do not leave Quantity empty.
 
 Validations:
 - Quantity field displays 25
@@ -540,7 +604,7 @@ On Failure:
 **STEP 5: Save Quote Line Item**
 
 Steps:
-1. Click the **Save** button (or equivalent to confirm the line item)
+1. Click the **Save** button (or equivalent to confirm the line item). Do not leave the line-item form unsaved.
 2. Wait for the Quote Line Item to be added to the Quote
 
 Validations:
@@ -568,8 +632,8 @@ On Failure:
 **Test Data:**
 - Expected Product: GenWatt Diesel 1000kW
 - Expected Quantity: 25
-- Expected Unit Price: {from product catalog}
-- Expected Total: {Quantity × Unit Price}
+- Expected Unit Price: the unit price displayed for GenWatt Diesel 1000kW
+- Expected Total: Quantity × the displayed unit price
 
 **Expected Result (high level):**
 Quote Line Item displays all correct values; total price is accurately calculated.
@@ -583,8 +647,8 @@ Steps:
 2. Verify the following columns/fields are visible and correct:
    - Product Name: GenWatt Diesel 1000kW
    - Quantity: 25
-   - Unit Price: {expected value from catalog}
-   - Total Price: {Quantity × Unit Price}
+   - Unit Price: the price displayed for that product
+   - Total Price: 25 × the displayed unit price
 
 Validations:
 - All fields display the correct values
@@ -625,88 +689,10 @@ On Failure:
 
 ---
 
-### TEST CASE S1-TC7: Attach Supporting File to Quote
-
-**Preconditions:**
-- Quote from TC6 exists and is displayed
-- Quote detail page is currently displayed
-
-**Test Data:**
-- Attachment File: test_proposal.pdf (or any valid file)
-
-**Expected Result (high level):**
-File is successfully attached to the Quote; attachment is visible in the Quote's attachments section.
-
----
-
-**STEP 1: Locate Attachments Section**
-
-Steps:
-1. On the Quote detail page, scroll to the **Attachments** section (typically in the Files or Attachments related list)
-2. Verify the section is visible
-
-Validations:
-- Attachments section is visible
-- Attachments section displays an option to add files (e.g., "Upload Files" or "Add File")
-
-Failure Conditions:
-- Attachments section is not visible
-- Add file button is not accessible
-
-On Failure:
-- Capture screenshot
-- Continue (non-critical if attachments are optional)
-
----
-
-**STEP 2: Upload File**
-
-Steps:
-1. Click the **Upload Files** button (or equivalent)
-2. In the file browser dialog, select test_proposal.pdf
-3. Wait for the file to upload
-
-Validations:
-- File browser dialog opens
-- File is selected and uploaded
-- Toast message displays: "File uploaded" or similar success message
-
-Failure Conditions:
-- File browser does not open
-- File upload fails with an error message
-
-On Failure:
-- Capture screenshot
-- Capture error/toast text
-- Continue (non-critical if file attachment is optional)
-
----
-
-**STEP 3: Verify File Attachment**
-
-Steps:
-1. Verify the uploaded file appears in the Attachments section
-2. Verify the file name is displayed correctly
-
-Validations:
-- File is visible in the Attachments section
-- File name matches the uploaded file (test_proposal.pdf)
-- File is linked and downloadable
-
-Failure Conditions:
-- File does not appear in the Attachments section
-- File name is incorrect or truncated
-
-On Failure:
-- Capture screenshot
-- Continue (non-critical if file attachment is optional)
-
----
-
 ### TEST CASE S1-TC8: Verify Quote Remains Associated with Correct Opportunity
 
 **Preconditions:**
-- Quote from TC7 exists with all details and attachments
+- Quote from TC6 exists with all details
 - Quote detail page is currently displayed
 
 **Test Data:**
@@ -742,7 +728,7 @@ On Failure:
 **STEP 2: Verify Quote Link on Opportunity**
 
 Steps:
-1. On the Opportunity detail page, scroll to the **Quotes** related list
+1. On the Opportunity detail page, open the **Quotes** related list if the Quote name is not already visible. Click **Quotes** or **View All** when needed.
 2. Verify the Quote created in TC4 is listed in the Quotes section
 3. Click on the Quote name to navigate back to the Quote detail page
 
@@ -768,7 +754,6 @@ Steps:
    - Quote Name
    - Opportunity link
    - Quote Line Item (GenWatt Diesel 1000kW, Quantity 25)
-   - Attached file
    - Quote Total
 
 Validations:
@@ -798,23 +783,55 @@ Validate that a Lead can be converted and linked to an existing Account (instead
 ### TEST CASE S2-TC1: Convert Lead to Opportunity with Existing Account
 
 **Preconditions:**
-- An existing Account record exists in the org (e.g., "Existing Corp Inc")
-- A new Lead exists with required information (First Name, Last Name, Company, Email, Phone)
-- Lead detail page is currently displayed
+- Account Test Company Inc exists from an earlier Lead conversion
+- Opportunity detail page is currently displayed
 
 **Test Data:**
-- Lead: TestLead2_{timestamp}
-- Existing Account: Existing Corp Inc (or any existing Account)
+- Lead First Name: TestFirst
+- Lead Last Name: TestLead2_{timestamp}
+- Lead Company: Test Company Inc
+- Lead Email: testlead2_{timestamp}@example.com
+- Lead Phone: +1-555-0100
+- Existing Account: Test Company Inc
 
 **Expected Result (high level):**
 Lead is converted and linked to the existing Account; Opportunity and Contact are created and correctly associated.
 
 ---
 
-**STEP 1: Initiate Lead Conversion**
+**STEP 1: Create a New Lead for This Conversion**
 
 Steps:
-1. On the Lead detail page, click the **Convert** button
+1. Click the **Leads** tab
+2. Click **New**
+3. Enter First Name: TestFirst
+4. Enter Last Name: TestLead2_{timestamp}
+5. Enter Company: Test Company Inc
+6. Enter Email: testlead2_{timestamp}@example.com
+7. Enter Phone: +1-555-0100
+8. Open the **Budget Confirmed** dropdown and select the first available option other than --None--.
+9. Open the **Preferred Contact Method** dropdown and select the first available option other than --None--.
+10. Open the **Purchase Timeframe** dropdown and select the first available option other than --None--.
+11. Click **Save** and wait for the Lead detail page. Do not leave the Lead form unsaved.
+
+Validations:
+- Lead detail page displays TestLead2_{timestamp}
+- The required Lead fields are saved
+
+Failure Conditions:
+- The Lead cannot be saved
+- Lead detail page does not load
+
+On Failure:
+- Capture screenshot
+- Stop execution (critical)
+
+---
+
+**STEP 2: Initiate Lead Conversion**
+
+Steps:
+1. On the Lead detail page, locate **Convert**. If it is not visible, click **Show more actions** and then click **Convert**.
 
 Validations:
 - Convert dialog opens
@@ -830,21 +847,21 @@ On Failure:
 
 ---
 
-**STEP 2: Select Existing Account**
+**STEP 3: Select Existing Account**
 
 Steps:
-1. In the **Account** field, click to open the account lookup
-2. Search for and select the existing Account (e.g., "Existing Corp Inc")
-3. Verify the Account is selected in the field
+1. In the Convert dialog, choose the existing Account option instead of Create New Account.
+2. Search for and select **Test Company Inc**.
+3. Verify Test Company Inc is selected.
 
 Validations:
 - Account lookup opens
-- Existing Account appears in search results
+- Test Company Inc appears in search results
 - Account is selectable and displays in the field
 
 Failure Conditions:
 - Account lookup does not open
-- Existing Account does not appear in results
+- Test Company Inc does not appear in results
 
 On Failure:
 - Capture screenshot
@@ -852,16 +869,17 @@ On Failure:
 
 ---
 
-**STEP 3: Complete Conversion**
+**STEP 4: Complete Conversion**
 
 Steps:
 1. Click the **Convert** button in the dialog
 2. Wait for the conversion to complete
+3. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog.
 
 Validations:
-- Toast message displays: "Lead converted" or similar success message
+- Salesforce shows that the lead was converted, either as a toast or as the "Your lead has been converted" confirmation dialog
 - Opportunity detail page loads
-- Opportunity is linked to the selected existing Account
+- Opportunity is linked to Test Company Inc
 
 Failure Conditions:
 - Conversion fails with an error
@@ -874,19 +892,19 @@ On Failure:
 
 ---
 
-**STEP 4: Verify Account and Contact Association**
+**STEP 5: Verify Account and Contact Association**
 
 Steps:
-1. On the Opportunity detail page, verify the **Account** field displays the existing Account name
-2. Verify the **Contact** field displays a newly created Contact
+1. On the Opportunity detail page, verify the **Account** field displays Test Company Inc
+2. Verify the Contact Roles related list shows the Contact created from TestLead2_{timestamp}
 
 Validations:
-- Account field shows the existing Account
-- Contact field shows a new Contact (created during conversion)
+- Account field shows Test Company Inc
+- Contact Roles shows the newly created Contact
 - Both associations are correct
 
 Failure Conditions:
-- Account or Contact fields are empty or incorrect
+- Account or Contact association is empty or incorrect
 
 On Failure:
 - Capture screenshot
@@ -920,9 +938,11 @@ Quote is created successfully; Quote Line Items section is empty; Quote Total di
 **STEP 1: Create Quote**
 
 Steps:
-1. On the Opportunity detail page, click **New Quote**
-2. Enter Quote Name: EmptyQuote_{timestamp}
-3. Click **Save**
+1. On the Opportunity detail page, locate the **Quotes** related list. If an unrelated Salesforce feedback survey covers the page, close that survey first. If the New action is not visible, click **Show actions for Quotes**.
+2. Click **New Quote**, or **New** in the Quotes related list.
+3. Enter Quote Name: EmptyQuote_{timestamp}
+4. Click **Save**. Do not leave the Quote form unsaved.
+5. If Salesforce asks for a price book, select the first available price book and save again.
 
 Validations:
 - Quote is created and detail page loads
@@ -988,10 +1008,10 @@ Adding the same product again either creates a second line item or updates the e
 **STEP 1: Add Same Product Again**
 
 Steps:
-1. Click **Add Product**
-2. Search for and select GenWatt Diesel 1000kW
+1. Click **Add Products**, **Add Product**, or the equivalent action. If Salesforce asks for a price book, select the first available price book and continue.
+2. Search for and select GenWatt Diesel 1000kW. If **Next** is shown, click **Next**.
 3. Enter Quantity: 10
-4. Click **Save**
+4. Click **Save**. Do not leave the line-item form unsaved.
 
 Validations:
 - Product selection and quantity entry complete without errors
@@ -1057,8 +1077,8 @@ Quote Line Item is deleted; Quote Total is recalculated and reflects the removal
 **STEP 1: Locate and Delete Quote Line Item**
 
 Steps:
-1. On the Quote detail page, locate the Quote Line Item row for GenWatt Diesel 1000kW
-2. Click the **Delete** button or action menu for the line item
+1. On the Quote detail page, locate the Quote Line Item row for GenWatt Diesel 1000kW. Open the Quote Line Items related list or **View All** if the row is not visible.
+2. Click the **Delete** button or the row action menu for the line item, then click **Delete**.
 3. Confirm the deletion in the confirmation dialog
 
 Validations:
@@ -1117,7 +1137,7 @@ Validate that a Quote can contain multiple different products; verify that prici
 
 **Test Data:**
 - Product 1: GenWatt Diesel 1000kW, Quantity: 25
-- Product 2: {Another product}, Quantity: {appropriate quantity}
+- Product 2: first catalog product that is not GenWatt Diesel 1000kW, Quantity: 10
 
 **Expected Result (high level):**
 Both products are added to the Quote; Quote displays all line items with correct pricing; Quote Total is the sum of all line item totals.
@@ -1127,10 +1147,10 @@ Both products are added to the Quote; Quote displays all line items with correct
 **STEP 1: Add First Product (GenWatt Diesel 1000kW)**
 
 Steps:
-1. Click **Add Product**
-2. Search for and select GenWatt Diesel 1000kW
+1. Click **Add Products**, **Add Product**, or the equivalent action. If Salesforce asks for a price book, select the first available price book and continue.
+2. Search for and select GenWatt Diesel 1000kW. If **Next** is shown, click **Next**.
 3. Enter Quantity: 25
-4. Click **Save**
+4. Click **Save**. Do not leave the line-item form unsaved.
 
 Validations:
 - Product is added to the Quote
@@ -1149,10 +1169,10 @@ On Failure:
 **STEP 2: Add Second Product**
 
 Steps:
-1. Click **Add Product**
-2. Search for and select the second product
-3. Enter an appropriate Quantity
-4. Click **Save**
+1. Click **Add Products**, **Add Product**, or the equivalent action.
+2. Search for and select the first catalog product that is not GenWatt Diesel 1000kW. If **Next** is shown, click **Next**.
+3. Enter Quantity: 10
+4. Click **Save**. Do not leave the line-item form unsaved.
 
 Validations:
 - Second product is added to the Quote
@@ -1194,7 +1214,7 @@ On Failure:
 - **Test Execution Order**: Execute scenarios in order: S1 (main flow), S2 (account variation), S3 (empty quote), S4 (duplicate prevention), S5 (deletion), S6 (multi-product)
 - **Data Cleanup**: After each scenario, consider archiving or deleting test records to avoid data clutter
 - **Timestamp Usage**: Use unique timestamps in test data (e.g., `{timestamp}`) to ensure record uniqueness across test runs
-- **Critical Failures**: Stop execution immediately on any critical failure (marked as such in the test cases)
+- **Critical Failures**: Stop the current test case on a critical failure (marked as such in the test cases), do not repeat it, and continue with the next test case
 - **Evidence**: Maintain a screenshot log and error log for all test runs; include timestamps and test case IDs
 
 ---

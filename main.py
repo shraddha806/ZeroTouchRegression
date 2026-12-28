@@ -24,6 +24,7 @@ import asyncio
 import json
 import logging
 import sys
+import time
 import uuid
 from datetime import datetime
 from pathlib import Path
@@ -258,6 +259,7 @@ async def execute_cases(plans: list[TestPlan], settings, llm, run_id: str,
                         generate_scripts: bool = True) -> list[TestCaseResult]:
     from regression_engine.agent import AIBrowserAgent
     agent = AIBrowserAgent(settings, llm, run_id, on_step_update=print_step_update)
+    agent.profile_dir = settings.runs_dir / run_id / "browser-profile"
     results = []
     for plan in plans:
         for case in plan.test_cases:
@@ -275,7 +277,9 @@ async def execute_cases(plans: list[TestPlan], settings, llm, run_id: str,
             from regression_engine.reporting.console import print_ai_result
 
             print_ai_result(result)
-            print(f"  => {result.status.value.upper()} in {result.duration_ms / 1000:.1f}s  ({result.artifacts_dir})")
+            from regression_engine.utils import format_duration
+
+            print(f"  => {result.status.value.upper()} in {format_duration(result.duration_ms)}  ({result.artifacts_dir})")
             if result.locators_file:
                 print(f"  locators: {result.locators_file}")
             if generate_scripts:
@@ -304,12 +308,20 @@ def cmd_execute(args: argparse.Namespace) -> int:
     settings.ensure_output_dirs()
     run_id = new_run_id()
     print(f"\nRun {run_id}  LLM {describe_llm(settings)}  browser {'headless' if settings.headless else 'headed'}")
-    results = asyncio.run(execute_cases(plans, settings, llm, run_id, generate_scripts=not args.no_scripts))
+    from regression_engine.utils import format_duration
+
+    started = time.monotonic()
+    try:
+        results = asyncio.run(execute_cases(plans, settings, llm, run_id, generate_scripts=not args.no_scripts))
+    except KeyboardInterrupt:
+        print(f"\nRun interrupted after {format_duration((time.monotonic() - started) * 1000)}")
+        return EXIT_FAILED
 
     counts: dict[str, int] = {}
     for result in results:
         counts[result.status.value] = counts.get(result.status.value, 0) + 1
     print(f"\nSummary: {len(results)} test case(s): " + ", ".join(f"{n} {s}" for s, n in sorted(counts.items())))
+    print(f"Total time: {format_duration((time.monotonic() - started) * 1000)}")
     print(f"Records: {settings.runs_dir / run_id}")
     if not args.no_scripts:
         scripts = sum(1 for r in results if r.generated_script_path)
@@ -399,9 +411,17 @@ def cmd_run(args: argparse.Namespace) -> int:
         on_progress=lambda text: print(text, flush=True), on_step_update=print_step_update,
         on_recovery_done=reporter.print_recovery,
     )
-    report = asyncio.run(pipeline.run(plan, args.case_ids, args.tags))
+    from regression_engine.utils import format_duration
+
+    started = time.monotonic()
+    try:
+        report = asyncio.run(pipeline.run(plan, args.case_ids, args.tags))
+    except KeyboardInterrupt:
+        print(f"\nRun interrupted after {format_duration((time.monotonic() - started) * 1000)}")
+        return EXIT_FAILED
     path = pipeline.write_report()
     reporter.print_regression(report, path)
+    print(f"Total time: {format_duration(report.duration_ms or (time.monotonic() - started) * 1000)}")
     cases = [c for p in report.plans for c in p.cases]
     ok = (bool(cases) and all(c.status.value in ("PASSED", "RECOVERED") for c in cases)
           and not any(p.error for p in report.plans))

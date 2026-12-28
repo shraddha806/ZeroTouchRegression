@@ -92,12 +92,12 @@ def infer_action(group: EventGroup) -> tuple[str, dict[str, Any]]:
             details["selected_option"] = d["selected_option"]
         return "select", details
     edits = {"input", "change"} & set(types)
+    if input_type == "file" and edits:
+        return "upload", details
     is_text = tag == "textarea" or (tag == "input" and input_type in TEXT_INPUT_TYPES) or role in ("textbox", "searchbox", "combobox")
     if edits and (is_text or d.get("value_present") is not None):
         details["value_present"] = d.get("value_present")
         return "fill", details
-    if input_type == "file" and "change" in types:
-        return "upload", details
     if "click" in types:
         return "click", details
     if edits:

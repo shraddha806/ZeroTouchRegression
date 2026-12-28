@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from regression_engine.agent.prompts import system_extension
 from regression_engine.config import Settings
 from regression_engine.test_plan import TestPlanReader, TestPlanReadError, TestPlanValidator, build_agent_task
 from regression_engine.test_plan.text_plan import parse_text_plan
@@ -129,6 +130,77 @@ def test_plain_book_plan_headings_are_read(tmp_path):
     assert "Browser is open and JavaScript is enabled." in plan.preconditions
     result = TestPlanValidator().validate(plan)
     assert result.is_valid
+
+
+def test_plan_login_credentials_reach_the_agent_without_exposing_the_password(tmp_path):
+    plan = TestPlanReader(Settings(ZTR_OUTPUT_DIR=str(tmp_path)), env={}).read(
+        Path(__file__).resolve().parents[1] / "test_plans" / "LeadInitiation.txt"
+    )
+    assert plan.test_data["Username"].reveal()
+    assert plan.test_data["Password"].sensitive
+    password = plan.test_data["Password"].reveal()
+    case = plan.get_test_case("S1-TC1")
+    assert [step.id for step in case.steps] == ["S1", "S2", "S3", "S4", "S5"]
+    assert case.steps[0].description.splitlines()[0] == "Log in to Salesforce"
+    assert "Username from the plan" in case.steps[0].description
+    task = build_agent_task(plan, case)
+    assert any(note.startswith("Login Username:") for note in task.test_data_notes)
+    assert "Login Password: <secret:Password>" in task.test_data_notes
+    assert task.sensitive_data_for_agent()["Password"] == password
+    assert password not in task.prompt()
+    later = build_agent_task(plan, plan.get_test_case("S2-TC1"))
+    assert later.sensitive_data_for_agent()["Password"] == password
+    assert password not in later.prompt()
+    populate = case.steps[3].description
+    assert "Budget Confirmed" in populate
+    assert "Preferred Contact Method" in populate
+    assert "Purchase Timeframe" in populate
+    rendered = task.steps[3].instruction
+    assert "{timestamp}" not in rendered
+    last_name = next(part for part in rendered.split() if part.startswith("TestLead_"))
+    email = next(part for part in rendered.split() if part.startswith("testlead_"))
+    assert last_name.removeprefix("TestLead_") == email.removeprefix("testlead_").removesuffix("@example.com")
+    convert = build_agent_task(plan, plan.get_test_case("S1-TC2"))
+    verify = convert.steps[2].instruction
+    assert "click the Opportunity link" in verify
+    assert "does not have to match the Lead name" in verify
+    assert "redirect to the new Opportunity" not in verify
+    stage = build_agent_task(plan, plan.get_test_case("S1-TC3"))
+    change = stage.steps[1].instruction
+    assert "Budget Confirmed" in change
+    assert "Discovery Completed" in change
+    assert "ROI Analysis Completed" in change
+    assert "enter 1000" in change or "1000" in change
+    assert "visible checkbox label" in change
+    assert "Do not click the hidden input" in change
+    assert "do not guess screen coordinates" in change
+    assert "shadow DOM" in change
+    assert "typing helper reports Amount 1000" in change
+    assert "accessibility tree still shows Amount 0" in change
+    assert "Save immediately" in change
+    rules = system_extension(stage)
+    assert "shadow DOM" in rules
+    assert "click Save immediately" in rules
+    assert "Do not leave a Salesforce edit form unsaved" in rules
+    assert "engine will complete the remaining" in rules
+    assert "do not guess screen coordinates" in rules or "Do not take a screenshot or guess screen coordinates" in rules
+    quote = build_agent_task(plan, plan.get_test_case("S1-TC4"))
+    assert "Quote_" in quote.steps[1].instruction
+    assert "{timestamp}" not in quote.steps[1].instruction
+    assert "S1-TC7" not in [case.id for case in plan.test_cases]  # file attachment is checked manually
+    final = build_agent_task(plan, plan.get_test_case("S1-TC8"))
+    assert not any(note.startswith("Attachment file path:") for note in final.test_data_notes)
+    assert "attach" not in "\n".join(step.instruction for step in [*final.setup_steps, *final.steps]).lower()
+    existing = build_agent_task(plan, plan.get_test_case("S2-TC1"))
+    assert [step.step_id for step in existing.steps] == ["S1", "S2", "S3", "S4", "S5"]
+    assert "TestLead2_" in existing.steps[0].instruction
+    assert "Test Company Inc" in existing.steps[2].instruction
+    multi = plan.get_test_case("S6-TC1")
+    assert "appropriate" not in multi.steps[1].description.lower()
+    assert "Quantity: 10" in multi.steps[1].description
+    result = TestPlanValidator().validate(plan)
+    assert result.is_valid
+    assert not any("appropriate" in issue.message for issue in result.warnings)
 
 
 def test_unsupported_text_layout(tmp_path):

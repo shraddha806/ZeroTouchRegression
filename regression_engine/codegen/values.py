@@ -38,7 +38,7 @@ class TestDataRefs:
         keys = self.keys(template)
         for key in keys:
             self._entry(key)
-        return f"value({py(template)})" if keys else py(template)
+        return f"value({py(template)})" if keys or "{timestamp}" in (template or "") else py(template)
 
     def is_secret(self, template: str | None) -> bool:
         return any(self._entry(k).sensitive for k in self.keys(template or ""))

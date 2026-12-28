@@ -143,6 +143,8 @@ class RegressionPipeline:
         self.on_recovery_done = on_recovery_done
 
         self.agent = agent or AIBrowserAgent(settings, llm, run_id, on_step_update=on_step_update)
+        if getattr(self.agent, "profile_dir", None) is None and hasattr(self.agent, "profile_dir"):
+            self.agent.profile_dir = settings.runs_dir / run_id / "browser-profile"
         self.base_run_id = run_id
         self.script_llm = None
         self.script_llm_name = ""

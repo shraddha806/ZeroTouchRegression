@@ -9,6 +9,7 @@ Recognized layout (as exported by Zero Touch):
     # <plan name>
     OBJECTIVE: ...                      -> description
     BASE_URL: https://...               -> application URL (also **BASE_URL:**)
+    Username: / Password:               -> plan test data (password is treated as sensitive)
     ## GLOBAL PRECONDITIONS  (bullets)  -> preconditions
     ## ASSUMPTIONS & QUESTIONS FOR HUMAN -> metadata.open_questions (reported as warnings)
     ### TEST CASE <id>: <name>          (also **TEST CASE ...** or plain TEST CASE ...)
@@ -57,6 +58,18 @@ LABEL_NAMES = {
 }
 REPORT_STEP = re.compile(r"summary report|generate .*report|record test case result", re.IGNORECASE)
 ITEM = re.compile(r"^\s*(?:[-*]|\d+\.)\s+(.*\S)\s*$")
+CREDENTIAL = re.compile(
+    r"^\*{0,2}(Username|User Name|Email Address|Email|Password|Passwd)\*{0,2}\s*:\*{0,2}\s*(\S.*?)\s*$",
+    re.IGNORECASE | re.MULTILINE,
+)
+CREDENTIAL_KEYS = {
+    "username": "Username",
+    "user name": "Username",
+    "email address": "Email",
+    "email": "Email",
+    "password": "Password",
+    "passwd": "Password",
+}
 
 
 class TextPlanError(ValueError):
@@ -89,6 +102,9 @@ def parse_text_plan(text: str, source_name: str) -> tuple[dict[str, Any], list[V
         "test_cases": [],
         "source_format": "zero_touch_text",
     }
+    credentials = _credentials(text[:cases[0].start()])
+    if credentials:
+        raw["test_data"] = credentials
     questions = _items(sections.get("ASSUMPTIONS & QUESTIONS FOR HUMAN", ""))
     if questions:
         raw["open_questions"] = questions
@@ -193,3 +209,12 @@ def _items(block: str) -> list[str]:
 
 def _clean(value: str) -> str:
     return re.sub(r"\*\*(.+?)\*\*", r"\1", value).strip()
+
+
+def _credentials(header: str) -> dict[str, str]:
+    """Login values written above the first test case, such as Username and Password."""
+    found: dict[str, str] = {}
+    for match in CREDENTIAL.finditer(header):
+        key = CREDENTIAL_KEYS[match.group(1).casefold()]
+        found[key] = match.group(2).strip().strip("*").strip()
+    return found

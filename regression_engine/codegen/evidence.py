@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 
 from pydantic import ValidationError
 
+from regression_engine.locators.identifier import with_fallback_locators
 from regression_engine.models import (
     CapturedElement,
     DomSnapshot,
@@ -85,6 +86,7 @@ def load_execution(case_dir: Path) -> TestCaseResult:
 def load_evidence(plan: TestPlan, case: TestCase, case_dir: Path, execution: TestCaseResult | None = None) -> CaseEvidence:
     execution = execution or load_execution(case_dir)
     locators = _read(case_dir / LOCATORS_FILE, LocatorMap)
+    locators.elements = {ref: with_fallback_locators(element) for ref, element in locators.elements.items()}
     results = {s.step_id: s for s in [*execution.setup_step_results, *execution.step_results]}
     records = {s.step_id: s for s in locators.steps}
 

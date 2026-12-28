@@ -58,12 +58,12 @@ class Settings(BaseSettings):
     allowed_domains_extra: str = Field("", alias="ZTR_ALLOWED_DOMAINS")
 
     # Execution limits
-    max_agent_steps: int = Field(15, alias="ZTR_MAX_AGENT_STEPS")
-    step_timeout_s: int = Field(240, alias="ZTR_STEP_TIMEOUT_S")
-    test_case_timeout_s: int = Field(1800, alias="ZTR_TEST_CASE_TIMEOUT_S")
+    max_agent_steps: int = Field(30, alias="ZTR_MAX_AGENT_STEPS")
+    step_timeout_s: int = Field(360, alias="ZTR_STEP_TIMEOUT_S")
+    test_case_timeout_s: int = Field(3600, alias="ZTR_TEST_CASE_TIMEOUT_S")
     continue_on_failure: bool = Field(False, alias="ZTR_CONTINUE_ON_FAILURE")
-    # Re-run Browser Use when an AI execution fails. A case that still fails after the last attempt stays failed.
-    ai_max_attempts: int = Field(5, ge=1, le=10, alias="ZTR_AI_MAX_ATTEMPTS")
+    # AI executions per test case. 1 means a failed case is not repeated and the run moves on to the next case.
+    ai_max_attempts: int = Field(1, ge=1, le=10, alias="ZTR_AI_MAX_ATTEMPTS")
 
     # Failure analysis and self-healing of failed scripts
     auto_recovery: bool = Field(True, alias="ZTR_AUTO_RECOVERY")

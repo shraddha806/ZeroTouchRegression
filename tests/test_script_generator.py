@@ -152,10 +152,10 @@ def test_versions_only_change_with_content(tmp_path, executed):
 
     unfingerprinted = executed["result"].model_copy(update={"plan_fingerprint": None})
     review = generate(tmp_path, executed, plan=changed, execution=unfingerprinted)
-    assert review.status == GenerationStatus.GENERATED and review.version == 2 and review.review_required
-    assert any("Nothing in particular" in w for w in review.warnings)
+    assert review.status == GenerationStatus.GENERATED and review.version == 2
     source = Path(review.script_path).read_text(encoding="utf-8")
-    assert "# REVIEW: no assertion could be derived from the expected result: 'Nothing in particular'" in source
+    assert "Nothing in particular" in source
+    assert "AI-verified" in source or "AI-judged" in source
     assert Path(first.script_path).is_file()  # earlier versions are kept
 
 

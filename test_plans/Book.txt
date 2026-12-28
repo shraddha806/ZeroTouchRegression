@@ -79,9 +79,9 @@ Intent:
 - Confirm the page is accessible to unauthenticated visitors and all core UI elements are present.
 
 TEST CASES:
-------------------------------------------
+
 TEST CASE S1-TC1: Home Page Loads with Book List and Category Menu
-------------------------------------------
+
 Preconditions:
 - Browser is open.
 - No user is logged in.

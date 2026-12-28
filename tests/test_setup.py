@@ -38,6 +38,33 @@ def test_deepai_cases_stay_independent(tmp_path):
     assert len(before) == 16
 
 
+def test_selecting_one_later_case_keeps_its_setup_and_fingerprint(tmp_path):
+    from regression_engine.test_plan import select_test_cases
+
+    plan = reader(tmp_path).read(ROOT / "test_plans" / "LeadInitiation.txt")
+    full = case_fingerprint(plan, plan.get_test_case("S1-TC2"))
+    selected = select_test_cases([plan], case_ids=["S1-TC2"])[0]
+    case = selected.get_test_case("S1-TC2")
+
+    assert [item.id for item in selected.test_cases] == ["S1-TC2"]
+    assert [item.id for item in setup_cases(selected, case)] == ["S1-TC1"]
+    assert case_fingerprint(selected, case) == full
+
+
+def test_lead_later_scenario_rebuilds_the_required_record(tmp_path):
+    plan = reader(tmp_path).read(ROOT / "test_plans" / "LeadInitiation.txt")
+    by_id = {case.id: case for case in plan.test_cases}
+    assert [case.id for case in setup_cases(plan, by_id["S1-TC2"])] == ["S1-TC1"]
+    assert [case.id for case in setup_cases(plan, by_id["S2-TC1"])] == ["S1-TC1", "S1-TC2"]
+    assert [case.id for case in setup_cases(plan, by_id["S3-TC1"])] == ["S1-TC1", "S1-TC2", "S1-TC3"]
+    assert [case.id for case in setup_cases(plan, by_id["S4-TC1"])] == [
+        "S1-TC1", "S1-TC2", "S1-TC3", "S1-TC4", "S1-TC5",
+    ]
+    assert [case.id for case in setup_cases(plan, by_id["S6-TC1"])] == [
+        "S1-TC1", "S1-TC2", "S1-TC3", "S1-TC4",
+    ]
+
+
 def test_bold_base_url_is_read():
     raw, _ = parse_text_plan(
         "# Gemini\n\n**BASE_URL:** https://gemini.google.com/\n\n"

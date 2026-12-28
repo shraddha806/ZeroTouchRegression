@@ -158,8 +158,12 @@ class LocatorManager:
             return None
         raw = ElementDescriptor(**payload["descriptor"])
         candidates = self.identifier.candidates(raw, payload.get("counts"))
+        original = list(candidates)
         if verify and candidates and await self.capture.is_alive(event.frame, event.ref):
-            candidates = await self.capture.verify(event.frame, event.ref, candidates)
+            verified = await self.capture.verify(event.frame, event.ref, candidates)
+            # A menu option can vanish as soon as it is chosen. Keep the descriptor
+            # locators when verification finds nothing, instead of saving no locator.
+            candidates = verified or original
         ranked = self.identifier.rank(candidates)
         recommended, needs_review = self.identifier.recommend(ranked)
         descriptor = ElementDescriptor(**sanitize_data(payload["descriptor"], self.redactor))

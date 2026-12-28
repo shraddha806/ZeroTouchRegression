@@ -33,9 +33,19 @@ class LocatorStore:
         step_id: str,
     ) -> str:
         path = urlsplit(page_url or "").path
-        identity = recommended.playwright_python if recommended and recommended.unique else (descriptor.xpath or "")
+        identity = recommended.playwright_python if recommended and recommended.unique else "|".join(
+            part for part in (descriptor.role or "", descriptor.accessible_name or "", descriptor.xpath or "") if part
+        )
         key = (path, identity)
-        ref = (self._by_dom_ref.get(dom_ref) if dom_ref else None) or self._by_key.get(key)
+        reused = self._by_dom_ref.get(dom_ref) if dom_ref else None
+        previous = self.map.elements.get(reused) if reused else None
+        if previous and (
+            previous.descriptor.role != descriptor.role
+            or previous.descriptor.accessible_name != descriptor.accessible_name
+        ):
+            # Lightning reuses combobox item nodes. A recycled node with a new name is a new element.
+            reused = None
+        ref = reused or self._by_key.get(key)
         if ref is None:
             ref = f"E{len(self.map.elements) + 1}"
         previous = self.map.elements.get(ref)

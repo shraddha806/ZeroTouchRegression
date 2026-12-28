@@ -273,6 +273,8 @@ class AssertionPlanner:
             span = find_phrase(p.text, phrase)
             if span is None or any(s < span[1] and span[0] < e for s, e in p.claimed):
                 continue
+            if phrase.casefold() == "none" and "--none--" in p.text:
+                continue
             q = norm(phrase)
             if any(find_phrase(t, q) for t in self.typed):
                 continue
@@ -324,6 +326,10 @@ class AssertionPlanner:
                 candidates.append((name, d, after))
         candidates.sort(key=lambda c: (-len(c[0]), ROLE_PRIORITY.index(c[1].role) if c[1].role in ROLE_PRIORITY else 99))
         for name, d, snapshot in candidates:
+            if d.role == "option" and "option" not in p.text and f'"{name}"' not in p.expected and f"'{name}'" not in p.expected:
+                continue
+            if re.search(r"\b(no|not|without)\b.*\berror\b", p.text) and name.casefold() in {"username", "password"}:
+                continue
             if p.claim(find_phrase(p.text, name)):
                 loc, target = locate(d, snapshot)
                 if loc:

@@ -43,8 +43,10 @@ class Reporter:
 
     @staticmethod
     def print_regression(report: RegressionReport, path: Path | None = None) -> None:
+        from regression_engine.utils import format_duration
+
         print(f"\n{'=' * 78}\nRegression run {report.run_id}: final result "
-              f"({report.duration_ms / 1000:.1f}s)\n{'=' * 78}")
+              f"({format_duration(report.duration_ms)})\n{'=' * 78}")
         for plan_run in report.plans:
             name = f"{plan_run.plan_id}: {plan_run.plan_name}" if plan_run.plan_id else plan_run.source
             print(f"\n{name}")
@@ -93,9 +95,11 @@ class Reporter:
             print(f"  [{step.status.value:7}] {step.step_id} {step.description} ({step.duration_ms / 1000:.1f}s)")
             if step.status.value in ("FAILED", "ERROR"):
                 print(f"            {step.actual_result}")
-        line = f"  => {result.status.value} in {result.duration_ms / 1000:.1f}s"
+        from regression_engine.utils import format_duration
+
+        line = f"  => {result.status.value} in {format_duration(result.duration_ms)}"
         if result.script_duration_ms is not None:
-            line += f" (script {result.script_duration_ms / 1000:.1f}s)"
+            line += f" (script {format_duration(result.script_duration_ms)})"
         print(line)
         if result.reason:
             print(f"  reason: {result.reason}")
@@ -130,7 +134,10 @@ class Reporter:
         counts = ", ".join(f"{n} {status.value}" for status, n in (
             (ScriptRunStatus.PASSED, s.passed), (ScriptRunStatus.FAILED, s.failed),
             (ScriptRunStatus.BLOCKED, s.blocked), (ScriptRunStatus.ERROR, s.error)) if n)
+        from regression_engine.utils import format_duration
+
         print(f"\nSummary [{report.plan_id}]: {s.total} test case(s): {counts or 'none'}")
+        print(f"Total time: {format_duration(report.duration_ms)}")
         print(f"Reproduced the AI execution: {s.reproduced}, not reproduced: {s.not_reproduced}, "
               f"not verified: {s.not_verified}")
         failed = [r for r in report.results if r.status != ScriptRunStatus.PASSED]

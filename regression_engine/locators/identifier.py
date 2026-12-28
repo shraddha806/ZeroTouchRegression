@@ -150,3 +150,25 @@ class LocatorIdentifier:
             if c.unique:
                 return c, True
         return (ranked[0] if ranked else None), True
+
+
+def with_fallback_locators(element):
+    """Rebuild locators from the captured descriptor when live verification saved none.
+
+    Dropdown options often disappear before Playwright can verify them, which
+    left Salesforce Lightning choices with an empty locator list.
+    """
+    from regression_engine.models import CapturedElement
+
+    if not isinstance(element, CapturedElement) or element.recommended is not None:
+        return element
+    identifier = LocatorIdentifier()
+    ranked = identifier.rank(identifier.candidates(element.descriptor))
+    recommended, needs_review = identifier.recommend(ranked)
+    if recommended is None:
+        return element
+    return element.model_copy(update={
+        "locators": ranked,
+        "recommended": recommended,
+        "needs_review": True if needs_review or not recommended.unique else element.needs_review,
+    })

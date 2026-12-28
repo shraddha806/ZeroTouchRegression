@@ -18,7 +18,7 @@ __version__ = "0.1.0"
 
 ## `regression_engine/config.py`
 
-133 lines.
+139 lines.
 
 ````python
 """Runtime configuration loaded from environment variables and `.env`."""
@@ -56,6 +56,9 @@ class Settings(BaseSettings):
     llm_temperature: float | None = Field(None, alias="ZTR_LLM_TEMPERATURE")
     llm_reasoning: str | None = Field(None, alias="ZTR_LLM_REASONING")
     llm_base_url: str | None = Field(None, alias="ZTR_LLM_BASE_URL")
+    # generate --model only. Blank means script generation uses ZTR_LLM_PROVIDER / ZTR_LLM_MODEL.
+    script_llm_provider: LLMProvider | None = Field(None, alias="ZTR_SCRIPT_LLM_PROVIDER")
+    script_llm_model: str | None = Field(None, alias="ZTR_SCRIPT_LLM_MODEL")
 
     browser_use_api_key: str | None = Field(None, alias="BROWSER_USE_API_KEY")
     openai_api_key: str | None = Field(None, alias="OPENAI_API_KEY")
@@ -78,14 +81,16 @@ class Settings(BaseSettings):
     allowed_domains_extra: str = Field("", alias="ZTR_ALLOWED_DOMAINS")
 
     # Execution limits
-    max_agent_steps: int = Field(15, alias="ZTR_MAX_AGENT_STEPS")
-    step_timeout_s: int = Field(180, alias="ZTR_STEP_TIMEOUT_S")
-    test_case_timeout_s: int = Field(1200, alias="ZTR_TEST_CASE_TIMEOUT_S")
+    max_agent_steps: int = Field(30, alias="ZTR_MAX_AGENT_STEPS")
+    step_timeout_s: int = Field(240, alias="ZTR_STEP_TIMEOUT_S")
+    test_case_timeout_s: int = Field(1800, alias="ZTR_TEST_CASE_TIMEOUT_S")
     continue_on_failure: bool = Field(False, alias="ZTR_CONTINUE_ON_FAILURE")
+    # Re-run Browser Use when an AI execution fails. A case that still fails after the last attempt stays failed.
+    ai_max_attempts: int = Field(5, ge=1, le=10, alias="ZTR_AI_MAX_ATTEMPTS")
 
     # Failure analysis and self-healing of failed scripts
     auto_recovery: bool = Field(True, alias="ZTR_AUTO_RECOVERY")
-    max_recovery_attempts: int = Field(2, ge=1, le=2, alias="ZTR_MAX_RECOVERY_ATTEMPTS")
+    max_recovery_attempts: int = Field(5, ge=1, le=10, alias="ZTR_MAX_RECOVERY_ATTEMPTS")
 
     # DOM capture and locators
     dom_snapshots: bool = Field(True, alias="ZTR_DOM_SNAPSHOTS")
@@ -106,6 +111,7 @@ class Settings(BaseSettings):
 
     @field_validator(
         "llm_temperature", "llm_reasoning", "llm_base_url", "browser_channel", "base_url",
+        "script_llm_provider", "script_llm_model",
         "browser_use_api_key", "openai_api_key", "anthropic_api_key", "google_api_key", "azure_openai_api_key", "azure_openai_endpoint",
         mode="before",
     )
@@ -158,7 +164,7 @@ def get_settings() -> Settings:
 
 ## `regression_engine/models.py`
 
-977 lines.
+990 lines.
 
 ````python
 """Data contracts shared by every module.
@@ -287,6 +293,10 @@ class TestPlan(BaseModel):
     preconditions: list[str] = Field(default_factory=list)
     test_data: dict[str, TestDataValue] = Field(default_factory=dict)
     test_cases: list[TestCase] = Field(default_factory=list)
+    suite_cases: list[TestCase] = Field(
+        default_factory=list,
+        description="Every case from the plan file. Kept when --case filters test_cases, so setup and fingerprints stay stable.",
+    )
     source_path: str | None = None
     load_issues: list[ValidationIssue] = Field(default_factory=list)
 
@@ -328,7 +338,8 @@ class TestPlan(BaseModel):
         if tags:
             wanted_tags = {t.casefold() for t in tags}
             cases = [c for c in cases if wanted_tags & {t.casefold() for t in c.tags}]
-        return self.model_copy(update={"test_cases": cases})
+        # Setup and fingerprints need the cases that were filtered out.
+        return self.model_copy(update={"test_cases": cases, "suite_cases": self.suite_cases or list(self.test_cases)})
 
 
 # ---------------------------------------------------------------------------
@@ -608,6 +619,10 @@ class TestCaseResult(BaseModel):
     duration_ms: int = 0
     browser: dict[str, Any] = Field(default_factory=dict)
     step_results: list[StepResult] = Field(default_factory=list)
+    setup_step_results: list[StepResult] = Field(
+        default_factory=list,
+        description="Earlier plan steps run only to reach this case's preconditions. Not part of the verdict.",
+    )
     expected_results: list[ExpectationCheck] = Field(default_factory=list)
     page_events: list[str] = Field(default_factory=list)
     screenshots: list[str] = Field(default_factory=list)
@@ -623,7 +638,7 @@ class TestCaseResult(BaseModel):
 # Generated Playwright scripts
 # ---------------------------------------------------------------------------
 
-GENERATOR_VERSION = "1.2"
+GENERATOR_VERSION = "1.7"
 
 
 class GenerationStatus(str, Enum):
@@ -645,6 +660,10 @@ class ExpectedResultCoverage(BaseModel):
     step_id: str | None = Field(None, description="None for test-case-level expected results.")
     expected: str
     assertions: list[str] = Field(default_factory=list)
+    note: str | None = Field(
+        None,
+        description="Optional classifier note, e.g. ai_judged when Playwright cannot assert the clause.",
+    )
 
 
 class ScriptRunStatus(str, Enum):
@@ -845,7 +864,7 @@ class ScriptRunReport(BaseModel):
 # Failure analysis and self-healing (recovery report)
 # ---------------------------------------------------------------------------
 
-MAX_RECOVERY_ATTEMPTS = 2
+MAX_RECOVERY_ATTEMPTS = 10
 
 
 class RecoveryStatus(str, Enum):

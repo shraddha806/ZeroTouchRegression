@@ -63,12 +63,35 @@ def setup_cases(plan: TestPlan, case: TestCase) -> list[TestCase]:
     if key is None or opens_application(case) or starts_fresh_chat(case) or not needs_page_state(case):
         return []
     earlier = []
-    for other in plan.test_cases:
+    prior = []
+    for other in plan.suite_cases or plan.test_cases:
         if other.id == case.id:
             break
+        prior.append(other)
         if scenario_key(other.id) == key:
             earlier.append(other)
-    return earlier
+    if earlier:
+        return earlier
+    return _records_needed_by(case, prior)
+
+
+def _records_needed_by(case: TestCase, prior: list[TestCase]) -> list[TestCase]:
+    """A later scenario starts in a fresh browser, so rebuild the record its preconditions name."""
+    text = " ".join(case.preconditions).lower()
+    by_id = {item.id: item for item in prior}
+    if "existing account" in text or "test company inc exists" in text:
+        wanted = ["S1-TC1", "S1-TC2"]
+    elif "lead detail" in text:
+        wanted = ["S1-TC1"]
+    elif "opportunity detail" in text:
+        wanted = ["S1-TC1", "S1-TC2", "S1-TC3"]
+    elif "quote detail" in text:
+        wanted = ["S1-TC1", "S1-TC2", "S1-TC3", "S1-TC4"]
+        if "line item" in text:
+            wanted.append("S1-TC5")
+    else:
+        return []
+    return [by_id[case_id] for case_id in wanted if case_id in by_id]
 
 
 def setup_step_id(case_id: str, step_id: str) -> str:

@@ -820,7 +820,7 @@ each other's submodules.
 
 ## `regression_engine/locators/identifier.py`
 
-152 lines.
+174 lines.
 
 ````python
 """Locator identification.
@@ -975,11 +975,33 @@ class LocatorIdentifier:
             if c.unique:
                 return c, True
         return (ranked[0] if ranked else None), True
+
+
+def with_fallback_locators(element):
+    """Rebuild locators from the captured descriptor when live verification saved none.
+
+    Dropdown options often disappear before Playwright can verify them, which
+    left Salesforce Lightning choices with an empty locator list.
+    """
+    from regression_engine.models import CapturedElement
+
+    if not isinstance(element, CapturedElement) or element.recommended is not None:
+        return element
+    identifier = LocatorIdentifier()
+    ranked = identifier.rank(identifier.candidates(element.descriptor))
+    recommended, needs_review = identifier.recommend(ranked)
+    if recommended is None:
+        return element
+    return element.model_copy(update={
+        "locators": ranked,
+        "recommended": recommended,
+        "needs_review": True if needs_review or not recommended.unique else element.needs_review,
+    })
 ````
 
 ## `regression_engine/locators/manager.py`
 
-199 lines.
+203 lines.
 
 ````python
 """Locator management during AI execution.
@@ -1142,8 +1164,12 @@ class LocatorManager:
             return None
         raw = ElementDescriptor(**payload["descriptor"])
         candidates = self.identifier.candidates(raw, payload.get("counts"))
+        original = list(candidates)
         if verify and candidates and await self.capture.is_alive(event.frame, event.ref):
-            candidates = await self.capture.verify(event.frame, event.ref, candidates)
+            verified = await self.capture.verify(event.frame, event.ref, candidates)
+            # A menu option can vanish as soon as it is chosen. Keep the descriptor
+            # locators when verification finds nothing, instead of saving no locator.
+            candidates = verified or original
         ranked = self.identifier.rank(candidates)
         recommended, needs_review = self.identifier.recommend(ranked)
         descriptor = ElementDescriptor(**sanitize_data(payload["descriptor"], self.redactor))
@@ -1185,7 +1211,7 @@ class LocatorManager:
 
 ## `regression_engine/locators/store.py`
 
-64 lines.
+74 lines.
 
 ````python
 """Per-test-case locator store, persisted as `locators.json`.
@@ -1223,9 +1249,19 @@ class LocatorStore:
         step_id: str,
     ) -> str:
         path = urlsplit(page_url or "").path
-        identity = recommended.playwright_python if recommended and recommended.unique else (descriptor.xpath or "")
+        identity = recommended.playwright_python if recommended and recommended.unique else "|".join(
+            part for part in (descriptor.role or "", descriptor.accessible_name or "", descriptor.xpath or "") if part
+        )
         key = (path, identity)
-        ref = (self._by_dom_ref.get(dom_ref) if dom_ref else None) or self._by_key.get(key)
+        reused = self._by_dom_ref.get(dom_ref) if dom_ref else None
+        previous = self.map.elements.get(reused) if reused else None
+        if previous and (
+            previous.descriptor.role != descriptor.role
+            or previous.descriptor.accessible_name != descriptor.accessible_name
+        ):
+            # Lightning reuses combobox item nodes. A recycled node with a new name is a new element.
+            reused = None
+        ref = reused or self._by_key.get(key)
         if ref is None:
             ref = f"E{len(self.map.elements) + 1}"
         previous = self.map.elements.get(ref)

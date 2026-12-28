@@ -172,6 +172,44 @@ def test_unexpected_error_does_not_stop_the_suite(tmp_path, app_url):
     assert [e.status for e in ExecutionHistory(settings.history_dir).entries()] == [CaseStatus.ERROR, CaseStatus.PASSED]
 
 
+class _FailingAgent:
+    """Fails TC-DEMO-001, passes every other test case, and counts the executions."""
+
+    def __init__(self, *args, **kwargs) -> None:
+        self.calls = []
+        _FailingAgent.last = self
+
+    async def execute(self, plan, case, investigation=None):
+        from regression_engine.models import Status, TestCaseResult
+        from regression_engine.utils import utc_now
+
+        self.calls.append(case.id)
+        status = Status.FAILED if case.id == "TC-DEMO-001" else Status.PASSED
+        return TestCaseResult(run_id="run-once", plan_id=plan.plan_id, test_case_id=case.id,
+                              name=case.name or case.id, started_at=utc_now(), status=status)
+
+
+def test_a_failed_case_runs_once_and_the_next_case_follows(tmp_path, app_url, monkeypatch):
+    monkeypatch.delenv("ZTR_AI_MAX_ATTEMPTS", raising=False)
+    settings = Settings(_env_file=None, ZTR_OUTPUT_DIR=str(tmp_path / "out"))
+    plan_path = two_case_plan(tmp_path)
+
+    # the complete workflow (`run`)
+    agent = _FailingAgent()
+    report = asyncio.run(pipeline(settings, "run-once", app_url, agent=agent, recover=False, ai_only=True).run(plan_path))
+    assert agent.calls == ["TC-DEMO-001", "TC-DEMO-002"]
+    assert [c.status for c in report.plans[0].cases] == [CaseStatus.FAILED, CaseStatus.PASSED]
+
+    # the AI-only command (`execute`)
+    from regression_engine.test_plan import TestPlanReader
+
+    monkeypatch.setattr("regression_engine.agent.AIBrowserAgent", _FailingAgent)
+    plan = TestPlanReader(settings, env=environ()).read(plan_path)
+    results = asyncio.run(main.execute_cases([plan], settings, None, "run-once", generate_scripts=False))
+    assert _FailingAgent.last.calls == ["TC-DEMO-001", "TC-DEMO-002"]
+    assert [r.status.value for r in results] == ["failed", "passed"]
+
+
 def test_ai_failure_generates_no_script(tmp_path, app_url):
     settings = settings_for(tmp_path / "out")
     run = pipeline(settings, "run-f", app_url, env=environ(DEMO_PASSWORD="wrong-pass-1"))

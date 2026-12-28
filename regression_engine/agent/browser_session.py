@@ -1,11 +1,13 @@
 """Controlled browser session.
 
-Playwright owns the browser: it launches Chromium with a fresh, temporary
-profile and a fixed viewport, exposes a local CDP endpoint for the Browser
-Use agent to attach to, and independently observes what happens in the
-browser (navigations, popups, JavaScript dialogs, console and page errors,
-failed document requests). It also takes the screenshots, so evidence does
-not depend on the AI agent. The profile is deleted when the session closes.
+Playwright owns the browser: it launches Chromium with a temporary profile,
+or a shared run profile when one is given, and a fixed viewport, exposes a
+local CDP endpoint for the Browser Use agent to attach to, and independently
+observes what happens in the browser (navigations, popups, JavaScript
+dialogs, console and page errors, failed document requests). It also takes
+the screenshots, so evidence does not depend on the AI agent. A temporary
+profile is deleted when the session closes. A shared run profile is kept so
+later cases can reuse the login.
 """
 
 import asyncio
@@ -45,7 +47,7 @@ def _short(text: str) -> str:
 
 
 class ControlledBrowserSession:
-    def __init__(self, settings: Settings) -> None:
+    def __init__(self, settings: Settings, profile_dir: Path | None = None) -> None:
         if settings.browser != BrowserType.CHROMIUM:
             raise BrowserSessionError(
                 f"The AI browser agent drives the browser over the Chrome DevTools Protocol, which requires "
@@ -55,6 +57,8 @@ class ControlledBrowserSession:
         self.cdp_port = _free_port()
         self._playwright: Playwright | None = None
         self.context: BrowserContext | None = None
+        self._shared_profile = profile_dir
+        self._delete_profile = profile_dir is None
         self._profile_dir: Path | None = None
         self._events: list[str] = []
         self._target_ids: dict[Page, str] = {}
@@ -73,7 +77,11 @@ class ControlledBrowserSession:
         await self.close()
 
     async def start(self) -> None:
-        self._profile_dir = Path(tempfile.mkdtemp(prefix="ztr-profile-"))
+        if self._shared_profile is not None:
+            self._profile_dir = self._shared_profile
+            self._profile_dir.mkdir(parents=True, exist_ok=True)
+        else:
+            self._profile_dir = Path(tempfile.mkdtemp(prefix="ztr-profile-"))
         self._playwright = await async_playwright().start()
         try:
             self.context = await self._playwright.chromium.launch_persistent_context(
@@ -112,9 +120,9 @@ class ControlledBrowserSession:
         if self._playwright is not None:
             await self._playwright.stop()
             self._playwright = None
-        if self._profile_dir is not None:
+        if self._delete_profile and self._profile_dir is not None:
             shutil.rmtree(self._profile_dir, ignore_errors=True)
-            self._profile_dir = None
+        self._profile_dir = None
 
     # ------------------------------------------------------------------
     # Event observation

@@ -1,0 +1,583 @@
+# Product List Browsing & Cart Addition - Lightning Test Plan
+
+**OBJECTIVE:**
+Validate that unauthenticated visitors can browse a paginated product catalog, view product details, and add items to cart without login, ensuring core e-commerce discovery and cart functionality operates as designed.
+
+**BASE_URL:** https://web-scraping.dev/products
+
+**USER STORY (verbatim):**
+```
+User story: browse products across pages
+As a visitor, I want to browse the product list and open a product, 
+so that I can view its details before deciding to buy.
+
+Acceptance criteria
+Product list:
+ When I open [product page], then I see a list of products with their 
+ names and prices, without logging in.
+Pagination:
+ When I click page 2, then a different set of products appears and 
+ the URL reflects the new page.
+Product details:
+ When I click a product's name, then its page shows the name, 
+ description and price.
+Cart:
+ When I click "Add to cart" on a product page and open the cart, 
+ then that product is listed.
+```
+
+**SUMMARY:** Product Catalog Browsing & Cart Integration
+
+---
+
+## ASSUMPTIONS & QUESTIONS FOR HUMAN
+
+1. **Product List Page URL/Location:** What is the exact URL or navigation path to the product list? (e.g., `/products`, `/shop`, or a specific Lightning Community page?)
+2. **Product Object & Fields:** Confirm the Salesforce object name (Product, Product2, etc.) and exact field API names for name, description, and price.
+3. **Pagination Control:** Is pagination implemented as numbered buttons (1, 2, 3…), "Next/Previous" links, or infinite scroll?
+4. **Cart Implementation:** Is the cart a Lightning component, a separate page, or a sidebar? What is the exact label/button text to open it?
+5. **Add to Cart Button:** Confirm exact button label and location on the product detail page.
+6. **Product Count per Page:** How many products display per page?
+7. **Authentication State:** Confirm that the product list and cart are accessible without login (no redirect to login page).
+
+---
+
+## GLOBAL PRECONDITIONS
+
+- Browser: Chrome/Firefox/Safari (latest stable)
+- Network: Stable internet connection
+- Org State: Product catalog populated with at least 5 products across 2+ pages
+- Cache: Browser cache cleared before test execution
+- No active user session (test as unauthenticated visitor)
+
+---
+
+## TEST DATA
+
+| Data Element | Value | Notes |
+|---|---|---|
+| Product List Page | [To be provided by human] | URL or navigation path |
+| Test Product 1 (Page 1) | [First product name from catalog] | Capture from UI during execution |
+| Test Product 2 (Page 2) | [First product from page 2] | Confirm different from page 1 |
+| Expected Price Format | [e.g., $XX.XX] | Validate format consistency |
+| Cart Label | [Exact button/link text] | e.g., "Cart", "Shopping Cart", "View Cart" |
+
+---
+
+## GLOBAL EVIDENCE CAPTURE
+
+- **Screenshot at every major checkpoint:** page load, pagination click, product detail view, cart open, add-to-cart confirmation
+- **Screenshot on every failure:** validation error, missing element, unexpected redirect, failed add-to-cart
+- **Capture visible text:** toast messages, error messages, validation text, product names/prices, URL after navigation
+- **Stop execution on critical failure:** login redirect, 404/403 error, product list not loading, add-to-cart failure when success expected
+
+---
+
+## SCENARIOS
+
+==================================================
+**SCENARIO S1: Product List Discovery Without Authentication** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that unauthenticated visitors can access the product list page and see products with names and prices displayed correctly without being redirected to login.
+
+**TEST CASES:**
+
+------------------------------------------
+**TEST CASE S1-TC1: Access Product List Page as Unauthenticated Visitor**
+------------------------------------------
+
+**Preconditions:**
+- Browser cache cleared
+- No active Salesforce session
+- Product catalog contains at least 5 products
+
+**Test Data:**
+- Product List Page URL: [To be provided by human]
+
+**Expected Result (high level):**
+- Product list page loads successfully
+- At least 3 products visible with name and price
+- No login redirect occurs
+- Page title/heading confirms product list context
+
+---
+
+**STEP 1: Navigate to Product List Page**
+
+**Steps:**
+1. Open browser
+2. Navigate to BASE_URL + [Product List Page path]
+3. Wait for page to fully load (all product cards rendered)
+
+**Validations:**
+- HTTP status is 200 (not 403, 404, or redirect to login)
+- Page title contains "Product" or equivalent business term
+- Product list container is visible (not empty)
+- At least 3 product cards are rendered
+
+**Failure Conditions:**
+- Page redirects to login page
+- 404 or 403 error displayed
+- Product list container is empty or missing
+- Page load time exceeds 5 seconds
+
+**On Failure:**
+- Capture full page screenshot
+- Capture browser console errors
+- Capture current URL
+- **STOP EXECUTION** (critical: cannot reach required page)
+
+---
+
+**STEP 2: Validate Product List Content**
+
+**Steps:**
+1. Inspect first 3 visible product cards
+2. Verify each card displays: product name, price
+3. Confirm price format is consistent (e.g., $XX.XX or equivalent currency)
+
+**Validations:**
+- Product name text is visible and non-empty for each card
+- Price value is visible and matches expected format
+- No placeholder text (e.g., "N/A", "TBD") in name or price fields
+- Product cards are clickable (cursor changes to pointer on hover)
+
+**Failure Conditions:**
+- Product name or price missing on any card
+- Price format inconsistent or invalid
+- Product cards not interactive
+
+**On Failure:**
+- Capture screenshot of product cards
+- Capture product card HTML structure
+- Note which products are missing data
+
+---
+
+==================================================
+**SCENARIO S2: Pagination Navigation & URL Reflection** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that pagination controls work correctly, display different products on each page, and URL updates to reflect the current page number.
+
+**TEST CASES:**
+
+------------------------------------------
+**TEST CASE S2-TC1: Navigate to Page 2 and Verify Product Set Change**
+------------------------------------------
+
+**Preconditions:**
+- Product list page loaded successfully (from S1-TC1)
+- At least 2 pages of products exist in catalog
+- Pagination control is visible
+
+**Test Data:**
+- Page 1 Product Names: [Capture from S1-TC1]
+- Page 2 Product Names: [To be captured during this test]
+
+**Expected Result (high level):**
+- Clicking page 2 button loads different products
+- URL updates to reflect page 2
+- Page 2 products are distinct from page 1 products
+- Pagination control shows page 2 as active/selected
+
+---
+
+**STEP 1: Identify and Click Page 2 Pagination Control**
+
+**Steps:**
+1. Locate pagination control (numbered buttons, "Next" link, or equivalent)
+2. Identify button/link labeled "2" or "Next"
+3. Click page 2 control
+4. Wait for page to reload (products update)
+
+**Validations:**
+- Page 2 control is visible and clickable
+- Page reloads within 3 seconds
+- Product list updates (new products appear)
+- Page 2 control is now highlighted/active (visual indicator)
+
+**Failure Conditions:**
+- Page 2 control not found or disabled
+- Page does not reload after click
+- Same products appear on page 2 as page 1
+- Page 2 control not visually marked as active
+
+**On Failure:**
+- Capture screenshot of pagination area
+- Capture product list before and after click
+- Capture current URL
+- Note pagination control state
+
+---
+
+**STEP 2: Validate URL Reflects Page 2**
+
+**Steps:**
+1. Capture current URL after page 2 loads
+2. Verify URL contains page indicator (e.g., `?page=2`, `/page/2`, or equivalent)
+3. Compare URL to page 1 URL captured in S1-TC1
+
+**Validations:**
+- URL has changed from page 1 URL
+- URL contains explicit page number or page parameter
+- URL structure is consistent with expected pattern
+- Navigating back to page 1 URL returns page 1 products
+
+**Failure Conditions:**
+- URL unchanged after pagination click
+- URL does not contain page indicator
+- URL structure inconsistent or malformed
+
+**On Failure:**
+- Capture current URL
+- Capture page 1 URL for comparison
+- Note URL pattern discrepancy
+
+---
+
+**STEP 3: Confirm Page 2 Products Are Different from Page 1**
+
+**Steps:**
+1. Capture product names visible on page 2
+2. Compare page 2 product names to page 1 product names (from S1-TC1)
+3. Verify no overlap between page 1 and page 2 product sets
+
+**Validations:**
+- At least 3 products visible on page 2
+- No product name from page 1 appears on page 2
+- Page 2 products have valid names and prices
+- Product count on page 2 matches expected per-page count
+
+**Failure Conditions:**
+- Page 2 shows same products as page 1
+- Duplicate products appear across pages
+- Page 2 is empty or shows fewer than expected products
+
+**On Failure:**
+- Capture screenshot of page 2 products
+- Capture product names from both pages for comparison
+- Note any duplicate product names
+
+---
+
+==================================================
+**SCENARIO S3: Product Detail Page Access & Content Validation** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that clicking a product name navigates to the product detail page and displays name, description, and price correctly.
+
+**TEST CASES:**
+
+------------------------------------------
+**TEST CASE S3-TC1: Click Product Name and Verify Detail Page Load**
+------------------------------------------
+
+**Preconditions:**
+- Product list page loaded (from S1-TC1)
+- At least one product visible with clickable name
+- Product detail page exists in the application
+
+**Test Data:**
+- Test Product: [First product from page 1, captured in S1-TC1]
+- Expected Fields: Name, Description, Price
+
+**Expected Result (high level):**
+- Clicking product name navigates to product detail page
+- Product detail page loads within 3 seconds
+- Page displays product name, description, and price
+- URL changes to reflect product detail context
+
+---
+
+**STEP 1: Click Product Name on List**
+
+**Steps:**
+1. On product list page, locate first product card
+2. Click on product name text (not image or other card area)
+3. Wait for page to load
+
+**Validations:**
+- Product name is clickable (cursor changes to pointer on hover)
+- Page navigates to new URL (product detail page)
+- New page loads within 3 seconds
+- No error message or 404 displayed
+
+**Failure Conditions:**
+- Product name not clickable
+- Page does not navigate after click
+- 404 or error page displayed
+- Page load exceeds 5 seconds
+
+**On Failure:**
+- Capture screenshot of product card before click
+- Capture screenshot of result page
+- Capture current URL
+- Capture any error messages
+- **STOP EXECUTION** (critical: cannot access product detail)
+
+---
+
+**STEP 2: Validate Product Detail Page Content**
+
+**Steps:**
+1. Wait for product detail page to fully render
+2. Locate and verify presence of: product name, description, price
+3. Confirm values match the product clicked from list
+4. Verify no placeholder or empty values
+
+**Validations:**
+- Product name is displayed and matches list name
+- Description field is visible and contains text (not empty)
+- Price is displayed and matches list price
+- All three fields are readable and properly formatted
+- Page heading or title confirms product detail context
+
+**Failure Conditions:**
+- Product name missing or does not match
+- Description field empty or missing
+- Price missing or does not match list price
+- Fields contain placeholder text (e.g., "N/A", "TBD")
+
+**On Failure:**
+- Capture full product detail page screenshot
+- Capture each field value individually
+- Note which fields are missing or incorrect
+- Compare to product list data
+
+---
+
+==================================================
+**SCENARIO S4: Add to Cart Functionality & Cart Verification** [Type: Positive]
+==================================================
+
+**Intent:**
+Validate that "Add to cart" button on product detail page successfully adds the product to cart, and the product appears in the cart when opened.
+
+**TEST CASES:**
+
+------------------------------------------
+**TEST CASE S4-TC1: Add Product to Cart from Detail Page**
+------------------------------------------
+
+**Preconditions:**
+- Product detail page loaded (from S3-TC1)
+- "Add to cart" button is visible on page
+- Cart is accessible from product detail page
+
+**Test Data:**
+- Test Product: [Product from S3-TC1]
+- Add to Cart Button Label: [To be confirmed by human if not "Add to cart"]
+
+**Expected Result (high level):**
+- Clicking "Add to cart" button succeeds
+- Success confirmation message appears (toast or inline)
+- Product is added to cart (verified in next test case)
+- Button state may change (e.g., disabled, text changes)
+
+---
+
+**STEP 1: Locate and Click Add to Cart Button**
+
+**Steps:**
+1. On product detail page, scroll to locate "Add to cart" button
+2. Verify button is enabled and clickable
+3. Click "Add to cart" button
+4. Wait 2 seconds for action to complete
+
+**Validations:**
+- "Add to cart" button is visible and enabled
+- Button is clickable (cursor changes to pointer)
+- Click action triggers (no error immediately)
+- Page does not redirect unexpectedly
+
+**Failure Conditions:**
+- "Add to cart" button not found
+- Button is disabled or grayed out
+- Click does not trigger any action
+- Page redirects to login or error page
+
+**On Failure:**
+- Capture screenshot of product detail page
+- Capture button state and location
+- Capture any error messages
+- **STOP EXECUTION** (critical: cannot add to cart)
+
+---
+
+**STEP 2: Verify Add to Cart Success Confirmation**
+
+**Steps:**
+1. Wait for confirmation message (toast, inline message, or page update)
+2. Capture confirmation text
+3. Verify message indicates successful addition to cart
+
+**Validations:**
+- Success message appears within 2 seconds
+- Message text confirms product added (e.g., "Added to cart", "Product added")
+- Message is visible and readable
+- No error message appears
+
+**Failure Conditions:**
+- No confirmation message appears
+- Error message displayed instead of success
+- Confirmation message is unclear or contradictory
+
+**On Failure:**
+- Capture screenshot of confirmation area
+- Capture visible message text
+- Note timing of message appearance
+
+---
+
+**STEP 3: Open Cart and Verify Product Listed**
+
+**Steps:**
+1. Locate cart control (button, link, or icon labeled "Cart", "Shopping Cart", etc.)
+2. Click cart control to open/navigate to cart page
+3. Wait for cart page to load
+4. Verify test product appears in cart
+
+**Validations:**
+- Cart control is visible and clickable
+- Cart page/view loads within 3 seconds
+- Test product name appears in cart
+- Product price is displayed in cart
+- Cart shows at least 1 item
+
+**Failure Conditions:**
+- Cart control not found
+- Cart page does not load
+- Test product not listed in cart
+- Cart appears empty
+
+**On Failure:**
+- Capture screenshot of cart page
+- Capture product list in cart
+- Capture cart summary/totals
+- Note if product is missing or cart is empty
+- **STOP EXECUTION** (critical: product not in cart after add)
+
+---
+
+**STEP 4: Validate Cart Product Details**
+
+**Steps:**
+1. Inspect product entry in cart
+2. Verify product name matches detail page name
+3. Verify price matches detail page price
+4. Confirm quantity is set to 1 (or expected default)
+
+**Validations:**
+- Product name in cart matches product detail page name
+- Price in cart matches product detail page price
+- Quantity field shows expected value (typically 1 for first add)
+- Product entry is complete and readable
+
+**Failure Conditions:**
+- Product name in cart does not match
+- Price in cart does not match
+- Quantity is incorrect or missing
+- Product entry is incomplete or corrupted
+
+**On Failure:**
+- Capture cart product entry screenshot
+- Compare product details to detail page
+- Note any discrepancies in name, price, or quantity
+
+---
+
+==================================================
+**SCENARIO S5: Pagination Boundary & Edge Case** [Type: Edge]
+==================================================
+
+**Intent:**
+Validate that pagination behaves correctly at boundaries (e.g., no page 0, no navigation beyond last page) and handles edge cases gracefully.
+
+**TEST CASES:**
+
+------------------------------------------
+**TEST CASE S5-TC1: Attempt Navigation Beyond Last Page**
+------------------------------------------
+
+**Preconditions:**
+- Product list page loaded
+- Total number of pages known (e.g., 3 pages total)
+- Currently on last page of products
+
+**Test Data:**
+- Last Page Number: [To be determined during test]
+- Total Product Count: [To be captured]
+
+**Expected Result (high level):**
+- No "Next" button available on last page, OR
+- Clicking "Next" on last page shows error/disabled state, OR
+- Page remains on last page without navigation
+
+---
+
+**STEP 1: Navigate to Last Page**
+
+**Steps:**
+1. From product list page, click through pagination to reach last page
+2. Capture page number and product count
+3. Verify no additional pages exist beyond current
+
+**Validations:**
+- Last page loads successfully
+- Products are displayed on last page
+- Page number is captured for reference
+
+**Failure Conditions:**
+- Cannot determine which page is last
+- Last page is empty or shows error
+
+**On Failure:**
+- Capture pagination controls
+- Capture product list on current page
+- Note page number
+
+---
+
+**STEP 2: Verify No Navigation Beyond Last Page**
+
+**Steps:**
+1. Inspect pagination control for "Next" button or page number beyond current
+2. If "Next" button exists, attempt to click it
+3. Verify behavior (disabled, error, or no navigation)
+
+**Validations:**
+- "Next" button is disabled or not present on last page, OR
+- Clicking "Next" shows error message, OR
+- Page remains on last page after click attempt
+- No 404 or unexpected error occurs
+
+**Failure Conditions:**
+- "Next" button is enabled and clickable on last page
+- Clicking "Next" navigates to empty or error page
+- Unexpected behavior or crash
+
+**On Failure:**
+- Capture pagination control state
+- Capture result of "Next" click attempt
+- Note any error messages
+
+---
+
+---
+
+## EXECUTION NOTES
+
+- **Test Execution Order:** Execute scenarios in sequence (S1 → S2 → S3 → S4 → S5) to maintain logical flow and data dependencies.
+- **Critical Stops:** Execution halts immediately on critical failures (login redirect, page not found, add-to-cart failure, product not in cart).
+- **Evidence:** Capture screenshots at every major checkpoint and on every failure. Include visible text (toast, error, validation messages).
+- **Browser Automation:** Use deterministic selectors based on visible UI labels, button text, and field names. Avoid relying on dynamic IDs or class names.
+- **Timing:** Allow 2–3 seconds for page loads and AJAX actions; adjust based on observed performance.
+
+---
+
+**END OF TEST PLAN**

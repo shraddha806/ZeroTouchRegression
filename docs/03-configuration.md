@@ -54,7 +54,7 @@ directory.
 | `ZTR_STEP_TIMEOUT_S` | int | `180` | no | Time limit per step; also the failure analyzer's LLM timeout. |
 | `ZTR_TEST_CASE_TIMEOUT_S` | int | `1200` | no | Time limit per test case (AI execution). |
 | `ZTR_CONTINUE_ON_FAILURE` | bool | `false` | no | false: stop a test case at its first failed step. |
-| `ZTR_AI_MAX_ATTEMPTS` | int 1..10 | `5` | no | Browser Use retries a failed AI execution this many times. A case that still fails stays failed. |
+| `ZTR_AI_MAX_ATTEMPTS` | int 1..10 | `1` | no | AI executions per test case. With `1`, a failed case is not repeated and the run moves on to the next case. |
 | `ZTR_AUTO_RECOVERY` | bool | `true` | no | Recovery in the complete workflow (`run`). `run-scripts` only recovers with `--recover`. |
 | `ZTR_MAX_RECOVERY_ATTEMPTS` | int 1..10 | `5` | no | Browser Use and script regeneration continue until the script passes, an application defect is confirmed, or this many attempts are used. |
 | `ZTR_DOM_SNAPSHOTS` | bool | `true` | no | Per-step DOM snapshot files in `dom/` (`locators.json` is always written). |

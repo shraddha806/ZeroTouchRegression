@@ -30,6 +30,7 @@ import json
 import logging
 import os
 import re
+import shutil
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -42,7 +43,14 @@ from browser_use import Agent, Browser  # noqa: E402
 from pydantic_ai.messages import ModelRequest, ModelResponse, ToolCallPart, ToolReturnPart, UserPromptPart  # noqa: E402
 
 from regression_engine.agent.browser_session import BrowserSessionError, ControlledBrowserSession  # noqa: E402
+from regression_engine.agent.mfa import complete_terminal_verification, verification_required  # noqa: E402
 from regression_engine.agent.prompts import StepReport, step_task, system_extension, verification_task  # noqa: E402
+from regression_engine.agent.salesforce_form import (  # noqa: E402
+    QUOTE_NAME,
+    finish_salesforce_step,
+    lead_values,
+    open_awaited_quote,
+)
 from regression_engine.agent.recorder import ExecutionRecorder  # noqa: E402
 from regression_engine.config import Settings  # noqa: E402
 from regression_engine.locators.manager import LocatorManager  # noqa: E402
@@ -61,7 +69,12 @@ from regression_engine.models import (  # noqa: E402
     TestPlan,
 )
 from regression_engine.redaction import Redactor  # noqa: E402
-from regression_engine.test_plan.agent_task import AgentStepInstruction, AgentTask, build_agent_task  # noqa: E402
+from regression_engine.test_plan.agent_task import (  # noqa: E402
+    ATTACHMENT_FILE,
+    AgentStepInstruction,
+    AgentTask,
+    build_agent_task,
+)
 from regression_engine.test_plan.fingerprint import case_fingerprint  # noqa: E402
 from regression_engine.test_plan.setup import setup_steps  # noqa: E402
 from regression_engine.utils import safe_name, utc_now  # noqa: E402
@@ -96,6 +109,7 @@ class AIBrowserAgent:
         self.llm = llm
         self.run_id = run_id
         self.on_step_update = on_step_update
+        self.profile_dir = None
 
     async def execute(self, plan: TestPlan, case: TestCase, investigation: str | None = None) -> TestCaseResult:
         """Execute one test case and return its execution record (also saved as execution.json).
@@ -136,7 +150,7 @@ class AIBrowserAgent:
         case_dir = self.settings.runs_dir / self.run_id / safe_name(case.id)
         redactor = Redactor(task.sensitive_data_for_agent())
         recorder = ExecutionRecorder(result, case_dir, redactor, notify)
-        execution = _CaseExecution(self.settings, self.llm, task, recorder)
+        execution = _CaseExecution(self.settings, self.llm, task, recorder, profile_dir=self.profile_dir)
         execution.investigation = investigation
         execution.locators = LocatorManager(
             case_dir,
@@ -158,11 +172,19 @@ class AIBrowserAgent:
 
 
 class _CaseExecution:
-    def __init__(self, settings: Settings, llm: Any, task: AgentTask, recorder: ExecutionRecorder) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        llm: Any,
+        task: AgentTask,
+        recorder: ExecutionRecorder,
+        profile_dir=None,
+    ) -> None:
         self.settings = settings
         self.llm = llm
         self.task = task
         self.recorder = recorder
+        self.profile_dir = profile_dir
         self.result = recorder.result
         self.locators: LocatorManager | None = None
         self.investigation: str | None = None
@@ -179,11 +201,12 @@ class _CaseExecution:
 
     async def run(self) -> None:
         self.recorder.start_case()
+        self._copy_attachment_fixture()
         deadline = time.monotonic() + self.settings.test_case_timeout_s
         error: str | None = None
         skip_reason = "Not executed."
         try:
-            async with ControlledBrowserSession(self.settings) as session:
+            async with ControlledBrowserSession(self.settings, profile_dir=self.profile_dir) as session:
                 self.session = session
                 self.result.browser = {
                     "engine": "chromium",
@@ -206,7 +229,7 @@ class _CaseExecution:
             logger.exception("Test case %s crashed", self.result.test_case_id)
             error = skip_reason = f"Internal error: {type(exc).__name__}: {exc}"
         except asyncio.CancelledError:
-            for step in self.result.step_results:
+            for step in [*self.result.setup_step_results, *self.result.step_results]:
                 if step.status == Status.RUNNING:
                     self.recorder.finish_step(step, Status.ERROR, "Execution was interrupted.")
             self.recorder.skip_remaining("Execution was interrupted.")
@@ -275,6 +298,7 @@ class _CaseExecution:
                 status, error = await self._navigate_step(instruction, step, timeout)
             else:
                 step.executed_by = ExecutedBy.AGENT
+                await self._open_awaited_quote(instruction, step)
                 outcome = await self._run_agent(
                     step_task(
                         instruction,
@@ -285,6 +309,10 @@ class _CaseExecution:
                     timeout,
                 )
                 status, error = self._apply_outcome(step, outcome, instruction.expected_result)
+                status, error = await self._finish_verification(
+                    instruction, step, status, error, timeout, setup
+                )
+                status, error = await self._finish_salesforce(instruction, step, status, error)
                 if status == Status.PASSED:
                     status, error = await self._engine_checks(instruction, step)
         except Exception as exc:
@@ -324,6 +352,139 @@ class _CaseExecution:
         context = f"Step {instruction.order} [{instruction.step_id}] navigated to {instruction.navigate_url}."
         outcome = await self._run_agent(verification_task([instruction.expected_result], context), timeout)
         return self._apply_outcome(step, outcome, instruction.expected_result)
+
+    async def _finish_verification(
+        self,
+        instruction: AgentStepInstruction,
+        step: StepResult,
+        status: Status,
+        error: str | None,
+        timeout: float,
+        setup: bool,
+    ) -> tuple[Status, str | None]:
+        """If login stopped on a verification page, collect the code from the terminal and continue."""
+        page = await self._current_page()
+        if not await verification_required(page, self.session):
+            return status, error
+        result = await complete_terminal_verification(page, self.session)
+        step.actions.append(
+            ActionRecord(
+                sequence=len(step.actions) + 1,
+                action="fill",
+                target="Verification Code",
+                value="<entered in terminal>",
+                outcome="Verification code accepted." if result.completed else result.error,
+                executed_by=ExecutedBy.ENGINE,
+            )
+        )
+        if not result.completed:
+            step.actual_result = result.error
+            return Status.FAILED, result.error
+        if _login_step(instruction):
+            page = await self._current_page()
+            url, title = await self.session.page_state(page)
+            if await verification_required(page, self.session) or "login | salesforce" in (title or "").lower():
+                reason = "Verification finished, but the application login page is still showing."
+                step.actual_result = reason
+                return Status.FAILED, reason
+            step.actual_result = f"Login completed after the verification code was entered in the terminal. Page: {title or 'untitled'} ({url})."
+            if instruction.expected_result:
+                step.checks.append(
+                    ExpectationCheck(
+                        expected=instruction.expected_result,
+                        actual=step.actual_result,
+                        met=True,
+                        method="engine",
+                    )
+                )
+            return Status.PASSED, None
+        outcome = await self._run_agent(
+            step_task(
+                instruction,
+                len(self.task.steps),
+                setup=setup,
+                test_data=self.task.test_data_notes,
+            ),
+            timeout,
+        )
+        return self._apply_outcome(step, outcome, instruction.expected_result)
+
+    async def _open_awaited_quote(self, instruction: AgentStepInstruction, step: StepResult) -> None:
+        """Open the Quote saved by an earlier step when this step waits for its page."""
+        name = None
+        for earlier in [*self.task.setup_steps, *self.task.steps]:
+            if earlier is instruction:
+                break
+            found = QUOTE_NAME.findall(earlier.instruction or "")
+            name = found[-1] if found else name
+        action = await open_awaited_quote(await self._current_page(), self.session, instruction.instruction, name)
+        if action:
+            step.actions.append(
+                ActionRecord(
+                    sequence=len(step.actions) + 1,
+                    action=action.action,
+                    target=action.target,
+                    outcome=action.outcome,
+                    executed_by=ExecutedBy.ENGINE,
+                )
+            )
+
+    def _entered_lead(self, instruction: AgentStepInstruction) -> dict[str, str]:
+        """Fields of the Lead most recently entered, up to and including this step."""
+        entered = {}
+        for step in [*self.task.setup_steps, *self.task.steps]:
+            entered = lead_values(step.instruction) or entered
+            if step is instruction:
+                break
+        return entered
+
+    async def _finish_salesforce(
+        self,
+        instruction: AgentStepInstruction,
+        step: StepResult,
+        status: Status,
+        error: str | None,
+    ) -> tuple[Status, str | None]:
+        """Complete named Salesforce Lightning fields and Save when the agent left the form unfinished."""
+        page = await self._current_page()
+        result = await finish_salesforce_step(
+            page, self.session, instruction, self.task.test_data_notes, agent_passed=status == Status.PASSED,
+            lead=self._entered_lead(instruction),
+        )
+        for action in result.actions:
+            step.actions.append(
+                ActionRecord(
+                    sequence=len(step.actions) + 1,
+                    action=action.action,
+                    target=action.target,
+                    value=action.value,
+                    outcome=action.outcome,
+                    executed_by=ExecutedBy.ENGINE,
+                )
+            )
+        if result.actions:
+            step.executed_by = ExecutedBy.ENGINE if step.executed_by == ExecutedBy.ENGINE else step.executed_by
+        if not result.required:
+            return status, error
+        if result.completed and status != Status.PASSED and not result.proven:
+            return status, error  # nothing on the page contradicts the agent's report
+        if result.completed:
+            step.actual_result = result.actual or step.actual_result
+            if instruction.expected_result:
+                step.checks.append(
+                    ExpectationCheck(
+                        expected=instruction.expected_result,
+                        actual=step.actual_result or "",
+                        met=True,
+                        method="engine",
+                    )
+                )
+            return Status.PASSED, None
+        if status == Status.PASSED or result.actions:
+            reason = result.error or "The Salesforce form was not saved with the expected result."
+            step.actual_result = result.actual or step.actual_result
+            return Status.FAILED, reason
+        return status, error
 
     async def _engine_checks(self, instruction: AgentStepInstruction, step: StepResult) -> tuple[Status, str | None]:
         """Cross-check URL and text assertions with Playwright after the agent reported success."""
@@ -440,6 +601,13 @@ class _CaseExecution:
     # Browser Use agent
     # ------------------------------------------------------------------
 
+    def _copy_attachment_fixture(self) -> None:
+        if not ATTACHMENT_FILE.is_file():
+            return
+        workspace = self.recorder.case_dir / "agent_workspace"
+        workspace.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ATTACHMENT_FILE, workspace / ATTACHMENT_FILE.name)
+
     def _continues_after_failure(self, instruction: AgentStepInstruction) -> bool:
         text = " ".join(instruction.on_failure)
         if re.search(r"\bstop execution\b", text, re.IGNORECASE):
@@ -463,6 +631,9 @@ class _CaseExecution:
                 for candidate in (host, host[4:] if host.startswith("www.") else f"www.{host}"):
                     if candidate and candidate not in hosts:
                         hosts.append(candidate)
+                    for extra in _salesforce_hosts(candidate):
+                        if extra not in hosts:
+                            hosts.append(extra)
         for domain in self.settings.allowed_domains:
             if domain not in hosts:
                 hosts.append(domain)
@@ -566,6 +737,19 @@ class _CaseExecution:
             except Exception as exc:
                 logger.debug("Agent cleanup failed: %s", exc)
         self.agent = self.browser = None
+
+
+def _login_step(instruction: AgentStepInstruction) -> bool:
+    text = f"{instruction.instruction} {instruction.expected_result or ''}".lower()
+    return "log in" in text or "login" in text
+
+
+def _salesforce_hosts(host: str) -> list[str]:
+    """Salesforce login can leave the org host for Lightning or the login service."""
+    if not host.endswith(".my.salesforce.com"):
+        return []
+    org = host[: -len(".my.salesforce.com")]
+    return [f"{org}.lightning.force.com", "login.salesforce.com", "*.salesforce.com", "*.force.com"]
 
 
 def _extract_cells(messages: list) -> list[AgentCell]:

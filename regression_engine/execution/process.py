@@ -11,6 +11,7 @@ import os
 import signal
 import subprocess
 import sys
+import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -49,13 +50,43 @@ def pytest_command(script: Path, ini: Path, junit: Path) -> list[str]:
     ]
 
 
+def terminal_is_interactive() -> bool:
+    """True when an operator can type a verification code in this process."""
+    for stream in (sys.stdin, sys.stdout):
+        try:
+            if stream is not None and stream.isatty():
+                return True
+        except Exception:
+            continue
+    return False
+
+
+def child_stdin():
+    """Keep the operator terminal attached so a generated script can wait for a code."""
+    try:
+        if sys.stdin is not None and sys.stdin.isatty():
+            return None
+    except Exception:
+        pass
+    return subprocess.DEVNULL
+
+
 def run_isolated(command: list[str], env: dict[str, str], cwd: Path, log_file: Path, timeout_s: int) -> ProcessOutcome:
     flags = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {"start_new_session": True}
     started = time.monotonic()
     timed_out = False
+    interactive = terminal_is_interactive()
+    child_env = {**env, "PYTHONUNBUFFERED": "1"}
+    if interactive:
+        child_env["ZTR_INTERACTIVE"] = "1"
+    echo = interactive
     with open(log_file, "w", encoding="utf-8") as log:
-        process = subprocess.Popen(command, cwd=cwd, env=env, stdout=log, stderr=subprocess.STDOUT,
-                                   stdin=subprocess.DEVNULL, **flags)
+        process = subprocess.Popen(
+            command, cwd=cwd, env=child_env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            stdin=child_stdin(), text=True, encoding="utf-8", errors="replace", bufsize=1, **flags,
+        )
+        pump = threading.Thread(target=_copy_output, args=(process, log, echo), daemon=True)
+        pump.start()
         try:
             exit_code = process.wait(timeout=timeout_s)
         except subprocess.TimeoutExpired:
@@ -64,7 +95,23 @@ def run_isolated(command: list[str], env: dict[str, str], cwd: Path, log_file: P
         except BaseException:
             _kill_tree(process)
             raise
+        finally:
+            pump.join(timeout=5)
+            if process.stdout is not None:
+                process.stdout.close()
     return ProcessOutcome(command, exit_code, timed_out, int((time.monotonic() - started) * 1000))
+
+
+def _copy_output(process: subprocess.Popen, log, echo: bool) -> None:
+    stream = process.stdout
+    if stream is None:
+        return
+    for chunk in iter(stream.readline, ""):
+        log.write(chunk)
+        log.flush()
+        if echo:
+            sys.stdout.write(chunk)
+            sys.stdout.flush()
 
 
 def _kill_tree(process: subprocess.Popen) -> None:

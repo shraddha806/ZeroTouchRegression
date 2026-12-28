@@ -124,6 +124,10 @@ class TestPlan(BaseModel):
     preconditions: list[str] = Field(default_factory=list)
     test_data: dict[str, TestDataValue] = Field(default_factory=dict)
     test_cases: list[TestCase] = Field(default_factory=list)
+    suite_cases: list[TestCase] = Field(
+        default_factory=list,
+        description="Every case from the plan file. Kept when --case filters test_cases, so setup and fingerprints stay stable.",
+    )
     source_path: str | None = None
     load_issues: list[ValidationIssue] = Field(default_factory=list)
 
@@ -165,7 +169,8 @@ class TestPlan(BaseModel):
         if tags:
             wanted_tags = {t.casefold() for t in tags}
             cases = [c for c in cases if wanted_tags & {t.casefold() for t in c.tags}]
-        return self.model_copy(update={"test_cases": cases})
+        # Setup and fingerprints need the cases that were filtered out.
+        return self.model_copy(update={"test_cases": cases, "suite_cases": self.suite_cases or list(self.test_cases)})
 
 
 # ---------------------------------------------------------------------------
@@ -464,7 +469,7 @@ class TestCaseResult(BaseModel):
 # Generated Playwright scripts
 # ---------------------------------------------------------------------------
 
-GENERATOR_VERSION = "1.5"
+GENERATOR_VERSION = "1.22"
 
 
 class GenerationStatus(str, Enum):

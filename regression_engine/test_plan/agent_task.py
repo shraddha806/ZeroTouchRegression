@@ -7,6 +7,9 @@ rendered as `<secret:key>` and their real values are carried separately in
 LLM only ever sees the secret's name and types it with `type_secret('key')`.
 """
 
+import re
+from datetime import datetime
+from pathlib import Path
 from urllib.parse import urljoin
 
 from pydantic import BaseModel, Field, SecretStr
@@ -14,6 +17,11 @@ from pydantic import BaseModel, Field, SecretStr
 from regression_engine.models import ActionType, TestCase, TestDataValue, TestPlan
 from regression_engine.test_plan.setup import setup_cases, setup_steps
 from regression_engine.test_plan.test_data import PLACEHOLDER
+
+LOGIN_USER_KEYS = {"username", "user name", "email", "email address"}
+LOGIN_PASSWORD_KEYS = {"password", "passwd"}
+TIMESTAMP = re.compile(r"\{timestamp\}", re.IGNORECASE)
+ATTACHMENT_FILE = Path(__file__).resolve().parents[2] / "test_plans" / "fixtures" / "test_proposal.pdf"
 
 
 class AgentStepInstruction(BaseModel):
@@ -175,7 +183,26 @@ def build_agent_task(plan: TestPlan, case: TestCase) -> AgentTask:
     for other in setup_cases(plan, case):
         data = {**data, **plan.effective_test_data(other)}
     data = {**data, **plan.effective_test_data(case)}
+    login_notes, login_secrets = _login_credentials(data)
+    notes = [_render(note, data) or note for note in _notes(case)]
+    for note in login_notes:
+        if note not in notes:
+            notes.append(note)
+    attachment_note = _attachment_note(steps, setup)
+    if attachment_note and attachment_note not in notes:
+        notes.append(attachment_note)
 
+    secrets = {
+        key: entry.value
+        for key, entry in data.items()
+        if key in referenced and entry.sensitive and entry.value is not None
+    }
+    secrets.update(login_secrets)
+    stamp = datetime.now().strftime("%Y%m%d%H%M%S")
+    steps = [_stamp_step(step, stamp) for step in steps]
+    setup = [_stamp_step(step, stamp) for step in setup]
+    notes = [_stamp(note, stamp) for note in notes]
+    expected = [_stamp(_render(r, data), stamp) for r in case.expected_results]
     return AgentTask(
         plan_id=plan.plan_id,
         suite_name=plan.suite.name,
@@ -183,13 +210,53 @@ def build_agent_task(plan: TestPlan, case: TestCase) -> AgentTask:
         test_case_name=case.name or case.id,
         start_url=base_url,
         preconditions=[*plan.preconditions, *case.preconditions],
-        test_data_notes=[_render(note, data) or note for note in _notes(case)],
-        expected_results=[_render(r, data) for r in case.expected_results],
+        test_data_notes=notes,
+        expected_results=expected,
         steps=steps,
         setup_steps=setup,
-        sensitive_data={
-            key: entry.value
-            for key, entry in data.items()
-            if key in referenced and entry.sensitive and entry.value is not None
-        },
+        sensitive_data=secrets,
     )
+
+
+def _attachment_note(steps: list[AgentStepInstruction], setup: list[AgentStepInstruction]) -> str | None:
+    blob = "\n".join(
+        part
+        for step in [*setup, *steps]
+        for part in (step.instruction, step.expected_result or "")
+    )
+    if "test_proposal.pdf" not in blob or not ATTACHMENT_FILE.is_file():
+        return None
+    return f"Attachment file path: {ATTACHMENT_FILE}"
+
+
+def _stamp(text: str | None, stamp: str) -> str | None:
+    if text is None:
+        return None
+    return TIMESTAMP.sub(stamp, text)
+
+
+def _stamp_step(step: AgentStepInstruction, stamp: str) -> AgentStepInstruction:
+    return step.model_copy(update={
+        "instruction": _stamp(step.instruction, stamp),
+        "target": _stamp(step.target, stamp),
+        "value": _stamp(step.value, stamp),
+        "expected_result": _stamp(step.expected_result, stamp),
+        "failure_conditions": [_stamp(item, stamp) or item for item in step.failure_conditions],
+        "on_failure": [_stamp(item, stamp) or item for item in step.on_failure],
+    })
+
+
+def _login_credentials(data: dict[str, TestDataValue]) -> tuple[list[str], dict[str, SecretStr]]:
+    """Expose plan login values to every case. The password stays a named secret."""
+    notes: list[str] = []
+    secrets: dict[str, SecretStr] = {}
+    for key, entry in data.items():
+        if entry.value is None:
+            continue
+        folded = key.casefold()
+        if folded in LOGIN_USER_KEYS:
+            notes.append(f"Login {key}: {entry.reveal()}")
+        elif folded in LOGIN_PASSWORD_KEYS:
+            notes.append(f"Login {key}: <secret:{key}>")
+            secrets[key] = entry.value
+    return notes, secrets

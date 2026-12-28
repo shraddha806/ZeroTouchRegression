@@ -338,7 +338,7 @@ __all__ = ["RecoveryEngine", "investigation_brief"]
 
 ## `regression_engine/recovery/ai_recovery.py`
 
-478 lines.
+503 lines.
 
 ````python
 """AI recovery (self-healing) of failed generated Playwright scripts.
@@ -459,6 +459,8 @@ class RecoveryEngine:
         self.analyzer = analyzer or FailureAnalyzer(llm, settings.step_timeout_s)
         self.agent_factory = agent_factory or (lambda run_id: AIBrowserAgent(settings, llm, run_id))
         self.generator = PlaywrightScriptGenerator(settings)
+        self.script_llm = None
+        self.script_llm_name = ""
         self.registry = ScriptRegistry(settings.scripts_dir)
 
     @property
@@ -499,8 +501,9 @@ class RecoveryEngine:
         case_dir.mkdir(parents=True, exist_ok=True)
         redactor = self._redactor(plan, case)
         original = self._preserve(failure, case, case_dir / "original_failure", redactor)
-        self.say(f"recovering {case.id}: {failure.status.value} at {original.step_id or '?'} "
-                 f"(up to {self.max_attempts} attempt(s), {self.llm_name})")
+        self.say(f"script broke for {case.id}: {failure.status.value} at {original.step_id or '?'}. "
+                 f"Error context captured. Regenerating from that context and the recorded metadata "
+                 f"(up to {self.max_attempts} attempt(s), {self.llm_name}), then re-executing the updated script.")
 
         attempts: list[RecoveryAttempt] = []
         current, outcome = failure, None
@@ -590,6 +593,8 @@ class RecoveryEngine:
                 f"The AI agent could not complete step {step_id} either ({investigation.error or investigation.focus_step_actual_result}); "
                 "the cause could not be confirmed. The script was not changed."
             )
+            if number < self.max_attempts:
+                return done(None, failure)
             return done(_Outcome(RecoveryStatus.NEEDS_REVIEW, attempt.decision))
 
         # The agent passed: the application meets the expected results; the failure is in the automation.
@@ -599,7 +604,7 @@ class RecoveryEngine:
         link = RecoveryLink(recovery_id=self.recovery_id, replaces_version=failure.script_version or 0,
                             failed_run_id=failure.run_id, failed_step_id=attempt.failure_step_id,
                             classification=suspected)
-        generation = self.generator.generate(plan, case, Path(execution.artifacts_dir), execution, recovery=link)
+        generation = await self._generate(plan, case, Path(execution.artifacts_dir), execution, link)
         attempt.correction = self._correction(generation, plan, case, previous, execution, directory)
         attempt.classification = self._automation_cause(analysis, attempt.correction, attempt.failure_step_id)
         runner = ScriptRunner(self.settings, f"{self.recovery_id}-a{number}", app_url=self.app_url, environ=self.environ)
@@ -630,10 +635,14 @@ class RecoveryEngine:
                     f"({rerun.reason}); the difference is not in the script (check test data, environment and "
                     "browser state)."
                 )
+            if rerun.status != ScriptRunStatus.PASSED and number < self.max_attempts:
+                return done(None, rerun)
             return done(_Outcome(RecoveryStatus.NEEDS_REVIEW, attempt.decision, rerun))
 
         if generation.status != GenerationStatus.GENERATED:
             attempt.decision = f"No corrected script could be generated from the agent's execution: {generation.reason}"
+            if number < self.max_attempts:
+                return done(None, failure)
             return done(_Outcome(RecoveryStatus.NEEDS_REVIEW, attempt.decision))
 
         manifest = self.registry.existing(plan.plan_id, case.id)
@@ -642,6 +651,8 @@ class RecoveryEngine:
         if weakened:
             self.registry.withdraw(manifest, new_version, f"recovery {self.recovery_id}: {weakened}")
             attempt.decision = f"The corrected script v{new_version.version} was withdrawn: {weakened}"
+            if number < self.max_attempts:
+                return done(None, failure)
             return done(_Outcome(RecoveryStatus.NEEDS_REVIEW, attempt.decision))
 
         self.say(f"attempt {number}: re-executing corrected script v{new_version.version}")
@@ -662,17 +673,31 @@ class RecoveryEngine:
             attempt.decision = (f"The corrected script v{new_version.version} passed, but these expected results were "
                                 f"not validated: {'; '.join(missing)}. It is kept for review.")
             return done(_Outcome(RecoveryStatus.NEEDS_REVIEW, attempt.decision, rerun, validated))
-        if not new_version.is_approved(self.settings.script_auto_approve):
-            attempt.decision = (f"The corrected script v{new_version.version} passed and validated every expected "
-                                f"result; approve it to use it (python main.py approve --case {case.id}).")
-            return done(_Outcome(RecoveryStatus.NEEDS_REVIEW, attempt.decision, rerun, validated))
         attempt.decision = (f"Corrected script v{new_version.version} passed and validated all {len(validated)} "
                             "original expected result(s).")
+        if not new_version.is_approved(self.settings.script_auto_approve):
+            attempt.decision += (
+                f" Review flags remain; approve it before a later run-scripts "
+                f"(python main.py approve --case {case.id})."
+            )
         return done(_Outcome(RecoveryStatus.RECOVERED, attempt.decision, rerun, validated))
 
     # ------------------------------------------------------------------
     # Investigation
     # ------------------------------------------------------------------
+
+    async def _generate(self, plan: TestPlan, case: TestCase, case_dir: Path, execution: TestCaseResult, link: RecoveryLink):
+        from regression_engine.codegen.generate import generate_script, uses_script_model
+
+        if uses_script_model(self.settings) and self.script_llm is None:
+            from regression_engine.agent.llm_provider import create_script_llm, describe_script_llm
+
+            self.script_llm = create_script_llm(self.settings)
+            self.script_llm_name = describe_script_llm(self.settings)
+        return await generate_script(
+            self.settings, plan, case, case_dir, execution, recovery=link,
+            llm=self.script_llm, llm_name=self.script_llm_name,
+        )
 
     async def _investigate(self, number: int, plan: TestPlan, case: TestCase,
                            evidence: FailureEvidence) -> tuple[AgentInvestigation, TestCaseResult | None]:
