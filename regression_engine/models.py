@@ -469,7 +469,7 @@ class TestCaseResult(BaseModel):
 # Generated Playwright scripts
 # ---------------------------------------------------------------------------
 
-GENERATOR_VERSION = "1.22"
+GENERATOR_VERSION = "1.23"
 
 
 class GenerationStatus(str, Enum):

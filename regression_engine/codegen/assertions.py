@@ -112,6 +112,12 @@ def element_name(d: ElementDescriptor) -> str | None:
     return d.text if d.role in LIVE_ROLES else None
 
 
+def path_tab_option(d: ElementDescriptor) -> bool:
+    """Salesforce Sales Path tabs are exposed as options named New, Qualification, and so on."""
+    classes = set(d.classes or [])
+    return d.role == "option" and bool(classes & {"tabHeader", "slds-path__link"})
+
+
 def snapshot_locator(d: ElementDescriptor, snapshot: DomSnapshot | None) -> str | None:
     """A locator for a snapshot element that was unique among the visible elements."""
     elements = snapshot.interactive_elements if snapshot else [d]
@@ -326,6 +332,8 @@ class AssertionPlanner:
                 candidates.append((name, d, after))
         candidates.sort(key=lambda c: (-len(c[0]), ROLE_PRIORITY.index(c[1].role) if c[1].role in ROLE_PRIORITY else 99))
         for name, d, snapshot in candidates:
+            if path_tab_option(d):
+                continue
             if d.role == "option" and "option" not in p.text and f'"{name}"' not in p.expected and f"'{name}'" not in p.expected:
                 continue
             if re.search(r"\b(no|not|without)\b.*\berror\b", p.text) and name.casefold() in {"username", "password"}:

@@ -94,6 +94,7 @@ class StepNeeds:
     add_products: bool = False
     price_book: bool = False
     open_stage_edit: bool = False
+    quote_detail: bool = False
 
     @property
     def required(self) -> bool:
@@ -148,6 +149,7 @@ def parse_step(instruction: str, expected: str | None = None) -> StepNeeds:
     needs.add_products = bool(ADD_PRODUCTS_ACTION.search(text))
     needs.price_book = "price book" in instruction_l
     needs.open_stage_edit = "edit stage" in lowered or (needs.stage is not None and needs.save)
+    needs.quote_detail = needs.save and "detail page loads" in expected_text.lower() and "quote" in lowered
     return needs
 
 
@@ -236,6 +238,8 @@ async def finish_salesforce_step(
             await _complete_opportunity_form(page, session, needs, result)
             await _complete_lead_dropdowns(page, session, needs, result)
             await _save_if_open(page, session, needs, result)
+        if needs.quote_detail:
+            await _open_quote_detail(page, session, needs, result)
 
     upload_error = result.error
     result.completed, result.actual, result.error = await _observe(page, session, needs)
@@ -248,6 +252,30 @@ async def finish_salesforce_step(
     elif result.required and result.completed:
         result.acted = True
     return result
+
+
+async def _open_quote_detail(page: Page, session, needs: StepNeeds, result: FormFinishResult) -> None:
+    """Saving a Quote from the Opportunity returns to the Opportunity, so open the saved Quote."""
+    deadline = time.monotonic() + QUOTE_LINK_WAIT_S
+    while await _on_opportunity_page(page):
+        found = await _quote_record_link(page, needs.quote_name)
+        if found is not None:
+            link, label = found
+            try:
+                await link.click()
+                await page.wait_for_url(QUOTE_URL)
+                await session.settle(page)
+                result.actions.append(FormAction(
+                    "click",
+                    f"{label} link in the Opportunity Quotes related list",
+                    outcome="Opened the Quote record.",
+                ))
+            except PlaywrightError:
+                return
+            return
+        if time.monotonic() >= deadline:
+            return
+        await page.wait_for_timeout(250)
 
 
 async def open_awaited_quote(page: Page | None, session, instruction: str, quote_name: str | None) -> FormAction | None:
@@ -709,6 +737,14 @@ async def _observe(page: Page, session, needs: StepNeeds) -> tuple[bool, str | N
             return False, actual + " Save is still blocked by a required field.", "Salesforce still shows a save error."
         if await _form_save_visible(page):
             return False, actual + " The edit form is still open.", "The form was not saved."
+        if needs.quote_detail:
+            if not QUOTE_URL.search(url or ""):
+                return False, actual + " The Quote detail page did not load.", "The Quote detail page did not load."
+            if needs.quote_name and needs.quote_name not in f"{title or ''} {text}":
+                return False, actual, f"The Quote detail page does not show {needs.quote_name}."
+            if "opportunity" not in lowered:
+                return False, actual, "The Quote detail page does not show the Opportunity."
+            return True, actual + " The Quote detail page shows the quote name and Opportunity.", None
         return True, actual + " The form was saved.", None
     if needs.quantity and not needs.save and not await _quantity_shown(page, session, needs.quantity):
         return False, actual, f"Quantity {needs.quantity} was not observed."

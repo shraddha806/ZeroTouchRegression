@@ -363,6 +363,15 @@ class StepBuilder:
             if is_prompt_in_history(clause) and prompt_value:
                 expected_assertions.append(self._prompt_history_assertion(clause, prompt_value))
         expected_assertions += self._emptied_quote_assertions(se, scriptable)
+        expected_assertions += self._convert_choice_assertions(se, scriptable)
+        if self._saved_quote_name(se):
+            expected_assertions.append(Assertion(
+                "expect(page, 'Quote is created and detail page loads').to_have_url("
+                "path_pattern('/lightning/r/Quote/[^/]+/view'))",
+                AssertionSource.EXPECTED_RESULT,
+                expected="Quote is created and detail page loads",
+                target="page",
+            ))
         # Deduplicate assertion codes while preserving order
         seen_codes: set[str] = set()
         unique_assertions: list[Assertion] = []
@@ -386,6 +395,9 @@ class StepBuilder:
             code.lines.append(f"page.goto(t.url({self.refs.expr(step.value)}))")
         else:
             self._actions(se, interactions, dialogs, covered_targets)
+            quote_name = self._saved_quote_name(se)
+            if quote_name:
+                code.lines.append(f"open_saved_quote(page, {quote_name})")
             code.lines.append("complete_verification(page)")
             asks_refresh = re.search(r"\b(refresh|f5)\b", f"{step.description}\n{step.expected_result or ''}", re.IGNORECASE)
             if asks_refresh or any(self._reported_reload(se, i) for i in se.record.interactions):
@@ -720,6 +732,10 @@ class StepBuilder:
             if item.action == "click" and self._opens_converted_opportunity(se, element):
                 var = self._var(item.element_ref)
                 ops, state = ["page = open_converted_opportunity(t)"], None
+            elif item.action == "click" and self._duplicate_record_link(element):
+                var = self._var(item.element_ref)
+                name = element.descriptor.accessible_name or element.descriptor.text or ""
+                ops, state = [f"click_named_record_link(page, {py(name)})"], None
             elif item.action == "click" and self._opens_quote_record(element):
                 var = self._var(item.element_ref)
                 ops, state = [f"click_quote_record(page, {self._quote_record_name(element)})"], None
@@ -923,6 +939,8 @@ class StepBuilder:
         before = (se.record.url_before or "").split("?", 1)[0]
         after = (se.record.url_after or "").split("?", 1)[0]
         form_closed = "save" in blob and bool(before and after and before != after)
+        quote_detail = self._saved_quote_name(se) is not None
+        navigated = bool(before and after and before != after)
         # Salesforce toast help text mentions "toast notification", but the page
         # does not show the word Toast. Check the saved record instead.
         if re.search(r"""to_contain_text\(['"]Toast['"]""", assertion.code):
@@ -932,6 +950,24 @@ class StepBuilder:
                 return self._saved_text_assertion(assertion, "'GenWatt'", 'page.get_by_role("main")')
             word = "updated" if "updated" in blob else "created"
             return self._saved_text_assertion(assertion, py(word))
+        if quote_detail and (
+            ".not_to_be_empty()" in assertion.code
+            or "input[@name='Name']" in assertion.code
+            or (assertion.target in self._vars.values() and ".to_be_visible()" in assertion.code and "Name" in (assertion.target or ""))
+        ):
+            quote_name = self._saved_quote_name(se)
+            return self._saved_text_assertion(assertion, quote_name, 'page.get_by_role("main")')
+        opportunity_link_step = "opportunity link" in blob and "quote" in blob
+        if opportunity_link_step and navigated and assertion.target in self._vars.values() and (
+            ".to_be_visible()" in assertion.code or ".to_be_enabled()" in assertion.code
+        ):
+            return Assertion(
+                f"expect(page.get_by_role(\"main\"), {py(assertion.expected or expected)}).to_contain_text('Opportunity', "
+                f"ignore_case=True, timeout=max(TIMEOUT_MS, 60_000))",
+                assertion.source,
+                assertion.expected,
+                "page",
+            )
         if form_closed and assertion.target in self._vars.values() and (
             ".to_be_visible()" in assertion.code or ".not_to_be_empty()" in assertion.code
         ):
@@ -984,6 +1020,53 @@ class StepBuilder:
     @staticmethod
     def _is_plan_attachment(se: StepEvidence) -> bool:
         return "test_proposal.pdf" in f"{se.plan_step.description}\n{se.plan_step.expected_result or ''}"
+
+    def _duplicate_record_link(self, element: CapturedElement) -> bool:
+        """A record name shown twice on the same page cannot be clicked with a strict locator."""
+        href = (element.descriptor.href or "").lower()
+        recommended = element.recommended
+        if element.descriptor.role != "link" or not href or href.startswith("javascript:"):
+            return False
+        if recommended is not None and recommended.unique:
+            return False
+        return "/lightning/r/" in href or bool(re.search(r"/lightning/r/[0-9a-z]{15,18}(?:/|$)", href))
+
+    def _saved_quote_name(self, se: StepEvidence) -> str | None:
+        """Quote creation returns to the Opportunity; the detail page has to be opened."""
+        text = f"{se.plan_step.description or ''}\n{se.plan_step.expected_result or ''}"
+        if "detail page" not in text.lower() or "save" not in text.lower():
+            return None
+        found = re.search(r"((?:Empty)?Quote_\{timestamp\})", text)
+        if not found:
+            return None
+        return f"value({py(found.group(1))})"
+
+    def _convert_choice_assertions(self, se: StepEvidence, clauses: list[str]) -> list[Assertion]:
+        """The Convert dialog offers Create New or Choose Existing, not a list option named New."""
+        snapshot = se.snapshot
+        if snapshot is None:
+            return []
+        names = {
+            (element.accessible_name or "").strip()
+            for element in snapshot.interactive_elements
+            if element.role == "radio"
+        }
+        if not {"Create New Account", "Choose Existing Account"} <= names:
+            return []
+        assertions = []
+        for clause in clauses:
+            if "create new or select existing" not in clause.lower():
+                continue
+            message = py(clause)
+            assertions.append(Assertion(
+                f"expect(page.get_by_role('radio', name='Create New Account', exact=True), {message}).to_be_visible()",
+                AssertionSource.EXPECTED_RESULT, expected=clause, target="page",
+            ))
+            assertions.append(Assertion(
+                f"expect(page.get_by_role('radio', name='Choose Existing Account', exact=True), {message}).to_be_visible()",
+                AssertionSource.EXPECTED_RESULT, expected=clause, target="page",
+            ))
+        return assertions
 
     def _opens_quote_record(self, element: CapturedElement) -> bool:
         """The Quote name is also a toast link, so the record href is the unique target."""

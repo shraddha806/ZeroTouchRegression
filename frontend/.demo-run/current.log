@@ -1,0 +1,1863 @@
+
+test_plans\LeadInitiation.txt [LeadInitiation]: VALID (0 error(s), 2 warning(s))
+  [WARNING] open_questions: The plan lists 5 open question(s) for a human; they are not answered by the engine.
+  [WARNING] test_data.Password: Sensitive value is stored in plain text in the plan; set ZTR_TESTDATA_PASSWORD in the environment to supply it instead.
+
+Run 20261230-144019-745d  Playwright scripts via pytest  browser chromium headed
+  [PASSED ] START Open the application (2.3s)
+
+The application is waiting for a verification code.
+Check your phone, then type the code in this terminal and press Enter.
+Verification code: Verification code accepted.
+  [PASSED ] S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (31.4s)
+  [PASSED ] S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (7.7s)
+  [PASSED ] S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (4.8s)
+  [PASSED ] S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (7.1s)
+  [PASSED ] S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (5.5s)
+S1-TC1: PASSED (61.6s)
+.
+1 passed in 62.49s (0:01:02)
+
+=== LeadInitiation / S1-TC1: Create Lead with Required Information ===
+  script v16: output\generated_scripts\LeadInitiation\S1-TC1\test_s1_tc1_v016.py
+  [PASSED ] START Open the application (2.3s)
+  [PASSED ] S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (31.4s)
+  [PASSED ] S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (7.7s)
+  [PASSED ] S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (4.8s)
+  [PASSED ] S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (7.1s)
+  [PASSED ] S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (5.5s)
+  => PASSED in 1m 4.5s (script 1m 1.6s)
+  reproduction: reproduced the passed AI execution of run 20261229-215925-2d4a without the AI agent (script 61.6s; AI execution 224.3s)
+  log: C:\Users\shrad\Downloads\Zero_Touch_Regression\output\script_runs\20261230-144019-745d\LeadInitiation\S1-TC1\execution.log
+  [PASSED ] START Open the application (1.6s)
+  [PASSED ] SETUP-S1-TC1-S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (7.5s)
+  [PASSED ] SETUP-S1-TC1-S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (3.6s)
+  [PASSED ] SETUP-S1-TC1-S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (2.2s)
+  [PASSED ] SETUP-S1-TC1-S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (3.2s)
+  [PASSED ] SETUP-S1-TC1-S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (3.5s)
+  [PASSED ] S1 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert.
+2. Click the Convert button (2.2s)
+  [PASSED ] S2 Review and Confirm Conversion Details
+1. Verify the Opportunity Name field is pre-populated (or enter a name if required)
+2. Verify the Account field is set to create a new account or select an existing one
+3. Verify the Contact field is set to create a new contact
+4. Click the Convert button in the dialog (2.8s)
+  [PASSED ] S3 Verify Opportunity Creation
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity. (4.9s)
+S1-TC2: PASSED (34.0s)
+.
+1 passed in 34.68s
+
+=== LeadInitiation / S1-TC2: Qualify and Convert Lead to Opportunity ===
+  script v15: output\generated_scripts\LeadInitiation\S1-TC2\test_s1_tc2_v015.py
+  [PASSED ] START Open the application (1.6s)
+  [PASSED ] SETUP-S1-TC1-S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (7.5s)
+  [PASSED ] SETUP-S1-TC1-S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (3.6s)
+  [PASSED ] SETUP-S1-TC1-S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (2.2s)
+  [PASSED ] SETUP-S1-TC1-S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (3.2s)
+  [PASSED ] SETUP-S1-TC1-S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (3.5s)
+  [PASSED ] S1 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert.
+2. Click the Convert button (2.2s)
+  [PASSED ] S2 Review and Confirm Conversion Details
+1. Verify the Opportunity Name field is pre-populated (or enter a name if required)
+2. Verify the Account field is set to create a new account or select an existing one
+3. Verify the Contact field is set to create a new contact
+4. Click the Convert button in the dialog (2.8s)
+  [PASSED ] S3 Verify Opportunity Creation
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity. (4.9s)
+  => PASSED in 36.2s (script 34.0s)
+  reproduction: reproduced the passed AI execution of run 20261228-115608-7a82 without the AI agent (script 34.0s; AI execution 257.9s)
+  log: C:\Users\shrad\Downloads\Zero_Touch_Regression\output\script_runs\20261230-144019-745d\LeadInitiation\S1-TC2\execution.log
+  [PASSED ] START Open the application (1.5s)
+  [PASSED ] SETUP-S1-TC1-S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (6.4s)
+  [PASSED ] SETUP-S1-TC1-S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (3.1s)
+  [PASSED ] SETUP-S1-TC1-S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (2.4s)
+  [PASSED ] SETUP-S1-TC1-S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (4.3s)
+  [PASSED ] SETUP-S1-TC1-S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (3.4s)
+  [PASSED ] SETUP-S1-TC2-S1 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert.
+2. Click the Convert button (2.4s)
+  [PASSED ] SETUP-S1-TC2-S2 Review and Confirm Conversion Details
+1. Verify the Opportunity Name field is pre-populated (or enter a name if required)
+2. Verify the Account field is set to create a new account or select an existing one
+3. Verify the Contact field is set to create a new contact
+4. Click the Convert button in the dialog (4.2s)
+  [PASSED ] SETUP-S1-TC2-S3 Verify Opportunity Creation
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity. (5.0s)
+  [PASSED ] S1 Locate Stage Field
+1. On the Opportunity detail page, locate the Stage field (typically in the main record details or in a Stage picklist). If an unrelated Salesforce feedback survey covers the Stage field, close that survey first.
+2. Verify the current stage is visible (2.8s)
+  [PASSED ] S2 Change Stage to Qualification
+1. Click the Stage field or the Edit Stage button. In this org that opens the full Opportunity edit form.
+2. Open the Stage dropdown and select Qualification.
+3. If Type is --None--, select the first available option other than --None--.
+4. Check Budget Confirmed, Discovery Completed, and ROI Analysis Completed if they are unchecked. These are required checkboxes on this Opportunity form. The real checkbox input is hidden in Salesforce Lightning, so click the visible checkbox label or the visible square beside the field name. Do not click the hidden input. Do not take a screenshot to find these checkboxes, and do not guess screen coordinates. Read each checkbox from the accessibility tree, get that checkbox's on-page box, and click the visible square or label. Confirm each checkbox is checked from the page state.
+5. Click the Amount field, select the current value, and type 1000. Salesforce Lightning can still report Amount as 0 in the accessibility tree after the field already shows 1000. A plain `document.querySelectorAll` lookup cannot see this Lightning Amount input because it lives in shadow DOM, so that lookup returning nothing does not mean Amount is empty. If the typing helper reports Amount 1000, treat Amount as filled. Do not spend extra turns trying to re-read Amount with a plain document query.
+6. Click Save immediately after Amount is filled, then wait for the Opportunity detail page to load. Do not leave the edit form unsaved. Do not fail the step only because the accessibility tree still shows Amount 0, or because a plain document query cannot find the Amount input.
+7. If Salesforce shows "We hit a snag" for one of those required fields, fill the named field from this step and click Save again. (9.8s)
+  [PASSED ] S3 Verify Stage Change Persisted
+1. Refresh the Opportunity detail page (F5 or browser refresh)
+2. Verify the Stage field still displays Qualification (13.8s)
+S1-TC3: PASSED (63.9s)
+.
+1 passed in 64.89s (0:01:04)
+
+=== LeadInitiation / S1-TC3: Move Opportunity to Qualification Stage ===
+  script v10: output\generated_scripts\LeadInitiation\S1-TC3\test_s1_tc3_v010.py
+  [PASSED ] START Open the application (1.5s)
+  [PASSED ] SETUP-S1-TC1-S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (6.4s)
+  [PASSED ] SETUP-S1-TC1-S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (3.1s)
+  [PASSED ] SETUP-S1-TC1-S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (2.4s)
+  [PASSED ] SETUP-S1-TC1-S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (4.3s)
+  [PASSED ] SETUP-S1-TC1-S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (3.4s)
+  [PASSED ] SETUP-S1-TC2-S1 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert.
+2. Click the Convert button (2.4s)
+  [PASSED ] SETUP-S1-TC2-S2 Review and Confirm Conversion Details
+1. Verify the Opportunity Name field is pre-populated (or enter a name if required)
+2. Verify the Account field is set to create a new account or select an existing one
+3. Verify the Contact field is set to create a new contact
+4. Click the Convert button in the dialog (4.2s)
+  [PASSED ] SETUP-S1-TC2-S3 Verify Opportunity Creation
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity. (5.0s)
+  [PASSED ] S1 Locate Stage Field
+1. On the Opportunity detail page, locate the Stage field (typically in the main record details or in a Stage picklist). If an unrelated Salesforce feedback survey covers the Stage field, close that survey first.
+2. Verify the current stage is visible (2.8s)
+  [PASSED ] S2 Change Stage to Qualification
+1. Click the Stage field or the Edit Stage button. In this org that opens the full Opportunity edit form.
+2. Open the Stage dropdown and select Qualification.
+3. If Type is --None--, select the first available option other than --None--.
+4. Check Budget Confirmed, Discovery Completed, and ROI Analysis Completed if they are unchecked. These are required checkboxes on this Opportunity form. The real checkbox input is hidden in Salesforce Lightning, so click the visible checkbox label or the visible square beside the field name. Do not click the hidden input. Do not take a screenshot to find these checkboxes, and do not guess screen coordinates. Read each checkbox from the accessibility tree, get that checkbox's on-page box, and click the visible square or label. Confirm each checkbox is checked from the page state.
+5. Click the Amount field, select the current value, and type 1000. Salesforce Lightning can still report Amount as 0 in the accessibility tree after the field already shows 1000. A plain `document.querySelectorAll` lookup cannot see this Lightning Amount input because it lives in shadow DOM, so that lookup returning nothing does not mean Amount is empty. If the typing helper reports Amount 1000, treat Amount as filled. Do not spend extra turns trying to re-read Amount with a plain document query.
+6. Click Save immediately after Amount is filled, then wait for the Opportunity detail page to load. Do not leave the edit form unsaved. Do not fail the step only because the accessibility tree still shows Amount 0, or because a plain document query cannot find the Amount input.
+7. If Salesforce shows "We hit a snag" for one of those required fields, fill the named field from this step and click Save again. (9.8s)
+  [PASSED ] S3 Verify Stage Change Persisted
+1. Refresh the Opportunity detail page (F5 or browser refresh)
+2. Verify the Stage field still displays Qualification (13.8s)
+  => PASSED in 1m 6.4s (script 1m 3.9s)
+  reproduction: reproduced the passed AI execution of run 20261228-115608-7a82 without the AI agent (script 63.9s; AI execution 373.3s)
+  log: C:\Users\shrad\Downloads\Zero_Touch_Regression\output\script_runs\20261230-144019-745d\LeadInitiation\S1-TC3\execution.log
+  [PASSED ] START Open the application (1.6s)
+  [PASSED ] SETUP-S1-TC1-S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (7.4s)
+  [PASSED ] SETUP-S1-TC1-S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (1.8s)
+  [PASSED ] SETUP-S1-TC1-S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (2.3s)
+  [PASSED ] SETUP-S1-TC1-S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (4.3s)
+  [PASSED ] SETUP-S1-TC1-S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (3.8s)
+  [PASSED ] SETUP-S1-TC2-S1 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert.
+2. Click the Convert button (2.2s)
+  [PASSED ] SETUP-S1-TC2-S2 Review and Confirm Conversion Details
+1. Verify the Opportunity Name field is pre-populated (or enter a name if required)
+2. Verify the Account field is set to create a new account or select an existing one
+3. Verify the Contact field is set to create a new contact
+4. Click the Convert button in the dialog (4.5s)
+  [PASSED ] SETUP-S1-TC2-S3 Verify Opportunity Creation
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity. (4.7s)
+  [PASSED ] SETUP-S1-TC3-S1 Locate Stage Field
+1. On the Opportunity detail page, locate the Stage field (typically in the main record details or in a Stage picklist). If an unrelated Salesforce feedback survey covers the Stage field, close that survey first.
+2. Verify the current stage is visible (1.2s)
+  [PASSED ] SETUP-S1-TC3-S2 Change Stage to Qualification
+1. Click the Stage field or the Edit Stage button. In this org that opens the full Opportunity edit form.
+2. Open the Stage dropdown and select Qualification.
+3. If Type is --None--, select the first available option other than --None--.
+4. Check Budget Confirmed, Discovery Completed, and ROI Analysis Completed if they are unchecked. These are required checkboxes on this Opportunity form. The real checkbox input is hidden in Salesforce Lightning, so click the visible checkbox label or the visible square beside the field name. Do not click the hidden input. Do not take a screenshot to find these checkboxes, and do not guess screen coordinates. Read each checkbox from the accessibility tree, get that checkbox's on-page box, and click the visible square or label. Confirm each checkbox is checked from the page state.
+5. Click the Amount field, select the current value, and type 1000. Salesforce Lightning can still report Amount as 0 in the accessibility tree after the field already shows 1000. A plain `document.querySelectorAll` lookup cannot see this Lightning Amount input because it lives in shadow DOM, so that lookup returning nothing does not mean Amount is empty. If the typing helper reports Amount 1000, treat Amount as filled. Do not spend extra turns trying to re-read Amount with a plain document query.
+6. Click Save immediately after Amount is filled, then wait for the Opportunity detail page to load. Do not leave the edit form unsaved. Do not fail the step only because the accessibility tree still shows Amount 0, or because a plain document query cannot find the Amount input.
+7. If Salesforce shows "We hit a snag" for one of those required fields, fill the named field from this step and click Save again. (5.6s)
+  [PASSED ] SETUP-S1-TC3-S3 Verify Stage Change Persisted
+1. Refresh the Opportunity detail page (F5 or browser refresh)
+2. Verify the Stage field still displays Qualification (4.4s)
+  [PASSED ] S1 Initiate Quote Creation
+1. On the Opportunity detail page, locate the Quotes related list. If an unrelated Salesforce feedback survey covers the page, close that survey first. If the New action is not visible, click Show actions for Quotes.
+2. Click New Quote, or New in the Quotes related list. Do not leave this step until the Quote form is open. (6.7s)
+  [PASSED ] S2 Populate Quote Details
+1. Verify the Opportunity field is pre-populated with the current Opportunity
+2. If Quote Name is empty, enter Quote_{timestamp}
+3. Click the Save button. Do not leave the Quote form unsaved.
+4. If Salesforce asks for a price book, select the first available price book and save again. (3.1s)
+  [PASSED ] S3 Verify Quote Creation and Opportunity Link
+1. Wait for the Quote detail page to load
+2. Verify the Quote name is displayed in the header
+3. Verify the Opportunity field on the Quote shows the correct Opportunity name (1.6s)
+S1-TC4: PASSED (57.9s)
+.
+1 passed in 58.58s
+
+=== LeadInitiation / S1-TC4: Create Quote from Opportunity ===
+  script v12: output\generated_scripts\LeadInitiation\S1-TC4\test_s1_tc4_v012.py
+  [PASSED ] START Open the application (1.6s)
+  [PASSED ] SETUP-S1-TC1-S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (7.4s)
+  [PASSED ] SETUP-S1-TC1-S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (1.8s)
+  [PASSED ] SETUP-S1-TC1-S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (2.3s)
+  [PASSED ] SETUP-S1-TC1-S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (4.3s)
+  [PASSED ] SETUP-S1-TC1-S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (3.8s)
+  [PASSED ] SETUP-S1-TC2-S1 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert.
+2. Click the Convert button (2.2s)
+  [PASSED ] SETUP-S1-TC2-S2 Review and Confirm Conversion Details
+1. Verify the Opportunity Name field is pre-populated (or enter a name if required)
+2. Verify the Account field is set to create a new account or select an existing one
+3. Verify the Contact field is set to create a new contact
+4. Click the Convert button in the dialog (4.5s)
+  [PASSED ] SETUP-S1-TC2-S3 Verify Opportunity Creation
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity. (4.7s)
+  [PASSED ] SETUP-S1-TC3-S1 Locate Stage Field
+1. On the Opportunity detail page, locate the Stage field (typically in the main record details or in a Stage picklist). If an unrelated Salesforce feedback survey covers the Stage field, close that survey first.
+2. Verify the current stage is visible (1.2s)
+  [PASSED ] SETUP-S1-TC3-S2 Change Stage to Qualification
+1. Click the Stage field or the Edit Stage button. In this org that opens the full Opportunity edit form.
+2. Open the Stage dropdown and select Qualification.
+3. If Type is --None--, select the first available option other than --None--.
+4. Check Budget Confirmed, Discovery Completed, and ROI Analysis Completed if they are unchecked. These are required checkboxes on this Opportunity form. The real checkbox input is hidden in Salesforce Lightning, so click the visible checkbox label or the visible square beside the field name. Do not click the hidden input. Do not take a screenshot to find these checkboxes, and do not guess screen coordinates. Read each checkbox from the accessibility tree, get that checkbox's on-page box, and click the visible square or label. Confirm each checkbox is checked from the page state.
+5. Click the Amount field, select the current value, and type 1000. Salesforce Lightning can still report Amount as 0 in the accessibility tree after the field already shows 1000. A plain `document.querySelectorAll` lookup cannot see this Lightning Amount input because it lives in shadow DOM, so that lookup returning nothing does not mean Amount is empty. If the typing helper reports Amount 1000, treat Amount as filled. Do not spend extra turns trying to re-read Amount with a plain document query.
+6. Click Save immediately after Amount is filled, then wait for the Opportunity detail page to load. Do not leave the edit form unsaved. Do not fail the step only because the accessibility tree still shows Amount 0, or because a plain document query cannot find the Amount input.
+7. If Salesforce shows "We hit a snag" for one of those required fields, fill the named field from this step and click Save again. (5.6s)
+  [PASSED ] SETUP-S1-TC3-S3 Verify Stage Change Persisted
+1. Refresh the Opportunity detail page (F5 or browser refresh)
+2. Verify the Stage field still displays Qualification (4.4s)
+  [PASSED ] S1 Initiate Quote Creation
+1. On the Opportunity detail page, locate the Quotes related list. If an unrelated Salesforce feedback survey covers the page, close that survey first. If the New action is not visible, click Show actions for Quotes.
+2. Click New Quote, or New in the Quotes related list. Do not leave this step until the Quote form is open. (6.7s)
+  [PASSED ] S2 Populate Quote Details
+1. Verify the Opportunity field is pre-populated with the current Opportunity
+2. If Quote Name is empty, enter Quote_{timestamp}
+3. Click the Save button. Do not leave the Quote form unsaved.
+4. If Salesforce asks for a price book, select the first available price book and save again. (3.1s)
+  [PASSED ] S3 Verify Quote Creation and Opportunity Link
+1. Wait for the Quote detail page to load
+2. Verify the Quote name is displayed in the header
+3. Verify the Opportunity field on the Quote shows the correct Opportunity name (1.6s)
+  => PASSED in 1m 0.1s (script 57.9s)
+  reproduction: reproduced the passed AI execution of run 20261228-115608-7a82 without the AI agent (script 57.9s; AI execution 496.6s)
+  log: C:\Users\shrad\Downloads\Zero_Touch_Regression\output\script_runs\20261230-144019-745d\LeadInitiation\S1-TC4\execution.log
+  [PASSED ] START Open the application (1.5s)
+  [PASSED ] SETUP-S1-TC1-S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (7.0s)
+  [PASSED ] SETUP-S1-TC1-S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (1.8s)
+  [PASSED ] SETUP-S1-TC1-S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (3.4s)
+  [PASSED ] SETUP-S1-TC1-S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (3.6s)
+  [PASSED ] SETUP-S1-TC1-S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (3.6s)
+  [PASSED ] SETUP-S1-TC2-S1 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert.
+2. Click the Convert button (2.5s)
+  [PASSED ] SETUP-S1-TC2-S2 Review and Confirm Conversion Details
+1. Verify the Opportunity Name field is pre-populated (or enter a name if required)
+2. Verify the Account field is set to create a new account or select an existing one
+3. Verify the Contact field is set to create a new contact
+4. Click the Convert button in the dialog (2.2s)
+  [PASSED ] SETUP-S1-TC2-S3 Verify Opportunity Creation
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity. (5.4s)
+  [PASSED ] SETUP-S1-TC3-S1 Locate Stage Field
+1. On the Opportunity detail page, locate the Stage field (typically in the main record details or in a Stage picklist). If an unrelated Salesforce feedback survey covers the Stage field, close that survey first.
+2. Verify the current stage is visible (1.3s)
+  [PASSED ] SETUP-S1-TC3-S2 Change Stage to Qualification
+1. Click the Stage field or the Edit Stage button. In this org that opens the full Opportunity edit form.
+2. Open the Stage dropdown and select Qualification.
+3. If Type is --None--, select the first available option other than --None--.
+4. Check Budget Confirmed, Discovery Completed, and ROI Analysis Completed if they are unchecked. These are required checkboxes on this Opportunity form. The real checkbox input is hidden in Salesforce Lightning, so click the visible checkbox label or the visible square beside the field name. Do not click the hidden input. Do not take a screenshot to find these checkboxes, and do not guess screen coordinates. Read each checkbox from the accessibility tree, get that checkbox's on-page box, and click the visible square or label. Confirm each checkbox is checked from the page state.
+5. Click the Amount field, select the current value, and type 1000. Salesforce Lightning can still report Amount as 0 in the accessibility tree after the field already shows 1000. A plain `document.querySelectorAll` lookup cannot see this Lightning Amount input because it lives in shadow DOM, so that lookup returning nothing does not mean Amount is empty. If the typing helper reports Amount 1000, treat Amount as filled. Do not spend extra turns trying to re-read Amount with a plain document query.
+6. Click Save immediately after Amount is filled, then wait for the Opportunity detail page to load. Do not leave the edit form unsaved. Do not fail the step only because the accessibility tree still shows Amount 0, or because a plain document query cannot find the Amount input.
+7. If Salesforce shows "We hit a snag" for one of those required fields, fill the named field from this step and click Save again. (5.5s)
+  [PASSED ] SETUP-S1-TC3-S3 Verify Stage Change Persisted
+1. Refresh the Opportunity detail page (F5 or browser refresh)
+2. Verify the Stage field still displays Qualification (3.7s)
+  [PASSED ] SETUP-S1-TC4-S1 Initiate Quote Creation
+1. On the Opportunity detail page, locate the Quotes related list. If an unrelated Salesforce feedback survey covers the page, close that survey first. If the New action is not visible, click Show actions for Quotes.
+2. Click New Quote, or New in the Quotes related list. Do not leave this step until the Quote form is open. (5.7s)
+  [PASSED ] SETUP-S1-TC4-S2 Populate Quote Details
+1. Verify the Opportunity field is pre-populated with the current Opportunity
+2. If Quote Name is empty, enter Quote_{timestamp}
+3. Click the Save button. Do not leave the Quote form unsaved.
+4. If Salesforce asks for a price book, select the first available price book and save again. (3.7s)
+  [PASSED ] SETUP-S1-TC4-S3 Verify Quote Creation and Opportunity Link
+1. Wait for the Quote detail page to load
+2. Verify the Quote name is displayed in the header
+3. Verify the Opportunity field on the Quote shows the correct Opportunity name (1.8s)
+  [PASSED ] S1 Locate Quote Line Items Section
+1. On the Quote detail page, scroll to the Quote Line Items section
+2. Verify the section is visible and displays an option to add products (4.0s)
+  [PASSED ] S2 Add Product to Quote
+1. Click Add Products, Add Product, or the equivalent Quotes action. If it is not visible, open the Quote Line Items or Products related-list actions.
+2. Verify a product selection dialog or form opens
+3. If Salesforce asks to choose a price book first, select the first available price book and save, then open Add Products again. (2.2s)
+  [PASSED ] S3 Search and Select GenWatt Diesel 1000kW
+1. In the product search/selection field, type: GenWatt Diesel 1000kW
+2. Wait for search results to display
+3. Select GenWatt Diesel 1000kW in the results
+4. If a Next button is shown, click Next to open the selected-product quantity screen. (18.9s)
+  [PASSED ] S4 Set Quantity to 25
+1. In the Quantity field of the Quote Line Item, enter: 25. Salesforce Lightning can keep this input in shadow DOM, so a plain document query that finds nothing does not mean the field is missing.
+2. Verify the field accepts the input. Do not leave Quantity empty. (2.7s)
+  [PASSED ] S5 Save Quote Line Item
+1. Click the Save button (or equivalent to confirm the line item). Do not leave the line-item form unsaved.
+2. Wait for the Quote Line Item to be added to the Quote (4.2s)
+S1-TC5: PASSED (87.7s)
+.
+1 passed in 88.31s (0:01:28)
+
+=== LeadInitiation / S1-TC5: Add GenWatt Diesel 1000kW Product to Quote with Quantity 25 ===
+  script v16: output\generated_scripts\LeadInitiation\S1-TC5\test_s1_tc5_v016.py
+  [PASSED ] START Open the application (1.5s)
+  [PASSED ] SETUP-S1-TC1-S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (7.0s)
+  [PASSED ] SETUP-S1-TC1-S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (1.8s)
+  [PASSED ] SETUP-S1-TC1-S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (3.4s)
+  [PASSED ] SETUP-S1-TC1-S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (3.6s)
+  [PASSED ] SETUP-S1-TC1-S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (3.6s)
+  [PASSED ] SETUP-S1-TC2-S1 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert.
+2. Click the Convert button (2.5s)
+  [PASSED ] SETUP-S1-TC2-S2 Review and Confirm Conversion Details
+1. Verify the Opportunity Name field is pre-populated (or enter a name if required)
+2. Verify the Account field is set to create a new account or select an existing one
+3. Verify the Contact field is set to create a new contact
+4. Click the Convert button in the dialog (2.2s)
+  [PASSED ] SETUP-S1-TC2-S3 Verify Opportunity Creation
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity. (5.4s)
+  [PASSED ] SETUP-S1-TC3-S1 Locate Stage Field
+1. On the Opportunity detail page, locate the Stage field (typically in the main record details or in a Stage picklist). If an unrelated Salesforce feedback survey covers the Stage field, close that survey first.
+2. Verify the current stage is visible (1.3s)
+  [PASSED ] SETUP-S1-TC3-S2 Change Stage to Qualification
+1. Click the Stage field or the Edit Stage button. In this org that opens the full Opportunity edit form.
+2. Open the Stage dropdown and select Qualification.
+3. If Type is --None--, select the first available option other than --None--.
+4. Check Budget Confirmed, Discovery Completed, and ROI Analysis Completed if they are unchecked. These are required checkboxes on this Opportunity form. The real checkbox input is hidden in Salesforce Lightning, so click the visible checkbox label or the visible square beside the field name. Do not click the hidden input. Do not take a screenshot to find these checkboxes, and do not guess screen coordinates. Read each checkbox from the accessibility tree, get that checkbox's on-page box, and click the visible square or label. Confirm each checkbox is checked from the page state.
+5. Click the Amount field, select the current value, and type 1000. Salesforce Lightning can still report Amount as 0 in the accessibility tree after the field already shows 1000. A plain `document.querySelectorAll` lookup cannot see this Lightning Amount input because it lives in shadow DOM, so that lookup returning nothing does not mean Amount is empty. If the typing helper reports Amount 1000, treat Amount as filled. Do not spend extra turns trying to re-read Amount with a plain document query.
+6. Click Save immediately after Amount is filled, then wait for the Opportunity detail page to load. Do not leave the edit form unsaved. Do not fail the step only because the accessibility tree still shows Amount 0, or because a plain document query cannot find the Amount input.
+7. If Salesforce shows "We hit a snag" for one of those required fields, fill the named field from this step and click Save again. (5.5s)
+  [PASSED ] SETUP-S1-TC3-S3 Verify Stage Change Persisted
+1. Refresh the Opportunity detail page (F5 or browser refresh)
+2. Verify the Stage field still displays Qualification (3.7s)
+  [PASSED ] SETUP-S1-TC4-S1 Initiate Quote Creation
+1. On the Opportunity detail page, locate the Quotes related list. If an unrelated Salesforce feedback survey covers the page, close that survey first. If the New action is not visible, click Show actions for Quotes.
+2. Click New Quote, or New in the Quotes related list. Do not leave this step until the Quote form is open. (5.7s)
+  [PASSED ] SETUP-S1-TC4-S2 Populate Quote Details
+1. Verify the Opportunity field is pre-populated with the current Opportunity
+2. If Quote Name is empty, enter Quote_{timestamp}
+3. Click the Save button. Do not leave the Quote form unsaved.
+4. If Salesforce asks for a price book, select the first available price book and save again. (3.7s)
+  [PASSED ] SETUP-S1-TC4-S3 Verify Quote Creation and Opportunity Link
+1. Wait for the Quote detail page to load
+2. Verify the Quote name is displayed in the header
+3. Verify the Opportunity field on the Quote shows the correct Opportunity name (1.8s)
+  [PASSED ] S1 Locate Quote Line Items Section
+1. On the Quote detail page, scroll to the Quote Line Items section
+2. Verify the section is visible and displays an option to add products (4.0s)
+  [PASSED ] S2 Add Product to Quote
+1. Click Add Products, Add Product, or the equivalent Quotes action. If it is not visible, open the Quote Line Items or Products related-list actions.
+2. Verify a product selection dialog or form opens
+3. If Salesforce asks to choose a price book first, select the first available price book and save, then open Add Products again. (2.2s)
+  [PASSED ] S3 Search and Select GenWatt Diesel 1000kW
+1. In the product search/selection field, type: GenWatt Diesel 1000kW
+2. Wait for search results to display
+3. Select GenWatt Diesel 1000kW in the results
+4. If a Next button is shown, click Next to open the selected-product quantity screen. (18.9s)
+  [PASSED ] S4 Set Quantity to 25
+1. In the Quantity field of the Quote Line Item, enter: 25. Salesforce Lightning can keep this input in shadow DOM, so a plain document query that finds nothing does not mean the field is missing.
+2. Verify the field accepts the input. Do not leave Quantity empty. (2.7s)
+  [PASSED ] S5 Save Quote Line Item
+1. Click the Save button (or equivalent to confirm the line item). Do not leave the line-item form unsaved.
+2. Wait for the Quote Line Item to be added to the Quote (4.2s)
+  => PASSED in 1m 29.9s (script 1m 27.7s)
+  reproduction: reproduced the passed AI execution of run 20261225-224812-3f86 without the AI agent (script 87.7s; AI execution 774.5s)
+  log: C:\Users\shrad\Downloads\Zero_Touch_Regression\output\script_runs\20261230-144019-745d\LeadInitiation\S1-TC5\execution.log
+  [PASSED ] START Open the application (1.5s)
+  [PASSED ] SETUP-S1-TC1-S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (8.1s)
+  [PASSED ] SETUP-S1-TC1-S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (2.4s)
+  [PASSED ] SETUP-S1-TC1-S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (2.1s)
+  [PASSED ] SETUP-S1-TC1-S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (3.2s)
+  [PASSED ] SETUP-S1-TC1-S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (3.0s)
+  [PASSED ] SETUP-S1-TC2-S1 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert.
+2. Click the Convert button (2.0s)
+  [PASSED ] SETUP-S1-TC2-S2 Review and Confirm Conversion Details
+1. Verify the Opportunity Name field is pre-populated (or enter a name if required)
+2. Verify the Account field is set to create a new account or select an existing one
+3. Verify the Contact field is set to create a new contact
+4. Click the Convert button in the dialog (3.5s)
+  [PASSED ] SETUP-S1-TC2-S3 Verify Opportunity Creation
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity. (4.5s)
+  [PASSED ] SETUP-S1-TC3-S1 Locate Stage Field
+1. On the Opportunity detail page, locate the Stage field (typically in the main record details or in a Stage picklist). If an unrelated Salesforce feedback survey covers the Stage field, close that survey first.
+2. Verify the current stage is visible (1.3s)
+  [PASSED ] SETUP-S1-TC3-S2 Change Stage to Qualification
+1. Click the Stage field or the Edit Stage button. In this org that opens the full Opportunity edit form.
+2. Open the Stage dropdown and select Qualification.
+3. If Type is --None--, select the first available option other than --None--.
+4. Check Budget Confirmed, Discovery Completed, and ROI Analysis Completed if they are unchecked. These are required checkboxes on this Opportunity form. The real checkbox input is hidden in Salesforce Lightning, so click the visible checkbox label or the visible square beside the field name. Do not click the hidden input. Do not take a screenshot to find these checkboxes, and do not guess screen coordinates. Read each checkbox from the accessibility tree, get that checkbox's on-page box, and click the visible square or label. Confirm each checkbox is checked from the page state.
+5. Click the Amount field, select the current value, and type 1000. Salesforce Lightning can still report Amount as 0 in the accessibility tree after the field already shows 1000. A plain `document.querySelectorAll` lookup cannot see this Lightning Amount input because it lives in shadow DOM, so that lookup returning nothing does not mean Amount is empty. If the typing helper reports Amount 1000, treat Amount as filled. Do not spend extra turns trying to re-read Amount with a plain document query.
+6. Click Save immediately after Amount is filled, then wait for the Opportunity detail page to load. Do not leave the edit form unsaved. Do not fail the step only because the accessibility tree still shows Amount 0, or because a plain document query cannot find the Amount input.
+7. If Salesforce shows "We hit a snag" for one of those required fields, fill the named field from this step and click Save again. (5.5s)
+  [PASSED ] SETUP-S1-TC3-S3 Verify Stage Change Persisted
+1. Refresh the Opportunity detail page (F5 or browser refresh)
+2. Verify the Stage field still displays Qualification (3.5s)
+  [PASSED ] SETUP-S1-TC4-S1 Initiate Quote Creation
+1. On the Opportunity detail page, locate the Quotes related list. If an unrelated Salesforce feedback survey covers the page, close that survey first. If the New action is not visible, click Show actions for Quotes.
+2. Click New Quote, or New in the Quotes related list. Do not leave this step until the Quote form is open. (5.8s)
+  [PASSED ] SETUP-S1-TC4-S2 Populate Quote Details
+1. Verify the Opportunity field is pre-populated with the current Opportunity
+2. If Quote Name is empty, enter Quote_{timestamp}
+3. Click the Save button. Do not leave the Quote form unsaved.
+4. If Salesforce asks for a price book, select the first available price book and save again. (2.4s)
+  [PASSED ] SETUP-S1-TC4-S3 Verify Quote Creation and Opportunity Link
+1. Wait for the Quote detail page to load
+2. Verify the Quote name is displayed in the header
+3. Verify the Opportunity field on the Quote shows the correct Opportunity name (2.4s)
+  [PASSED ] SETUP-S1-TC5-S1 Locate Quote Line Items Section
+1. On the Quote detail page, scroll to the Quote Line Items section
+2. Verify the section is visible and displays an option to add products (2.3s)
+  [PASSED ] SETUP-S1-TC5-S2 Add Product to Quote
+1. Click Add Products, Add Product, or the equivalent Quotes action. If it is not visible, open the Quote Line Items or Products related-list actions.
+2. Verify a product selection dialog or form opens
+3. If Salesforce asks to choose a price book first, select the first available price book and save, then open Add Products again. (1.1s)
+  [PASSED ] SETUP-S1-TC5-S3 Search and Select GenWatt Diesel 1000kW
+1. In the product search/selection field, type: GenWatt Diesel 1000kW
+2. Wait for search results to display
+3. Select GenWatt Diesel 1000kW in the results
+4. If a Next button is shown, click Next to open the selected-product quantity screen. (17.0s)
+  [PASSED ] SETUP-S1-TC5-S4 Set Quantity to 25
+1. In the Quantity field of the Quote Line Item, enter: 25. Salesforce Lightning can keep this input in shadow DOM, so a plain document query that finds nothing does not mean the field is missing.
+2. Verify the field accepts the input. Do not leave Quantity empty. (1.4s)
+  [PASSED ] SETUP-S1-TC5-S5 Save Quote Line Item
+1. Click the Save button (or equivalent to confirm the line item). Do not leave the line-item form unsaved.
+2. Wait for the Quote Line Item to be added to the Quote (2.9s)
+  [PASSED ] S1 Review Quote Line Item Details
+1. On the Quote detail page, locate the Quote Line Item row for GenWatt Diesel 1000kW
+2. Verify the following columns/fields are visible and correct: Product Name: GenWatt Diesel 1000kW Quantity: 25 Unit Price: the price displayed for that product Total Price: 25 × the displayed unit price (0.8s)
+  [PASSED ] S2 Verify Quote-Level Totals
+1. Scroll to the bottom of the Quote detail page
+2. Locate the Quote Total or Grand Total field
+3. Verify the total reflects the sum of all line items (2.2s)
+S1-TC6: PASSED (82.3s)
+.
+1 passed in 83.09s (0:01:23)
+
+=== LeadInitiation / S1-TC6: Verify Quote Displays Correct Product, Quantity, Price, and Total ===
+  script v14: output\generated_scripts\LeadInitiation\S1-TC6\test_s1_tc6_v014.py
+  [PASSED ] START Open the application (1.5s)
+  [PASSED ] SETUP-S1-TC1-S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (8.1s)
+  [PASSED ] SETUP-S1-TC1-S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (2.4s)
+  [PASSED ] SETUP-S1-TC1-S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (2.1s)
+  [PASSED ] SETUP-S1-TC1-S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (3.2s)
+  [PASSED ] SETUP-S1-TC1-S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (3.0s)
+  [PASSED ] SETUP-S1-TC2-S1 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert.
+2. Click the Convert button (2.0s)
+  [PASSED ] SETUP-S1-TC2-S2 Review and Confirm Conversion Details
+1. Verify the Opportunity Name field is pre-populated (or enter a name if required)
+2. Verify the Account field is set to create a new account or select an existing one
+3. Verify the Contact field is set to create a new contact
+4. Click the Convert button in the dialog (3.5s)
+  [PASSED ] SETUP-S1-TC2-S3 Verify Opportunity Creation
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity. (4.5s)
+  [PASSED ] SETUP-S1-TC3-S1 Locate Stage Field
+1. On the Opportunity detail page, locate the Stage field (typically in the main record details or in a Stage picklist). If an unrelated Salesforce feedback survey covers the Stage field, close that survey first.
+2. Verify the current stage is visible (1.3s)
+  [PASSED ] SETUP-S1-TC3-S2 Change Stage to Qualification
+1. Click the Stage field or the Edit Stage button. In this org that opens the full Opportunity edit form.
+2. Open the Stage dropdown and select Qualification.
+3. If Type is --None--, select the first available option other than --None--.
+4. Check Budget Confirmed, Discovery Completed, and ROI Analysis Completed if they are unchecked. These are required checkboxes on this Opportunity form. The real checkbox input is hidden in Salesforce Lightning, so click the visible checkbox label or the visible square beside the field name. Do not click the hidden input. Do not take a screenshot to find these checkboxes, and do not guess screen coordinates. Read each checkbox from the accessibility tree, get that checkbox's on-page box, and click the visible square or label. Confirm each checkbox is checked from the page state.
+5. Click the Amount field, select the current value, and type 1000. Salesforce Lightning can still report Amount as 0 in the accessibility tree after the field already shows 1000. A plain `document.querySelectorAll` lookup cannot see this Lightning Amount input because it lives in shadow DOM, so that lookup returning nothing does not mean Amount is empty. If the typing helper reports Amount 1000, treat Amount as filled. Do not spend extra turns trying to re-read Amount with a plain document query.
+6. Click Save immediately after Amount is filled, then wait for the Opportunity detail page to load. Do not leave the edit form unsaved. Do not fail the step only because the accessibility tree still shows Amount 0, or because a plain document query cannot find the Amount input.
+7. If Salesforce shows "We hit a snag" for one of those required fields, fill the named field from this step and click Save again. (5.5s)
+  [PASSED ] SETUP-S1-TC3-S3 Verify Stage Change Persisted
+1. Refresh the Opportunity detail page (F5 or browser refresh)
+2. Verify the Stage field still displays Qualification (3.5s)
+  [PASSED ] SETUP-S1-TC4-S1 Initiate Quote Creation
+1. On the Opportunity detail page, locate the Quotes related list. If an unrelated Salesforce feedback survey covers the page, close that survey first. If the New action is not visible, click Show actions for Quotes.
+2. Click New Quote, or New in the Quotes related list. Do not leave this step until the Quote form is open. (5.8s)
+  [PASSED ] SETUP-S1-TC4-S2 Populate Quote Details
+1. Verify the Opportunity field is pre-populated with the current Opportunity
+2. If Quote Name is empty, enter Quote_{timestamp}
+3. Click the Save button. Do not leave the Quote form unsaved.
+4. If Salesforce asks for a price book, select the first available price book and save again. (2.4s)
+  [PASSED ] SETUP-S1-TC4-S3 Verify Quote Creation and Opportunity Link
+1. Wait for the Quote detail page to load
+2. Verify the Quote name is displayed in the header
+3. Verify the Opportunity field on the Quote shows the correct Opportunity name (2.4s)
+  [PASSED ] SETUP-S1-TC5-S1 Locate Quote Line Items Section
+1. On the Quote detail page, scroll to the Quote Line Items section
+2. Verify the section is visible and displays an option to add products (2.3s)
+  [PASSED ] SETUP-S1-TC5-S2 Add Product to Quote
+1. Click Add Products, Add Product, or the equivalent Quotes action. If it is not visible, open the Quote Line Items or Products related-list actions.
+2. Verify a product selection dialog or form opens
+3. If Salesforce asks to choose a price book first, select the first available price book and save, then open Add Products again. (1.1s)
+  [PASSED ] SETUP-S1-TC5-S3 Search and Select GenWatt Diesel 1000kW
+1. In the product search/selection field, type: GenWatt Diesel 1000kW
+2. Wait for search results to display
+3. Select GenWatt Diesel 1000kW in the results
+4. If a Next button is shown, click Next to open the selected-product quantity screen. (17.0s)
+  [PASSED ] SETUP-S1-TC5-S4 Set Quantity to 25
+1. In the Quantity field of the Quote Line Item, enter: 25. Salesforce Lightning can keep this input in shadow DOM, so a plain document query that finds nothing does not mean the field is missing.
+2. Verify the field accepts the input. Do not leave Quantity empty. (1.4s)
+  [PASSED ] SETUP-S1-TC5-S5 Save Quote Line Item
+1. Click the Save button (or equivalent to confirm the line item). Do not leave the line-item form unsaved.
+2. Wait for the Quote Line Item to be added to the Quote (2.9s)
+  [PASSED ] S1 Review Quote Line Item Details
+1. On the Quote detail page, locate the Quote Line Item row for GenWatt Diesel 1000kW
+2. Verify the following columns/fields are visible and correct: Product Name: GenWatt Diesel 1000kW Quantity: 25 Unit Price: the price displayed for that product Total Price: 25 × the displayed unit price (0.8s)
+  [PASSED ] S2 Verify Quote-Level Totals
+1. Scroll to the bottom of the Quote detail page
+2. Locate the Quote Total or Grand Total field
+3. Verify the total reflects the sum of all line items (2.2s)
+  => PASSED in 1m 24.5s (script 1m 22.3s)
+  reproduction: reproduced the passed AI execution of run 20261225-235837-4d28 without the AI agent (script 82.3s; AI execution 993.6s)
+  log: C:\Users\shrad\Downloads\Zero_Touch_Regression\output\script_runs\20261230-144019-745d\LeadInitiation\S1-TC6\execution.log
+  [PASSED ] START Open the application (1.8s)
+  [PASSED ] SETUP-S1-TC1-S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (6.9s)
+  [PASSED ] SETUP-S1-TC1-S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (3.8s)
+  [PASSED ] SETUP-S1-TC1-S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (2.2s)
+  [PASSED ] SETUP-S1-TC1-S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (2.7s)
+  [PASSED ] SETUP-S1-TC1-S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (3.4s)
+  [PASSED ] SETUP-S1-TC2-S1 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert.
+2. Click the Convert button (2.7s)
+  [PASSED ] SETUP-S1-TC2-S2 Review and Confirm Conversion Details
+1. Verify the Opportunity Name field is pre-populated (or enter a name if required)
+2. Verify the Account field is set to create a new account or select an existing one
+3. Verify the Contact field is set to create a new contact
+4. Click the Convert button in the dialog (3.4s)
+  [PASSED ] SETUP-S1-TC2-S3 Verify Opportunity Creation
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity. (4.7s)
+  [PASSED ] SETUP-S1-TC3-S1 Locate Stage Field
+1. On the Opportunity detail page, locate the Stage field (typically in the main record details or in a Stage picklist). If an unrelated Salesforce feedback survey covers the Stage field, close that survey first.
+2. Verify the current stage is visible (1.1s)
+  [PASSED ] SETUP-S1-TC3-S2 Change Stage to Qualification
+1. Click the Stage field or the Edit Stage button. In this org that opens the full Opportunity edit form.
+2. Open the Stage dropdown and select Qualification.
+3. If Type is --None--, select the first available option other than --None--.
+4. Check Budget Confirmed, Discovery Completed, and ROI Analysis Completed if they are unchecked. These are required checkboxes on this Opportunity form. The real checkbox input is hidden in Salesforce Lightning, so click the visible checkbox label or the visible square beside the field name. Do not click the hidden input. Do not take a screenshot to find these checkboxes, and do not guess screen coordinates. Read each checkbox from the accessibility tree, get that checkbox's on-page box, and click the visible square or label. Confirm each checkbox is checked from the page state.
+5. Click the Amount field, select the current value, and type 1000. Salesforce Lightning can still report Amount as 0 in the accessibility tree after the field already shows 1000. A plain `document.querySelectorAll` lookup cannot see this Lightning Amount input because it lives in shadow DOM, so that lookup returning nothing does not mean Amount is empty. If the typing helper reports Amount 1000, treat Amount as filled. Do not spend extra turns trying to re-read Amount with a plain document query.
+6. Click Save immediately after Amount is filled, then wait for the Opportunity detail page to load. Do not leave the edit form unsaved. Do not fail the step only because the accessibility tree still shows Amount 0, or because a plain document query cannot find the Amount input.
+7. If Salesforce shows "We hit a snag" for one of those required fields, fill the named field from this step and click Save again. (6.2s)
+  [PASSED ] SETUP-S1-TC3-S3 Verify Stage Change Persisted
+1. Refresh the Opportunity detail page (F5 or browser refresh)
+2. Verify the Stage field still displays Qualification (4.1s)
+  [PASSED ] SETUP-S1-TC4-S1 Initiate Quote Creation
+1. On the Opportunity detail page, locate the Quotes related list. If an unrelated Salesforce feedback survey covers the page, close that survey first. If the New action is not visible, click Show actions for Quotes.
+2. Click New Quote, or New in the Quotes related list. Do not leave this step until the Quote form is open. (5.5s)
+  [PASSED ] SETUP-S1-TC4-S2 Populate Quote Details
+1. Verify the Opportunity field is pre-populated with the current Opportunity
+2. If Quote Name is empty, enter Quote_{timestamp}
+3. Click the Save button. Do not leave the Quote form unsaved.
+4. If Salesforce asks for a price book, select the first available price book and save again. (2.5s)
+  [PASSED ] SETUP-S1-TC4-S3 Verify Quote Creation and Opportunity Link
+1. Wait for the Quote detail page to load
+2. Verify the Quote name is displayed in the header
+3. Verify the Opportunity field on the Quote shows the correct Opportunity name (1.7s)
+  [PASSED ] SETUP-S1-TC5-S1 Locate Quote Line Items Section
+1. On the Quote detail page, scroll to the Quote Line Items section
+2. Verify the section is visible and displays an option to add products (1.3s)
+  [PASSED ] SETUP-S1-TC5-S2 Add Product to Quote
+1. Click Add Products, Add Product, or the equivalent Quotes action. If it is not visible, open the Quote Line Items or Products related-list actions.
+2. Verify a product selection dialog or form opens
+3. If Salesforce asks to choose a price book first, select the first available price book and save, then open Add Products again. (2.4s)
+  [PASSED ] SETUP-S1-TC5-S3 Search and Select GenWatt Diesel 1000kW
+1. In the product search/selection field, type: GenWatt Diesel 1000kW
+2. Wait for search results to display
+3. Select GenWatt Diesel 1000kW in the results
+4. If a Next button is shown, click Next to open the selected-product quantity screen. (1.6s)
+  [PASSED ] SETUP-S1-TC5-S4 Set Quantity to 25
+1. In the Quantity field of the Quote Line Item, enter: 25. Salesforce Lightning can keep this input in shadow DOM, so a plain document query that finds nothing does not mean the field is missing.
+2. Verify the field accepts the input. Do not leave Quantity empty. (1.4s)
+  [PASSED ] SETUP-S1-TC5-S5 Save Quote Line Item
+1. Click the Save button (or equivalent to confirm the line item). Do not leave the line-item form unsaved.
+2. Wait for the Quote Line Item to be added to the Quote (3.2s)
+  [PASSED ] SETUP-S1-TC6-S1 Review Quote Line Item Details
+1. On the Quote detail page, locate the Quote Line Item row for GenWatt Diesel 1000kW
+2. Verify the following columns/fields are visible and correct: Product Name: GenWatt Diesel 1000kW Quantity: 25 Unit Price: the price displayed for that product Total Price: 25 × the displayed unit price (0.8s)
+  [PASSED ] SETUP-S1-TC6-S2 Verify Quote-Level Totals
+1. Scroll to the bottom of the Quote detail page
+2. Locate the Quote Total or Grand Total field
+3. Verify the total reflects the sum of all line items (1.0s)
+  [PASSED ] S1 Verify Opportunity Link on Quote
+1. On the Quote detail page, locate the Opportunity field
+2. Verify the field displays the correct Opportunity name (from TC3)
+3. Click on the Opportunity link to navigate to the Opportunity detail page (1.7s)
+  [PASSED ] S2 Verify Quote Link on Opportunity
+1. On the Opportunity detail page, open the Quotes related list if the Quote name is not already visible. Click Quotes or View All when needed.
+2. Verify the Quote created in TC4 is listed in the Quotes section
+3. Click on the Quote name to navigate back to the Quote detail page (1.6s)
+  [PASSED ] S3 Final Verification
+1. On the Quote detail page, verify all details are intact: Quote Name Opportunity link Quote Line Item (GenWatt Diesel 1000kW, Quantity 25) Quote Total (0.8s)
+S1-TC8: PASSED (70.8s)
+.
+1 passed in 71.51s (0:01:11)
+
+=== LeadInitiation / S1-TC8: Verify Quote Remains Associated with Correct Opportunity ===
+  script v3: output\generated_scripts\LeadInitiation\S1-TC8\test_s1_tc8_v003.py
+  [PASSED ] START Open the application (1.8s)
+  [PASSED ] SETUP-S1-TC1-S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (6.9s)
+  [PASSED ] SETUP-S1-TC1-S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (3.8s)
+  [PASSED ] SETUP-S1-TC1-S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (2.2s)
+  [PASSED ] SETUP-S1-TC1-S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (2.7s)
+  [PASSED ] SETUP-S1-TC1-S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (3.4s)
+  [PASSED ] SETUP-S1-TC2-S1 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert.
+2. Click the Convert button (2.7s)
+  [PASSED ] SETUP-S1-TC2-S2 Review and Confirm Conversion Details
+1. Verify the Opportunity Name field is pre-populated (or enter a name if required)
+2. Verify the Account field is set to create a new account or select an existing one
+3. Verify the Contact field is set to create a new contact
+4. Click the Convert button in the dialog (3.4s)
+  [PASSED ] SETUP-S1-TC2-S3 Verify Opportunity Creation
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity. (4.7s)
+  [PASSED ] SETUP-S1-TC3-S1 Locate Stage Field
+1. On the Opportunity detail page, locate the Stage field (typically in the main record details or in a Stage picklist). If an unrelated Salesforce feedback survey covers the Stage field, close that survey first.
+2. Verify the current stage is visible (1.1s)
+  [PASSED ] SETUP-S1-TC3-S2 Change Stage to Qualification
+1. Click the Stage field or the Edit Stage button. In this org that opens the full Opportunity edit form.
+2. Open the Stage dropdown and select Qualification.
+3. If Type is --None--, select the first available option other than --None--.
+4. Check Budget Confirmed, Discovery Completed, and ROI Analysis Completed if they are unchecked. These are required checkboxes on this Opportunity form. The real checkbox input is hidden in Salesforce Lightning, so click the visible checkbox label or the visible square beside the field name. Do not click the hidden input. Do not take a screenshot to find these checkboxes, and do not guess screen coordinates. Read each checkbox from the accessibility tree, get that checkbox's on-page box, and click the visible square or label. Confirm each checkbox is checked from the page state.
+5. Click the Amount field, select the current value, and type 1000. Salesforce Lightning can still report Amount as 0 in the accessibility tree after the field already shows 1000. A plain `document.querySelectorAll` lookup cannot see this Lightning Amount input because it lives in shadow DOM, so that lookup returning nothing does not mean Amount is empty. If the typing helper reports Amount 1000, treat Amount as filled. Do not spend extra turns trying to re-read Amount with a plain document query.
+6. Click Save immediately after Amount is filled, then wait for the Opportunity detail page to load. Do not leave the edit form unsaved. Do not fail the step only because the accessibility tree still shows Amount 0, or because a plain document query cannot find the Amount input.
+7. If Salesforce shows "We hit a snag" for one of those required fields, fill the named field from this step and click Save again. (6.2s)
+  [PASSED ] SETUP-S1-TC3-S3 Verify Stage Change Persisted
+1. Refresh the Opportunity detail page (F5 or browser refresh)
+2. Verify the Stage field still displays Qualification (4.1s)
+  [PASSED ] SETUP-S1-TC4-S1 Initiate Quote Creation
+1. On the Opportunity detail page, locate the Quotes related list. If an unrelated Salesforce feedback survey covers the page, close that survey first. If the New action is not visible, click Show actions for Quotes.
+2. Click New Quote, or New in the Quotes related list. Do not leave this step until the Quote form is open. (5.5s)
+  [PASSED ] SETUP-S1-TC4-S2 Populate Quote Details
+1. Verify the Opportunity field is pre-populated with the current Opportunity
+2. If Quote Name is empty, enter Quote_{timestamp}
+3. Click the Save button. Do not leave the Quote form unsaved.
+4. If Salesforce asks for a price book, select the first available price book and save again. (2.5s)
+  [PASSED ] SETUP-S1-TC4-S3 Verify Quote Creation and Opportunity Link
+1. Wait for the Quote detail page to load
+2. Verify the Quote name is displayed in the header
+3. Verify the Opportunity field on the Quote shows the correct Opportunity name (1.7s)
+  [PASSED ] SETUP-S1-TC5-S1 Locate Quote Line Items Section
+1. On the Quote detail page, scroll to the Quote Line Items section
+2. Verify the section is visible and displays an option to add products (1.3s)
+  [PASSED ] SETUP-S1-TC5-S2 Add Product to Quote
+1. Click Add Products, Add Product, or the equivalent Quotes action. If it is not visible, open the Quote Line Items or Products related-list actions.
+2. Verify a product selection dialog or form opens
+3. If Salesforce asks to choose a price book first, select the first available price book and save, then open Add Products again. (2.4s)
+  [PASSED ] SETUP-S1-TC5-S3 Search and Select GenWatt Diesel 1000kW
+1. In the product search/selection field, type: GenWatt Diesel 1000kW
+2. Wait for search results to display
+3. Select GenWatt Diesel 1000kW in the results
+4. If a Next button is shown, click Next to open the selected-product quantity screen. (1.6s)
+  [PASSED ] SETUP-S1-TC5-S4 Set Quantity to 25
+1. In the Quantity field of the Quote Line Item, enter: 25. Salesforce Lightning can keep this input in shadow DOM, so a plain document query that finds nothing does not mean the field is missing.
+2. Verify the field accepts the input. Do not leave Quantity empty. (1.4s)
+  [PASSED ] SETUP-S1-TC5-S5 Save Quote Line Item
+1. Click the Save button (or equivalent to confirm the line item). Do not leave the line-item form unsaved.
+2. Wait for the Quote Line Item to be added to the Quote (3.2s)
+  [PASSED ] SETUP-S1-TC6-S1 Review Quote Line Item Details
+1. On the Quote detail page, locate the Quote Line Item row for GenWatt Diesel 1000kW
+2. Verify the following columns/fields are visible and correct: Product Name: GenWatt Diesel 1000kW Quantity: 25 Unit Price: the price displayed for that product Total Price: 25 × the displayed unit price (0.8s)
+  [PASSED ] SETUP-S1-TC6-S2 Verify Quote-Level Totals
+1. Scroll to the bottom of the Quote detail page
+2. Locate the Quote Total or Grand Total field
+3. Verify the total reflects the sum of all line items (1.0s)
+  [PASSED ] S1 Verify Opportunity Link on Quote
+1. On the Quote detail page, locate the Opportunity field
+2. Verify the field displays the correct Opportunity name (from TC3)
+3. Click on the Opportunity link to navigate to the Opportunity detail page (1.7s)
+  [PASSED ] S2 Verify Quote Link on Opportunity
+1. On the Opportunity detail page, open the Quotes related list if the Quote name is not already visible. Click Quotes or View All when needed.
+2. Verify the Quote created in TC4 is listed in the Quotes section
+3. Click on the Quote name to navigate back to the Quote detail page (1.6s)
+  [PASSED ] S3 Final Verification
+1. On the Quote detail page, verify all details are intact: Quote Name Opportunity link Quote Line Item (GenWatt Diesel 1000kW, Quantity 25) Quote Total (0.8s)
+  => PASSED in 1m 12.9s (script 1m 10.8s)
+  reproduction: reproduced the passed AI execution of run 20261228-163536-1c82 without the AI agent (script 70.8s; AI execution 769.6s)
+  log: C:\Users\shrad\Downloads\Zero_Touch_Regression\output\script_runs\20261230-144019-745d\LeadInitiation\S1-TC8\execution.log
+  [PASSED ] START Open the application (1.5s)
+  [PASSED ] SETUP-S1-TC1-S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (8.2s)
+  [PASSED ] SETUP-S1-TC1-S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (2.0s)
+  [PASSED ] SETUP-S1-TC1-S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (2.6s)
+  [PASSED ] SETUP-S1-TC1-S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (3.0s)
+  [PASSED ] SETUP-S1-TC1-S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (3.3s)
+  [PASSED ] SETUP-S1-TC2-S1 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert.
+2. Click the Convert button (2.1s)
+  [PASSED ] SETUP-S1-TC2-S2 Review and Confirm Conversion Details
+1. Verify the Opportunity Name field is pre-populated (or enter a name if required)
+2. Verify the Account field is set to create a new account or select an existing one
+3. Verify the Contact field is set to create a new contact
+4. Click the Convert button in the dialog (3.0s)
+  [PASSED ] SETUP-S1-TC2-S3 Verify Opportunity Creation
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity. (4.7s)
+  [PASSED ] S1 Create a New Lead for This Conversion
+1. Click the Leads tab
+2. Click New
+3. Enter First Name: TestFirst
+4. Enter Last Name: TestLead2_{timestamp}
+5. Enter Company: Test Company Inc
+6. Enter Email: testlead2_{timestamp}@example.com
+7. Enter Phone: +1-555-0100
+8. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+9. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+10. Open the Purchase Timeframe dropdown and select the first available option other than --None--.
+11. Click Save and wait for the Lead detail page. Do not leave the Lead form unsaved. (6.2s)
+  [PASSED ] S2 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert. (2.6s)
+  [PASSED ] S3 Select Existing Account
+1. In the Convert dialog, choose the existing Account option instead of Create New Account.
+2. Search for and select Test Company Inc.
+3. Verify Test Company Inc is selected. (8.6s)
+  [PASSED ] S4 Complete Conversion
+1. Click the Convert button in the dialog
+2. Wait for the conversion to complete
+3. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. (12.4s)
+  [PASSED ] S5 Verify Account and Contact Association
+1. On the Opportunity detail page, verify the Account field displays Test Company Inc
+2. Verify the Contact Roles related list shows the Contact created from TestLead2_{timestamp} (2.8s)
+S2-TC1: PASSED (65.5s)
+.
+1 passed in 66.18s (0:01:06)
+
+=== LeadInitiation / S2-TC1: Convert Lead to Opportunity with Existing Account ===
+  script v4: output\generated_scripts\LeadInitiation\S2-TC1\test_s2_tc1_v004.py
+  [PASSED ] START Open the application (1.5s)
+  [PASSED ] SETUP-S1-TC1-S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (8.2s)
+  [PASSED ] SETUP-S1-TC1-S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (2.0s)
+  [PASSED ] SETUP-S1-TC1-S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (2.6s)
+  [PASSED ] SETUP-S1-TC1-S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (3.0s)
+  [PASSED ] SETUP-S1-TC1-S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (3.3s)
+  [PASSED ] SETUP-S1-TC2-S1 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert.
+2. Click the Convert button (2.1s)
+  [PASSED ] SETUP-S1-TC2-S2 Review and Confirm Conversion Details
+1. Verify the Opportunity Name field is pre-populated (or enter a name if required)
+2. Verify the Account field is set to create a new account or select an existing one
+3. Verify the Contact field is set to create a new contact
+4. Click the Convert button in the dialog (3.0s)
+  [PASSED ] SETUP-S1-TC2-S3 Verify Opportunity Creation
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity. (4.7s)
+  [PASSED ] S1 Create a New Lead for This Conversion
+1. Click the Leads tab
+2. Click New
+3. Enter First Name: TestFirst
+4. Enter Last Name: TestLead2_{timestamp}
+5. Enter Company: Test Company Inc
+6. Enter Email: testlead2_{timestamp}@example.com
+7. Enter Phone: +1-555-0100
+8. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+9. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+10. Open the Purchase Timeframe dropdown and select the first available option other than --None--.
+11. Click Save and wait for the Lead detail page. Do not leave the Lead form unsaved. (6.2s)
+  [PASSED ] S2 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert. (2.6s)
+  [PASSED ] S3 Select Existing Account
+1. In the Convert dialog, choose the existing Account option instead of Create New Account.
+2. Search for and select Test Company Inc.
+3. Verify Test Company Inc is selected. (8.6s)
+  [PASSED ] S4 Complete Conversion
+1. Click the Convert button in the dialog
+2. Wait for the conversion to complete
+3. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. (12.4s)
+  [PASSED ] S5 Verify Account and Contact Association
+1. On the Opportunity detail page, verify the Account field displays Test Company Inc
+2. Verify the Contact Roles related list shows the Contact created from TestLead2_{timestamp} (2.8s)
+  => PASSED in 1m 7.7s (script 1m 5.5s)
+  reproduction: reproduced the passed AI execution of run 20261228-163536-1c82 without the AI agent (script 65.5s; AI execution 503.1s)
+  log: C:\Users\shrad\Downloads\Zero_Touch_Regression\output\script_runs\20261230-144019-745d\LeadInitiation\S2-TC1\execution.log
+  [PASSED ] START Open the application (1.9s)
+  [PASSED ] SETUP-S1-TC1-S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (15.7s)
+  [PASSED ] SETUP-S1-TC1-S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (4.7s)
+  [PASSED ] SETUP-S1-TC1-S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (3.7s)
+  [PASSED ] SETUP-S1-TC1-S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (5.4s)
+  [PASSED ] SETUP-S1-TC1-S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (5.2s)
+  [PASSED ] SETUP-S1-TC2-S1 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert.
+2. Click the Convert button (4.0s)
+  [PASSED ] SETUP-S1-TC2-S2 Review and Confirm Conversion Details
+1. Verify the Opportunity Name field is pre-populated (or enter a name if required)
+2. Verify the Account field is set to create a new account or select an existing one
+3. Verify the Contact field is set to create a new contact
+4. Click the Convert button in the dialog (4.5s)
+  [PASSED ] SETUP-S1-TC2-S3 Verify Opportunity Creation
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity. (6.8s)
+  [PASSED ] SETUP-S1-TC3-S1 Locate Stage Field
+1. On the Opportunity detail page, locate the Stage field (typically in the main record details or in a Stage picklist). If an unrelated Salesforce feedback survey covers the Stage field, close that survey first.
+2. Verify the current stage is visible (2.5s)
+  [PASSED ] SETUP-S1-TC3-S2 Change Stage to Qualification
+1. Click the Stage field or the Edit Stage button. In this org that opens the full Opportunity edit form.
+2. Open the Stage dropdown and select Qualification.
+3. If Type is --None--, select the first available option other than --None--.
+4. Check Budget Confirmed, Discovery Completed, and ROI Analysis Completed if they are unchecked. These are required checkboxes on this Opportunity form. The real checkbox input is hidden in Salesforce Lightning, so click the visible checkbox label or the visible square beside the field name. Do not click the hidden input. Do not take a screenshot to find these checkboxes, and do not guess screen coordinates. Read each checkbox from the accessibility tree, get that checkbox's on-page box, and click the visible square or label. Confirm each checkbox is checked from the page state.
+5. Click the Amount field, select the current value, and type 1000. Salesforce Lightning can still report Amount as 0 in the accessibility tree after the field already shows 1000. A plain `document.querySelectorAll` lookup cannot see this Lightning Amount input because it lives in shadow DOM, so that lookup returning nothing does not mean Amount is empty. If the typing helper reports Amount 1000, treat Amount as filled. Do not spend extra turns trying to re-read Amount with a plain document query.
+6. Click Save immediately after Amount is filled, then wait for the Opportunity detail page to load. Do not leave the edit form unsaved. Do not fail the step only because the accessibility tree still shows Amount 0, or because a plain document query cannot find the Amount input.
+7. If Salesforce shows "We hit a snag" for one of those required fields, fill the named field from this step and click Save again. (6.2s)
+  [PASSED ] SETUP-S1-TC3-S3 Verify Stage Change Persisted
+1. Refresh the Opportunity detail page (F5 or browser refresh)
+2. Verify the Stage field still displays Qualification (3.8s)
+  [PASSED ] S1 Create Quote
+1. On the Opportunity detail page, locate the Quotes related list. If an unrelated Salesforce feedback survey covers the page, close that survey first. If the New action is not visible, click Show actions for Quotes.
+2. Click New Quote, or New in the Quotes related list.
+3. Enter Quote Name: EmptyQuote_{timestamp}
+4. Click Save. Do not leave the Quote form unsaved.
+5. If Salesforce asks for a price book, select the first available price book and save again. (9.1s)
+  [PASSED ] S2 Verify Empty Quote Line Items
+1. On the Quote detail page, scroll to the Quote Line Items section
+2. Verify the section is empty (no line items listed)
+3. Verify the Quote Total field displays zero or is empty (1.5s)
+S3-TC1: PASSED (77.7s)
+.
+1 passed in 78.25s (0:01:18)
+
+=== LeadInitiation / S3-TC1: Create Quote and Verify Empty State ===
+  script v3: output\generated_scripts\LeadInitiation\S3-TC1\test_s3_tc1_v003.py
+  [PASSED ] START Open the application (1.9s)
+  [PASSED ] SETUP-S1-TC1-S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (15.7s)
+  [PASSED ] SETUP-S1-TC1-S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (4.7s)
+  [PASSED ] SETUP-S1-TC1-S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (3.7s)
+  [PASSED ] SETUP-S1-TC1-S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (5.4s)
+  [PASSED ] SETUP-S1-TC1-S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (5.2s)
+  [PASSED ] SETUP-S1-TC2-S1 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert.
+2. Click the Convert button (4.0s)
+  [PASSED ] SETUP-S1-TC2-S2 Review and Confirm Conversion Details
+1. Verify the Opportunity Name field is pre-populated (or enter a name if required)
+2. Verify the Account field is set to create a new account or select an existing one
+3. Verify the Contact field is set to create a new contact
+4. Click the Convert button in the dialog (4.5s)
+  [PASSED ] SETUP-S1-TC2-S3 Verify Opportunity Creation
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity. (6.8s)
+  [PASSED ] SETUP-S1-TC3-S1 Locate Stage Field
+1. On the Opportunity detail page, locate the Stage field (typically in the main record details or in a Stage picklist). If an unrelated Salesforce feedback survey covers the Stage field, close that survey first.
+2. Verify the current stage is visible (2.5s)
+  [PASSED ] SETUP-S1-TC3-S2 Change Stage to Qualification
+1. Click the Stage field or the Edit Stage button. In this org that opens the full Opportunity edit form.
+2. Open the Stage dropdown and select Qualification.
+3. If Type is --None--, select the first available option other than --None--.
+4. Check Budget Confirmed, Discovery Completed, and ROI Analysis Completed if they are unchecked. These are required checkboxes on this Opportunity form. The real checkbox input is hidden in Salesforce Lightning, so click the visible checkbox label or the visible square beside the field name. Do not click the hidden input. Do not take a screenshot to find these checkboxes, and do not guess screen coordinates. Read each checkbox from the accessibility tree, get that checkbox's on-page box, and click the visible square or label. Confirm each checkbox is checked from the page state.
+5. Click the Amount field, select the current value, and type 1000. Salesforce Lightning can still report Amount as 0 in the accessibility tree after the field already shows 1000. A plain `document.querySelectorAll` lookup cannot see this Lightning Amount input because it lives in shadow DOM, so that lookup returning nothing does not mean Amount is empty. If the typing helper reports Amount 1000, treat Amount as filled. Do not spend extra turns trying to re-read Amount with a plain document query.
+6. Click Save immediately after Amount is filled, then wait for the Opportunity detail page to load. Do not leave the edit form unsaved. Do not fail the step only because the accessibility tree still shows Amount 0, or because a plain document query cannot find the Amount input.
+7. If Salesforce shows "We hit a snag" for one of those required fields, fill the named field from this step and click Save again. (6.2s)
+  [PASSED ] SETUP-S1-TC3-S3 Verify Stage Change Persisted
+1. Refresh the Opportunity detail page (F5 or browser refresh)
+2. Verify the Stage field still displays Qualification (3.8s)
+  [PASSED ] S1 Create Quote
+1. On the Opportunity detail page, locate the Quotes related list. If an unrelated Salesforce feedback survey covers the page, close that survey first. If the New action is not visible, click Show actions for Quotes.
+2. Click New Quote, or New in the Quotes related list.
+3. Enter Quote Name: EmptyQuote_{timestamp}
+4. Click Save. Do not leave the Quote form unsaved.
+5. If Salesforce asks for a price book, select the first available price book and save again. (9.1s)
+  [PASSED ] S2 Verify Empty Quote Line Items
+1. On the Quote detail page, scroll to the Quote Line Items section
+2. Verify the section is empty (no line items listed)
+3. Verify the Quote Total field displays zero or is empty (1.5s)
+  => PASSED in 1m 19.6s (script 1m 17.7s)
+  reproduction: reproduced the passed AI execution of run 20261228-163536-1c82 without the AI agent (script 77.7s; AI execution 465.3s)
+  log: C:\Users\shrad\Downloads\Zero_Touch_Regression\output\script_runs\20261230-144019-745d\LeadInitiation\S3-TC1\execution.log
+  [PASSED ] START Open the application (1.6s)
+  [PASSED ] SETUP-S1-TC1-S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (7.0s)
+  [PASSED ] SETUP-S1-TC1-S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (3.4s)
+  [PASSED ] SETUP-S1-TC1-S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (2.8s)
+  [PASSED ] SETUP-S1-TC1-S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (3.6s)
+  [PASSED ] SETUP-S1-TC1-S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (3.7s)
+  [PASSED ] SETUP-S1-TC2-S1 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert.
+2. Click the Convert button (2.4s)
+  [PASSED ] SETUP-S1-TC2-S2 Review and Confirm Conversion Details
+1. Verify the Opportunity Name field is pre-populated (or enter a name if required)
+2. Verify the Account field is set to create a new account or select an existing one
+3. Verify the Contact field is set to create a new contact
+4. Click the Convert button in the dialog (2.7s)
+  [PASSED ] SETUP-S1-TC2-S3 Verify Opportunity Creation
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity. (4.9s)
+  [PASSED ] SETUP-S1-TC3-S1 Locate Stage Field
+1. On the Opportunity detail page, locate the Stage field (typically in the main record details or in a Stage picklist). If an unrelated Salesforce feedback survey covers the Stage field, close that survey first.
+2. Verify the current stage is visible (1.1s)
+  [PASSED ] SETUP-S1-TC3-S2 Change Stage to Qualification
+1. Click the Stage field or the Edit Stage button. In this org that opens the full Opportunity edit form.
+2. Open the Stage dropdown and select Qualification.
+3. If Type is --None--, select the first available option other than --None--.
+4. Check Budget Confirmed, Discovery Completed, and ROI Analysis Completed if they are unchecked. These are required checkboxes on this Opportunity form. The real checkbox input is hidden in Salesforce Lightning, so click the visible checkbox label or the visible square beside the field name. Do not click the hidden input. Do not take a screenshot to find these checkboxes, and do not guess screen coordinates. Read each checkbox from the accessibility tree, get that checkbox's on-page box, and click the visible square or label. Confirm each checkbox is checked from the page state.
+5. Click the Amount field, select the current value, and type 1000. Salesforce Lightning can still report Amount as 0 in the accessibility tree after the field already shows 1000. A plain `document.querySelectorAll` lookup cannot see this Lightning Amount input because it lives in shadow DOM, so that lookup returning nothing does not mean Amount is empty. If the typing helper reports Amount 1000, treat Amount as filled. Do not spend extra turns trying to re-read Amount with a plain document query.
+6. Click Save immediately after Amount is filled, then wait for the Opportunity detail page to load. Do not leave the edit form unsaved. Do not fail the step only because the accessibility tree still shows Amount 0, or because a plain document query cannot find the Amount input.
+7. If Salesforce shows "We hit a snag" for one of those required fields, fill the named field from this step and click Save again. (5.9s)
+  [PASSED ] SETUP-S1-TC3-S3 Verify Stage Change Persisted
+1. Refresh the Opportunity detail page (F5 or browser refresh)
+2. Verify the Stage field still displays Qualification (3.7s)
+  [PASSED ] SETUP-S1-TC4-S1 Initiate Quote Creation
+1. On the Opportunity detail page, locate the Quotes related list. If an unrelated Salesforce feedback survey covers the page, close that survey first. If the New action is not visible, click Show actions for Quotes.
+2. Click New Quote, or New in the Quotes related list. Do not leave this step until the Quote form is open. (5.3s)
+  [PASSED ] SETUP-S1-TC4-S2 Populate Quote Details
+1. Verify the Opportunity field is pre-populated with the current Opportunity
+2. If Quote Name is empty, enter Quote_{timestamp}
+3. Click the Save button. Do not leave the Quote form unsaved.
+4. If Salesforce asks for a price book, select the first available price book and save again. (4.2s)
+  [PASSED ] SETUP-S1-TC4-S3 Verify Quote Creation and Opportunity Link
+1. Wait for the Quote detail page to load
+2. Verify the Quote name is displayed in the header
+3. Verify the Opportunity field on the Quote shows the correct Opportunity name (4.2s)
+  [PASSED ] SETUP-S1-TC5-S1 Locate Quote Line Items Section
+1. On the Quote detail page, scroll to the Quote Line Items section
+2. Verify the section is visible and displays an option to add products (2.1s)
+  [PASSED ] SETUP-S1-TC5-S2 Add Product to Quote
+1. Click Add Products, Add Product, or the equivalent Quotes action. If it is not visible, open the Quote Line Items or Products related-list actions.
+2. Verify a product selection dialog or form opens
+3. If Salesforce asks to choose a price book first, select the first available price book and save, then open Add Products again. (3.5s)
+  [PASSED ] SETUP-S1-TC5-S3 Search and Select GenWatt Diesel 1000kW
+1. In the product search/selection field, type: GenWatt Diesel 1000kW
+2. Wait for search results to display
+3. Select GenWatt Diesel 1000kW in the results
+4. If a Next button is shown, click Next to open the selected-product quantity screen. (18.8s)
+  [PASSED ] SETUP-S1-TC5-S4 Set Quantity to 25
+1. In the Quantity field of the Quote Line Item, enter: 25. Salesforce Lightning can keep this input in shadow DOM, so a plain document query that finds nothing does not mean the field is missing.
+2. Verify the field accepts the input. Do not leave Quantity empty. (3.0s)
+  [PASSED ] SETUP-S1-TC5-S5 Save Quote Line Item
+1. Click the Save button (or equivalent to confirm the line item). Do not leave the line-item form unsaved.
+2. Wait for the Quote Line Item to be added to the Quote (4.2s)
+  [PASSED ] S1 Add Same Product Again
+1. Click Add Products, Add Product, or the equivalent action. If Salesforce asks for a price book, select the first available price book and continue.
+2. Search for and select GenWatt Diesel 1000kW. If Next is shown, click Next.
+3. Enter Quantity: 10
+4. Click Save. Do not leave the line-item form unsaved. (23.6s)
+  [PASSED ] S2 Verify Quote Line Items and Total
+1. Verify the Quote Line Items section displays the product(s)
+2. If two line items exist, verify both are listed with correct quantities (25 and 10)
+3. If one line item exists, verify the quantity is updated to 35 (25 + 10)
+4. Verify the Quote Total is correctly recalculated (1.5s)
+S4-TC1: PASSED (115.8s)
+.
+1 passed in 116.43s (0:01:56)
+
+=== LeadInitiation / S4-TC1: Add Same Product Twice and Verify Behavior ===
+  script v1: output\generated_scripts\LeadInitiation\S4-TC1\test_s4_tc1_v001.py
+  [PASSED ] START Open the application (1.6s)
+  [PASSED ] SETUP-S1-TC1-S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (7.0s)
+  [PASSED ] SETUP-S1-TC1-S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (3.4s)
+  [PASSED ] SETUP-S1-TC1-S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (2.8s)
+  [PASSED ] SETUP-S1-TC1-S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (3.6s)
+  [PASSED ] SETUP-S1-TC1-S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (3.7s)
+  [PASSED ] SETUP-S1-TC2-S1 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert.
+2. Click the Convert button (2.4s)
+  [PASSED ] SETUP-S1-TC2-S2 Review and Confirm Conversion Details
+1. Verify the Opportunity Name field is pre-populated (or enter a name if required)
+2. Verify the Account field is set to create a new account or select an existing one
+3. Verify the Contact field is set to create a new contact
+4. Click the Convert button in the dialog (2.7s)
+  [PASSED ] SETUP-S1-TC2-S3 Verify Opportunity Creation
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity. (4.9s)
+  [PASSED ] SETUP-S1-TC3-S1 Locate Stage Field
+1. On the Opportunity detail page, locate the Stage field (typically in the main record details or in a Stage picklist). If an unrelated Salesforce feedback survey covers the Stage field, close that survey first.
+2. Verify the current stage is visible (1.1s)
+  [PASSED ] SETUP-S1-TC3-S2 Change Stage to Qualification
+1. Click the Stage field or the Edit Stage button. In this org that opens the full Opportunity edit form.
+2. Open the Stage dropdown and select Qualification.
+3. If Type is --None--, select the first available option other than --None--.
+4. Check Budget Confirmed, Discovery Completed, and ROI Analysis Completed if they are unchecked. These are required checkboxes on this Opportunity form. The real checkbox input is hidden in Salesforce Lightning, so click the visible checkbox label or the visible square beside the field name. Do not click the hidden input. Do not take a screenshot to find these checkboxes, and do not guess screen coordinates. Read each checkbox from the accessibility tree, get that checkbox's on-page box, and click the visible square or label. Confirm each checkbox is checked from the page state.
+5. Click the Amount field, select the current value, and type 1000. Salesforce Lightning can still report Amount as 0 in the accessibility tree after the field already shows 1000. A plain `document.querySelectorAll` lookup cannot see this Lightning Amount input because it lives in shadow DOM, so that lookup returning nothing does not mean Amount is empty. If the typing helper reports Amount 1000, treat Amount as filled. Do not spend extra turns trying to re-read Amount with a plain document query.
+6. Click Save immediately after Amount is filled, then wait for the Opportunity detail page to load. Do not leave the edit form unsaved. Do not fail the step only because the accessibility tree still shows Amount 0, or because a plain document query cannot find the Amount input.
+7. If Salesforce shows "We hit a snag" for one of those required fields, fill the named field from this step and click Save again. (5.9s)
+  [PASSED ] SETUP-S1-TC3-S3 Verify Stage Change Persisted
+1. Refresh the Opportunity detail page (F5 or browser refresh)
+2. Verify the Stage field still displays Qualification (3.7s)
+  [PASSED ] SETUP-S1-TC4-S1 Initiate Quote Creation
+1. On the Opportunity detail page, locate the Quotes related list. If an unrelated Salesforce feedback survey covers the page, close that survey first. If the New action is not visible, click Show actions for Quotes.
+2. Click New Quote, or New in the Quotes related list. Do not leave this step until the Quote form is open. (5.3s)
+  [PASSED ] SETUP-S1-TC4-S2 Populate Quote Details
+1. Verify the Opportunity field is pre-populated with the current Opportunity
+2. If Quote Name is empty, enter Quote_{timestamp}
+3. Click the Save button. Do not leave the Quote form unsaved.
+4. If Salesforce asks for a price book, select the first available price book and save again. (4.2s)
+  [PASSED ] SETUP-S1-TC4-S3 Verify Quote Creation and Opportunity Link
+1. Wait for the Quote detail page to load
+2. Verify the Quote name is displayed in the header
+3. Verify the Opportunity field on the Quote shows the correct Opportunity name (4.2s)
+  [PASSED ] SETUP-S1-TC5-S1 Locate Quote Line Items Section
+1. On the Quote detail page, scroll to the Quote Line Items section
+2. Verify the section is visible and displays an option to add products (2.1s)
+  [PASSED ] SETUP-S1-TC5-S2 Add Product to Quote
+1. Click Add Products, Add Product, or the equivalent Quotes action. If it is not visible, open the Quote Line Items or Products related-list actions.
+2. Verify a product selection dialog or form opens
+3. If Salesforce asks to choose a price book first, select the first available price book and save, then open Add Products again. (3.5s)
+  [PASSED ] SETUP-S1-TC5-S3 Search and Select GenWatt Diesel 1000kW
+1. In the product search/selection field, type: GenWatt Diesel 1000kW
+2. Wait for search results to display
+3. Select GenWatt Diesel 1000kW in the results
+4. If a Next button is shown, click Next to open the selected-product quantity screen. (18.8s)
+  [PASSED ] SETUP-S1-TC5-S4 Set Quantity to 25
+1. In the Quantity field of the Quote Line Item, enter: 25. Salesforce Lightning can keep this input in shadow DOM, so a plain document query that finds nothing does not mean the field is missing.
+2. Verify the field accepts the input. Do not leave Quantity empty. (3.0s)
+  [PASSED ] SETUP-S1-TC5-S5 Save Quote Line Item
+1. Click the Save button (or equivalent to confirm the line item). Do not leave the line-item form unsaved.
+2. Wait for the Quote Line Item to be added to the Quote (4.2s)
+  [PASSED ] S1 Add Same Product Again
+1. Click Add Products, Add Product, or the equivalent action. If Salesforce asks for a price book, select the first available price book and continue.
+2. Search for and select GenWatt Diesel 1000kW. If Next is shown, click Next.
+3. Enter Quantity: 10
+4. Click Save. Do not leave the line-item form unsaved. (23.6s)
+  [PASSED ] S2 Verify Quote Line Items and Total
+1. Verify the Quote Line Items section displays the product(s)
+2. If two line items exist, verify both are listed with correct quantities (25 and 10)
+3. If one line item exists, verify the quantity is updated to 35 (25 + 10)
+4. Verify the Quote Total is correctly recalculated (1.5s)
+  => PASSED in 1m 58.1s (script 1m 55.8s)
+  reproduction: reproduced the passed AI execution of run 20261228-163536-1c82 without the AI agent (script 115.8s; AI execution 691.9s)
+  log: C:\Users\shrad\Downloads\Zero_Touch_Regression\output\script_runs\20261230-144019-745d\LeadInitiation\S4-TC1\execution.log
+  [PASSED ] START Open the application (2.1s)
+  [PASSED ] SETUP-S1-TC1-S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (7.7s)
+  [PASSED ] SETUP-S1-TC1-S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (1.9s)
+  [PASSED ] SETUP-S1-TC1-S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (2.4s)
+  [PASSED ] SETUP-S1-TC1-S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (2.9s)
+  [PASSED ] SETUP-S1-TC1-S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (3.2s)
+  [PASSED ] SETUP-S1-TC2-S1 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert.
+2. Click the Convert button (2.1s)
+  [PASSED ] SETUP-S1-TC2-S2 Review and Confirm Conversion Details
+1. Verify the Opportunity Name field is pre-populated (or enter a name if required)
+2. Verify the Account field is set to create a new account or select an existing one
+3. Verify the Contact field is set to create a new contact
+4. Click the Convert button in the dialog (2.9s)
+  [PASSED ] SETUP-S1-TC2-S3 Verify Opportunity Creation
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity. (4.6s)
+  [PASSED ] SETUP-S1-TC3-S1 Locate Stage Field
+1. On the Opportunity detail page, locate the Stage field (typically in the main record details or in a Stage picklist). If an unrelated Salesforce feedback survey covers the Stage field, close that survey first.
+2. Verify the current stage is visible (1.4s)
+  [PASSED ] SETUP-S1-TC3-S2 Change Stage to Qualification
+1. Click the Stage field or the Edit Stage button. In this org that opens the full Opportunity edit form.
+2. Open the Stage dropdown and select Qualification.
+3. If Type is --None--, select the first available option other than --None--.
+4. Check Budget Confirmed, Discovery Completed, and ROI Analysis Completed if they are unchecked. These are required checkboxes on this Opportunity form. The real checkbox input is hidden in Salesforce Lightning, so click the visible checkbox label or the visible square beside the field name. Do not click the hidden input. Do not take a screenshot to find these checkboxes, and do not guess screen coordinates. Read each checkbox from the accessibility tree, get that checkbox's on-page box, and click the visible square or label. Confirm each checkbox is checked from the page state.
+5. Click the Amount field, select the current value, and type 1000. Salesforce Lightning can still report Amount as 0 in the accessibility tree after the field already shows 1000. A plain `document.querySelectorAll` lookup cannot see this Lightning Amount input because it lives in shadow DOM, so that lookup returning nothing does not mean Amount is empty. If the typing helper reports Amount 1000, treat Amount as filled. Do not spend extra turns trying to re-read Amount with a plain document query.
+6. Click Save immediately after Amount is filled, then wait for the Opportunity detail page to load. Do not leave the edit form unsaved. Do not fail the step only because the accessibility tree still shows Amount 0, or because a plain document query cannot find the Amount input.
+7. If Salesforce shows "We hit a snag" for one of those required fields, fill the named field from this step and click Save again. (4.5s)
+  [PASSED ] SETUP-S1-TC3-S3 Verify Stage Change Persisted
+1. Refresh the Opportunity detail page (F5 or browser refresh)
+2. Verify the Stage field still displays Qualification (3.7s)
+  [PASSED ] SETUP-S1-TC4-S1 Initiate Quote Creation
+1. On the Opportunity detail page, locate the Quotes related list. If an unrelated Salesforce feedback survey covers the page, close that survey first. If the New action is not visible, click Show actions for Quotes.
+2. Click New Quote, or New in the Quotes related list. Do not leave this step until the Quote form is open. (5.0s)
+  [PASSED ] SETUP-S1-TC4-S2 Populate Quote Details
+1. Verify the Opportunity field is pre-populated with the current Opportunity
+2. If Quote Name is empty, enter Quote_{timestamp}
+3. Click the Save button. Do not leave the Quote form unsaved.
+4. If Salesforce asks for a price book, select the first available price book and save again. (2.5s)
+  [PASSED ] SETUP-S1-TC4-S3 Verify Quote Creation and Opportunity Link
+1. Wait for the Quote detail page to load
+2. Verify the Quote name is displayed in the header
+3. Verify the Opportunity field on the Quote shows the correct Opportunity name (1.6s)
+  [PASSED ] SETUP-S1-TC5-S1 Locate Quote Line Items Section
+1. On the Quote detail page, scroll to the Quote Line Items section
+2. Verify the section is visible and displays an option to add products (1.1s)
+  [PASSED ] SETUP-S1-TC5-S2 Add Product to Quote
+1. Click Add Products, Add Product, or the equivalent Quotes action. If it is not visible, open the Quote Line Items or Products related-list actions.
+2. Verify a product selection dialog or form opens
+3. If Salesforce asks to choose a price book first, select the first available price book and save, then open Add Products again. (1.9s)
+  [PASSED ] SETUP-S1-TC5-S3 Search and Select GenWatt Diesel 1000kW
+1. In the product search/selection field, type: GenWatt Diesel 1000kW
+2. Wait for search results to display
+3. Select GenWatt Diesel 1000kW in the results
+4. If a Next button is shown, click Next to open the selected-product quantity screen. (17.1s)
+  [PASSED ] SETUP-S1-TC5-S4 Set Quantity to 25
+1. In the Quantity field of the Quote Line Item, enter: 25. Salesforce Lightning can keep this input in shadow DOM, so a plain document query that finds nothing does not mean the field is missing.
+2. Verify the field accepts the input. Do not leave Quantity empty. (1.7s)
+  [PASSED ] SETUP-S1-TC5-S5 Save Quote Line Item
+1. Click the Save button (or equivalent to confirm the line item). Do not leave the line-item form unsaved.
+2. Wait for the Quote Line Item to be added to the Quote (3.2s)
+  [PASSED ] S1 Locate and Delete Quote Line Item
+1. On the Quote detail page, locate the Quote Line Item row for GenWatt Diesel 1000kW. Open the Quote Line Items related list or View All if the row is not visible.
+2. Click the Delete button or the row action menu for the line item, then click Delete.
+3. Confirm the deletion in the confirmation dialog (5.2s)
+  [PASSED ] S2 Verify Quote Total Update
+1. Verify the Quote Line Item is removed from the list
+2. Verify the Quote Total is recalculated and reflects the removal (1.7s)
+S5-TC1: PASSED (83.4s)
+.
+1 passed in 84.04s (0:01:24)
+
+=== LeadInitiation / S5-TC1: Delete Quote Line Item and Verify Total Update ===
+  script v2: output\generated_scripts\LeadInitiation\S5-TC1\test_s5_tc1_v002.py
+  [PASSED ] START Open the application (2.1s)
+  [PASSED ] SETUP-S1-TC1-S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (7.7s)
+  [PASSED ] SETUP-S1-TC1-S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (1.9s)
+  [PASSED ] SETUP-S1-TC1-S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (2.4s)
+  [PASSED ] SETUP-S1-TC1-S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (2.9s)
+  [PASSED ] SETUP-S1-TC1-S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (3.2s)
+  [PASSED ] SETUP-S1-TC2-S1 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert.
+2. Click the Convert button (2.1s)
+  [PASSED ] SETUP-S1-TC2-S2 Review and Confirm Conversion Details
+1. Verify the Opportunity Name field is pre-populated (or enter a name if required)
+2. Verify the Account field is set to create a new account or select an existing one
+3. Verify the Contact field is set to create a new contact
+4. Click the Convert button in the dialog (2.9s)
+  [PASSED ] SETUP-S1-TC2-S3 Verify Opportunity Creation
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity. (4.6s)
+  [PASSED ] SETUP-S1-TC3-S1 Locate Stage Field
+1. On the Opportunity detail page, locate the Stage field (typically in the main record details or in a Stage picklist). If an unrelated Salesforce feedback survey covers the Stage field, close that survey first.
+2. Verify the current stage is visible (1.4s)
+  [PASSED ] SETUP-S1-TC3-S2 Change Stage to Qualification
+1. Click the Stage field or the Edit Stage button. In this org that opens the full Opportunity edit form.
+2. Open the Stage dropdown and select Qualification.
+3. If Type is --None--, select the first available option other than --None--.
+4. Check Budget Confirmed, Discovery Completed, and ROI Analysis Completed if they are unchecked. These are required checkboxes on this Opportunity form. The real checkbox input is hidden in Salesforce Lightning, so click the visible checkbox label or the visible square beside the field name. Do not click the hidden input. Do not take a screenshot to find these checkboxes, and do not guess screen coordinates. Read each checkbox from the accessibility tree, get that checkbox's on-page box, and click the visible square or label. Confirm each checkbox is checked from the page state.
+5. Click the Amount field, select the current value, and type 1000. Salesforce Lightning can still report Amount as 0 in the accessibility tree after the field already shows 1000. A plain `document.querySelectorAll` lookup cannot see this Lightning Amount input because it lives in shadow DOM, so that lookup returning nothing does not mean Amount is empty. If the typing helper reports Amount 1000, treat Amount as filled. Do not spend extra turns trying to re-read Amount with a plain document query.
+6. Click Save immediately after Amount is filled, then wait for the Opportunity detail page to load. Do not leave the edit form unsaved. Do not fail the step only because the accessibility tree still shows Amount 0, or because a plain document query cannot find the Amount input.
+7. If Salesforce shows "We hit a snag" for one of those required fields, fill the named field from this step and click Save again. (4.5s)
+  [PASSED ] SETUP-S1-TC3-S3 Verify Stage Change Persisted
+1. Refresh the Opportunity detail page (F5 or browser refresh)
+2. Verify the Stage field still displays Qualification (3.7s)
+  [PASSED ] SETUP-S1-TC4-S1 Initiate Quote Creation
+1. On the Opportunity detail page, locate the Quotes related list. If an unrelated Salesforce feedback survey covers the page, close that survey first. If the New action is not visible, click Show actions for Quotes.
+2. Click New Quote, or New in the Quotes related list. Do not leave this step until the Quote form is open. (5.0s)
+  [PASSED ] SETUP-S1-TC4-S2 Populate Quote Details
+1. Verify the Opportunity field is pre-populated with the current Opportunity
+2. If Quote Name is empty, enter Quote_{timestamp}
+3. Click the Save button. Do not leave the Quote form unsaved.
+4. If Salesforce asks for a price book, select the first available price book and save again. (2.5s)
+  [PASSED ] SETUP-S1-TC4-S3 Verify Quote Creation and Opportunity Link
+1. Wait for the Quote detail page to load
+2. Verify the Quote name is displayed in the header
+3. Verify the Opportunity field on the Quote shows the correct Opportunity name (1.6s)
+  [PASSED ] SETUP-S1-TC5-S1 Locate Quote Line Items Section
+1. On the Quote detail page, scroll to the Quote Line Items section
+2. Verify the section is visible and displays an option to add products (1.1s)
+  [PASSED ] SETUP-S1-TC5-S2 Add Product to Quote
+1. Click Add Products, Add Product, or the equivalent Quotes action. If it is not visible, open the Quote Line Items or Products related-list actions.
+2. Verify a product selection dialog or form opens
+3. If Salesforce asks to choose a price book first, select the first available price book and save, then open Add Products again. (1.9s)
+  [PASSED ] SETUP-S1-TC5-S3 Search and Select GenWatt Diesel 1000kW
+1. In the product search/selection field, type: GenWatt Diesel 1000kW
+2. Wait for search results to display
+3. Select GenWatt Diesel 1000kW in the results
+4. If a Next button is shown, click Next to open the selected-product quantity screen. (17.1s)
+  [PASSED ] SETUP-S1-TC5-S4 Set Quantity to 25
+1. In the Quantity field of the Quote Line Item, enter: 25. Salesforce Lightning can keep this input in shadow DOM, so a plain document query that finds nothing does not mean the field is missing.
+2. Verify the field accepts the input. Do not leave Quantity empty. (1.7s)
+  [PASSED ] SETUP-S1-TC5-S5 Save Quote Line Item
+1. Click the Save button (or equivalent to confirm the line item). Do not leave the line-item form unsaved.
+2. Wait for the Quote Line Item to be added to the Quote (3.2s)
+  [PASSED ] S1 Locate and Delete Quote Line Item
+1. On the Quote detail page, locate the Quote Line Item row for GenWatt Diesel 1000kW. Open the Quote Line Items related list or View All if the row is not visible.
+2. Click the Delete button or the row action menu for the line item, then click Delete.
+3. Confirm the deletion in the confirmation dialog (5.2s)
+  [PASSED ] S2 Verify Quote Total Update
+1. Verify the Quote Line Item is removed from the list
+2. Verify the Quote Total is recalculated and reflects the removal (1.7s)
+  => PASSED in 1m 25.9s (script 1m 23.4s)
+  reproduction: reproduced the passed AI execution of run 20261228-163536-1c82 without the AI agent (script 83.4s; AI execution 645.3s)
+  log: C:\Users\shrad\Downloads\Zero_Touch_Regression\output\script_runs\20261230-144019-745d\LeadInitiation\S5-TC1\execution.log
+  [PASSED ] START Open the application (1.5s)
+  [PASSED ] SETUP-S1-TC1-S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (6.1s)
+  [PASSED ] SETUP-S1-TC1-S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (2.9s)
+  [PASSED ] SETUP-S1-TC1-S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (2.5s)
+  [PASSED ] SETUP-S1-TC1-S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (3.0s)
+  [PASSED ] SETUP-S1-TC1-S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (3.7s)
+  [PASSED ] SETUP-S1-TC2-S1 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert.
+2. Click the Convert button (2.9s)
+  [PASSED ] SETUP-S1-TC2-S2 Review and Confirm Conversion Details
+1. Verify the Opportunity Name field is pre-populated (or enter a name if required)
+2. Verify the Account field is set to create a new account or select an existing one
+3. Verify the Contact field is set to create a new contact
+4. Click the Convert button in the dialog (4.5s)
+  [PASSED ] SETUP-S1-TC2-S3 Verify Opportunity Creation
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity. (7.3s)
+  [PASSED ] SETUP-S1-TC3-S1 Locate Stage Field
+1. On the Opportunity detail page, locate the Stage field (typically in the main record details or in a Stage picklist). If an unrelated Salesforce feedback survey covers the Stage field, close that survey first.
+2. Verify the current stage is visible (2.4s)
+  [PASSED ] SETUP-S1-TC3-S2 Change Stage to Qualification
+1. Click the Stage field or the Edit Stage button. In this org that opens the full Opportunity edit form.
+2. Open the Stage dropdown and select Qualification.
+3. If Type is --None--, select the first available option other than --None--.
+4. Check Budget Confirmed, Discovery Completed, and ROI Analysis Completed if they are unchecked. These are required checkboxes on this Opportunity form. The real checkbox input is hidden in Salesforce Lightning, so click the visible checkbox label or the visible square beside the field name. Do not click the hidden input. Do not take a screenshot to find these checkboxes, and do not guess screen coordinates. Read each checkbox from the accessibility tree, get that checkbox's on-page box, and click the visible square or label. Confirm each checkbox is checked from the page state.
+5. Click the Amount field, select the current value, and type 1000. Salesforce Lightning can still report Amount as 0 in the accessibility tree after the field already shows 1000. A plain `document.querySelectorAll` lookup cannot see this Lightning Amount input because it lives in shadow DOM, so that lookup returning nothing does not mean Amount is empty. If the typing helper reports Amount 1000, treat Amount as filled. Do not spend extra turns trying to re-read Amount with a plain document query.
+6. Click Save immediately after Amount is filled, then wait for the Opportunity detail page to load. Do not leave the edit form unsaved. Do not fail the step only because the accessibility tree still shows Amount 0, or because a plain document query cannot find the Amount input.
+7. If Salesforce shows "We hit a snag" for one of those required fields, fill the named field from this step and click Save again. (9.5s)
+  [PASSED ] SETUP-S1-TC3-S3 Verify Stage Change Persisted
+1. Refresh the Opportunity detail page (F5 or browser refresh)
+2. Verify the Stage field still displays Qualification (10.0s)
+  [PASSED ] SETUP-S1-TC4-S1 Initiate Quote Creation
+1. On the Opportunity detail page, locate the Quotes related list. If an unrelated Salesforce feedback survey covers the page, close that survey first. If the New action is not visible, click Show actions for Quotes.
+2. Click New Quote, or New in the Quotes related list. Do not leave this step until the Quote form is open. (9.0s)
+  [PASSED ] SETUP-S1-TC4-S2 Populate Quote Details
+1. Verify the Opportunity field is pre-populated with the current Opportunity
+2. If Quote Name is empty, enter Quote_{timestamp}
+3. Click the Save button. Do not leave the Quote form unsaved.
+4. If Salesforce asks for a price book, select the first available price book and save again. (4.2s)
+  [PASSED ] SETUP-S1-TC4-S3 Verify Quote Creation and Opportunity Link
+1. Wait for the Quote detail page to load
+2. Verify the Quote name is displayed in the header
+3. Verify the Opportunity field on the Quote shows the correct Opportunity name (4.0s)
+  [PASSED ] S1 Add First Product (GenWatt Diesel 1000kW)
+1. Click Add Products, Add Product, or the equivalent action. If Salesforce asks for a price book, select the first available price book and continue.
+2. Search for and select GenWatt Diesel 1000kW. If Next is shown, click Next.
+3. Enter Quantity: 25
+4. Click Save. Do not leave the line-item form unsaved. (8.4s)
+  [PASSED ] S2 Add Second Product
+1. Click Add Products, Add Product, or the equivalent action.
+2. Search for and select the first catalog product that is not GenWatt Diesel 1000kW. If Next is shown, click Next.
+3. Enter Quantity: 10
+4. Click Save. Do not leave the line-item form unsaved. (23.7s)
+  [PASSED ] S3 Verify Multi-Product Quote Totals
+1. Verify both products are listed in the Quote Line Items section
+2. Verify each line item displays the correct product name, quantity, unit price, and line total
+3. Verify the Quote Total equals the sum of all line item totals (2.4s)
+S6-TC1: PASSED (110.7s)
+.
+1 passed in 111.38s (0:01:51)
+
+=== LeadInitiation / S6-TC1: Add Multiple Products to Quote and Verify Totals ===
+  script v1: output\generated_scripts\LeadInitiation\S6-TC1\test_s6_tc1_v001.py
+  [PASSED ] START Open the application (1.5s)
+  [PASSED ] SETUP-S1-TC1-S1 Log in to Salesforce
+1. Open the Salesforce application URL.
+2. If the Lightning app is already visible, continue.
+3. If the Salesforce login page is shown, enter the Username from the plan.
+4. Click Log In.
+5. When the Password field appears, enter the Password from the plan.
+6. Click Log In again.
+7. If Salesforce asks for a verification code, leave that page open. The operator will type the SMS code in the terminal.
+8. Wait until the Lightning app loads. (6.1s)
+  [PASSED ] SETUP-S1-TC1-S2 Navigate to Leads Tab
+1. In the Lightning app, click the Leads tab
+2. Verify the Leads list view loads (2.9s)
+  [PASSED ] SETUP-S1-TC1-S3 Create New Lead
+1. Click the New button
+2. Verify the Lead creation form opens (2.5s)
+  [PASSED ] SETUP-S1-TC1-S4 Populate Lead Fields
+1. In the First Name field, enter: TestFirst
+2. In the Last Name field, enter: TestLead_{timestamp}
+3. In the Company field, enter: Test Company Inc
+4. In the Email field, enter: testlead_{timestamp}@example.com
+5. In the Phone field, enter: +1-555-0100
+6. Open the Budget Confirmed dropdown and select the first available option other than --None--.
+7. Open the Preferred Contact Method dropdown and select the first available option other than --None--.
+8. Open the Purchase Timeframe dropdown and select the first available option other than --None--. (3.0s)
+  [PASSED ] SETUP-S1-TC1-S5 Save Lead
+1. Click the Save button. Do not leave the Lead form unsaved.
+2. Wait for the form to close and the Lead detail page to load (3.7s)
+  [PASSED ] SETUP-S1-TC2-S1 Initiate Lead Conversion
+1. On the Lead detail page, locate Convert. If it is not visible, click Show more actions and then click Convert.
+2. Click the Convert button (2.9s)
+  [PASSED ] SETUP-S1-TC2-S2 Review and Confirm Conversion Details
+1. Verify the Opportunity Name field is pre-populated (or enter a name if required)
+2. Verify the Account field is set to create a new account or select an existing one
+3. Verify the Contact field is set to create a new contact
+4. Click the Convert button in the dialog (4.5s)
+  [PASSED ] SETUP-S1-TC2-S3 Verify Opportunity Creation
+1. If the "Your lead has been converted" confirmation dialog is open, click the Opportunity link in that dialog. Salesforce stays on the Lead page and does not redirect by itself.
+2. Wait for the Opportunity detail page to load.
+3. Verify the Opportunity name is visible in the header. The name may be based on the Company, such as "Test Company Inc-", and does not have to match the Lead name.
+4. Verify the Account and Contact are linked to the Opportunity. (7.3s)
+  [PASSED ] SETUP-S1-TC3-S1 Locate Stage Field
+1. On the Opportunity detail page, locate the Stage field (typically in the main record details or in a Stage picklist). If an unrelated Salesforce feedback survey covers the Stage field, close that survey first.
+2. Verify the current stage is visible (2.4s)
+  [PASSED ] SETUP-S1-TC3-S2 Change Stage to Qualification
+1. Click the Stage field or the Edit Stage button. In this org that opens the full Opportunity edit form.
+2. Open the Stage dropdown and select Qualification.
+3. If Type is --None--, select the first available option other than --None--.
+4. Check Budget Confirmed, Discovery Completed, and ROI Analysis Completed if they are unchecked. These are required checkboxes on this Opportunity form. The real checkbox input is hidden in Salesforce Lightning, so click the visible checkbox label or the visible square beside the field name. Do not click the hidden input. Do not take a screenshot to find these checkboxes, and do not guess screen coordinates. Read each checkbox from the accessibility tree, get that checkbox's on-page box, and click the visible square or label. Confirm each checkbox is checked from the page state.
+5. Click the Amount field, select the current value, and type 1000. Salesforce Lightning can still report Amount as 0 in the accessibility tree after the field already shows 1000. A plain `document.querySelectorAll` lookup cannot see this Lightning Amount input because it lives in shadow DOM, so that lookup returning nothing does not mean Amount is empty. If the typing helper reports Amount 1000, treat Amount as filled. Do not spend extra turns trying to re-read Amount with a plain document query.
+6. Click Save immediately after Amount is filled, then wait for the Opportunity detail page to load. Do not leave the edit form unsaved. Do not fail the step only because the accessibility tree still shows Amount 0, or because a plain document query cannot find the Amount input.
+7. If Salesforce shows "We hit a snag" for one of those required fields, fill the named field from this step and click Save again. (9.5s)
+  [PASSED ] SETUP-S1-TC3-S3 Verify Stage Change Persisted
+1. Refresh the Opportunity detail page (F5 or browser refresh)
+2. Verify the Stage field still displays Qualification (10.0s)
+  [PASSED ] SETUP-S1-TC4-S1 Initiate Quote Creation
+1. On the Opportunity detail page, locate the Quotes related list. If an unrelated Salesforce feedback survey covers the page, close that survey first. If the New action is not visible, click Show actions for Quotes.
+2. Click New Quote, or New in the Quotes related list. Do not leave this step until the Quote form is open. (9.0s)
+  [PASSED ] SETUP-S1-TC4-S2 Populate Quote Details
+1. Verify the Opportunity field is pre-populated with the current Opportunity
+2. If Quote Name is empty, enter Quote_{timestamp}
+3. Click the Save button. Do not leave the Quote form unsaved.
+4. If Salesforce asks for a price book, select the first available price book and save again. (4.2s)
+  [PASSED ] SETUP-S1-TC4-S3 Verify Quote Creation and Opportunity Link
+1. Wait for the Quote detail page to load
+2. Verify the Quote name is displayed in the header
+3. Verify the Opportunity field on the Quote shows the correct Opportunity name (4.0s)
+  [PASSED ] S1 Add First Product (GenWatt Diesel 1000kW)
+1. Click Add Products, Add Product, or the equivalent action. If Salesforce asks for a price book, select the first available price book and continue.
+2. Search for and select GenWatt Diesel 1000kW. If Next is shown, click Next.
+3. Enter Quantity: 25
+4. Click Save. Do not leave the line-item form unsaved. (8.4s)
+  [PASSED ] S2 Add Second Product
+1. Click Add Products, Add Product, or the equivalent action.
+2. Search for and select the first catalog product that is not GenWatt Diesel 1000kW. If Next is shown, click Next.
+3. Enter Quantity: 10
+4. Click Save. Do not leave the line-item form unsaved. (23.7s)
+  [PASSED ] S3 Verify Multi-Product Quote Totals
+1. Verify both products are listed in the Quote Line Items section
+2. Verify each line item displays the correct product name, quantity, unit price, and line total
+3. Verify the Quote Total equals the sum of all line item totals (2.4s)
+  => PASSED in 1m 52.8s (script 1m 50.7s)
+  reproduction: reproduced the passed AI execution of run 20261228-180156-b0a1 without the AI agent (script 110.7s; AI execution 627.1s)
+  log: C:\Users\shrad\Downloads\Zero_Touch_Regression\output\script_runs\20261230-144019-745d\LeadInitiation\S6-TC1\execution.log
+
+Summary [LeadInitiation]: 12 test case(s): 12 PASSED
+Total time: 15m 39.1s
+Reproduced the AI execution: 12, not reproduced: 0, not verified: 0
+Report: output\reports\playwright_20261230-144019-745d_LeadInitiation.json
+Artifacts: output\script_runs\20261230-144019-745d
+Excel:     C:\Users\shrad\Downloads\Zero_Touch_Regression\output\reports\playwright_20261230-144019-745d.xlsx

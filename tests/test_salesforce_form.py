@@ -106,6 +106,12 @@ def test_parse_opportunity_stage_step():
         "Quote detail page displays; Quote name is visible in the header; Opportunity field displays the correct Opportunity",
     )
     assert not quote_link.convert_opportunity_link
+    created = parse_step(
+        "Create Quote\n3. Enter Quote Name: EmptyQuote_20261229223330\n4. Click Save.",
+        "Quote is created and detail page loads; Quote Name is displayed in the header; Opportunity field is correctly populated",
+    )
+    assert created.quote_detail
+    assert created.quote_name == "EmptyQuote_20261229223330"
 
 
 @pytest.mark.browser

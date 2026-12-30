@@ -308,6 +308,61 @@ def fill_lightning_amount(field, amount):
         field.type(str(amount))
 
 
+def click_named_record_link(page, name):
+    """Click a record link when the same name is shown more than once.
+
+    Quote pages show the Opportunity name in the highlight panel and again on
+    the Details tab. Both links open the same record, so either visible link
+    with that href is the right click. A name that points at two different
+    records is still an error.
+    """
+    details = page.get_by_role("tabpanel", name="Details").get_by_role("link", name=name, exact=True)
+    try:
+        if details.count() == 1 and details.first.is_visible():
+            details.first.click()
+            page.wait_for_load_state()
+            return
+    except PlaywrightError:
+        pass
+    links = page.get_by_role("link", name=name, exact=True)
+    visible = []
+    try:
+        for index in range(links.count()):
+            link = links.nth(index)
+            if link.is_visible():
+                visible.append(link)
+    except PlaywrightError:
+        visible = []
+    hrefs = set()
+    for link in visible:
+        try:
+            hrefs.add(link.get_attribute("href") or "")
+        except PlaywrightError:
+            continue
+    if visible and len(hrefs) == 1:
+        visible[0].click()
+        page.wait_for_load_state()
+        return
+    raise AssertionError(f"The record link {name!r} was not unique.")
+
+
+def open_saved_quote(page, name):
+    """Open the Quote when Save returns to the Opportunity instead of the Quote page."""
+    deadline = time.time() + 15
+    last_error = None
+    while time.time() < deadline:
+        url = (page.url or "").lower()
+        if "/lightning/r/quote/" in url or re.search(r"/lightning/r/0q0[0-9a-z]{12,15}(?:/|$)", url):
+            return
+        try:
+            click_quote_record(page, name)
+            return
+        except AssertionError as exc:
+            last_error = exc
+            page.wait_for_timeout(250)
+    raise last_error or AssertionError(f"The Quote record link {name!r} was not found.")
+
+
 def click_quote_record(page, name):
     """Open the Quote record link, not the same name inside the success toast."""
     pattern = re.compile(rf"^\\s*{re.escape(name)}\\s*$")

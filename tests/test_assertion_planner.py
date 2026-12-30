@@ -115,6 +115,20 @@ def test_url_assertion_only_when_the_step_navigated_and_text_talks_about_a_page(
     assert result == ["expect(page, 'The orders page opens').to_have_url(path_pattern('/orders'))"]
 
 
+def test_sales_path_tab_is_not_treated_as_a_convert_option():
+    after = snapshot(
+        {"tag": "a", "role": "option", "accessible_name": "New", "classes": ["tabHeader"]},
+        {"tag": "input", "role": "radio", "accessible_name": "Create New Account"},
+        {"tag": "input", "role": "radio", "accessible_name": "Choose Existing Account"},
+    )
+
+    result = codes(AssertionPlanner().for_expected(
+        "Account field displays options to create new or select existing", after, None, None, [],
+    ))
+
+    assert not any("name='New'" in code for code in result)
+
+
 def test_search_initiation_expected_result_uses_results_url():
     after = snapshot()
     text = "User can initiate search for gaming laptops via homepage link or search bar."

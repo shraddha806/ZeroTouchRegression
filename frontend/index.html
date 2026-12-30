@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zero Touch Regression</title>
+    <link rel="stylesheet" href="styles.css?v=approvals">
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="eyebrow">Regression demo</p>
+        <h1>Zero Touch Regression</h1>
+      </div>
+      <p class="note">This screen follows the existing test pipeline. It does not change how the tests run.</p>
+    </header>
+
+    <nav class="tabs" aria-label="Demo sections">
+      <button class="tab active" data-view="story">How it works</button>
+      <button class="tab" data-view="results">Latest results</button>
+      <button class="tab" data-view="plans">Test plans</button>
+      <button class="tab" data-view="runmode">Run mode</button>
+    </nav>
+
+    <main>
+      <section id="story" class="view">
+        <div class="hero">
+          <h2>The AI learns the test once. After that, a normal script repeats it.</h2>
+          <p>A test plan is written in plain English. The system opens the application, checks every expected result, and keeps a pass or fail record.</p>
+        </div>
+        <ol class="pipeline">
+          <li>
+            <span>1</span>
+            <h3>Read the plan</h3>
+            <p>The plan lists the business steps and the result that must be true. Login details stay hidden on this screen.</p>
+          </li>
+          <li>
+            <span>2</span>
+            <h3>Watch the AI once</h3>
+            <p>An AI browser agent performs the test the way a person would, and records what happened on the page.</p>
+          </li>
+          <li>
+            <span>3</span>
+            <h3>Save a script</h3>
+            <p>If that run passed, the system writes a Playwright script from the recording. A failed case does not become a script.</p>
+          </li>
+          <li>
+            <span>4</span>
+            <h3>Repeat without AI</h3>
+            <p>Later checks run the saved script. This is faster and does not use the paid AI model.</p>
+          </li>
+          <li>
+            <span>5</span>
+            <h3>Show the result</h3>
+            <p>Each case ends as passed, failed, or could not finish. A failure keeps the reason and a screenshot.</p>
+          </li>
+        </ol>
+        <div class="callout" id="story-latest">Loading the latest saved run...</div>
+      </section>
+
+      <section id="results" class="view hidden">
+        <div id="results-approval" class="callout hidden"></div>
+        <div class="toolbar">
+          <label>
+            Result type
+            <select id="kind-select">
+              <option value="script">Script-based run</option>
+              <option value="ai">AI agent run</option>
+            </select>
+          </label>
+          <label>
+            Saved run
+            <select id="run-select"></select>
+          </label>
+        </div>
+        <div id="run-summary" class="metrics"></div>
+        <div id="case-list" class="case-grid"></div>
+      </section>
+
+      <section id="plans" class="view hidden">
+        <p class="lead">Choose a plan to open it here. Then choose a test case to see what it checks.</p>
+        <div id="plan-list" class="plan-grid"></div>
+      </section>
+
+      <section id="runmode" class="view hidden">
+        <div class="toolbar">
+          <label>
+            Run mode
+            <select id="mode-select">
+              <option value="ai">AI run</option>
+              <option value="script">Script run</option>
+            </select>
+          </label>
+          <label>
+            Test plan
+            <select id="plan-select"></select>
+          </label>
+          <label class="case-pick">
+            Test cases
+            <input id="case-select" placeholder="Leave blank for all, or S1-TC1, S2-TC1">
+          </label>
+          <button class="action" id="start-run" type="button">Start</button>
+          <button class="action quiet" id="stop-run" type="button">Stop</button>
+        </div>
+        <p class="lead" id="mode-help">The AI opens the application, performs each case, and saves a script when a case passes.</p>
+        <div id="run-approval" class="callout hidden"></div>
+        <div id="verify-box" class="callout hidden">
+          <p>The application is waiting for a verification code. Enter it here, or type it in the terminal and press Enter.</p>
+          <div class="verify-row">
+            <input id="verify-code" maxlength="10" autocomplete="one-time-code" placeholder="Verification code">
+            <button class="action" id="verify-send" type="button">Submit code</button>
+          </div>
+          <p id="verify-note"></p>
+        </div>
+        <ol class="pipeline" id="run-stages"></ol>
+        <div class="callout" id="run-message">Choose a run mode and a test plan, then start.</div>
+        <div id="run-cases" class="cases"></div>
+        <img class="shot hidden" id="run-shot" alt="Latest screen from the run">
+      </section>
+    </main>
+
+    <script src="app.js?v=approvals"></script>
+  </body>
+</html>
